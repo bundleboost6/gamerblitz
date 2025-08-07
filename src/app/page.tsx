@@ -70,7 +70,6 @@ export default function Home() {
             <Button variant="ghost" size="icon">
               <ChevronLeft className="h-6 w-6" />
             </Button>
-            <h1 className="text-xl sm:text-2xl font-bold text-center flex-1">Top-up</h1>
             <div className="w-10"></div> {/* Spacer */}
           </header>
           
