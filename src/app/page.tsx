@@ -78,7 +78,7 @@ export default function Home() {
 
         {/* Product Grid */}
         <section className="mt-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-6">
             {products.map((product) => (
               <Card key={product.id} className="bg-card border-none rounded-lg overflow-hidden group transition-transform duration-300 ease-in-out hover:-translate-y-1">
                 <CardContent className="p-0">
