@@ -20,8 +20,9 @@ function PaymentPageContent() {
   const id = searchParams.get('id');
 
   const total = (parseFloat(price) * parseInt(quantity));
-  const convenienceFee = 5.00;
-  const finalTotal = (total + convenienceFee);
+  const platformFee = 5.00;
+  const couponDiscount = 0.00;
+  const finalTotal = (total + platformFee - couponDiscount);
 
 
   const handleEditUid = () => {
@@ -89,16 +90,24 @@ function PaymentPageContent() {
 
         <Card>
             <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
+                <CardTitle>Price Details</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
+            <CardContent className="space-y-3">
                 <div className="flex justify-between">
-                    <span>{name} x{quantity}</span>
+                    <span>Price</span>
                     <span>₹{total.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-muted-foreground text-sm">
-                    <span>Convenience Fee</span>
-                    <span>₹{convenienceFee.toFixed(2)}</span>
+                <div className="flex justify-between">
+                    <span>Coupon</span>
+                    <span className="text-red-500">-₹{couponDiscount.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between">
+                    <span>Platform Fee</span>
+                    <span>+₹{platformFee.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between font-bold text-lg border-t pt-3 mt-3">
+                    <span>Total Amount</span>
+                    <span className="text-red-500">₹{finalTotal.toFixed(2)}</span>
                 </div>
             </CardContent>
         </Card>
@@ -139,11 +148,11 @@ function PaymentPageContent() {
                                     </div>
                                     <div className="flex justify-between items-center">
                                         <p>Coupon</p>
-                                        <p className="text-red-500">-₹0.00</p>
+                                        <p className="text-red-500">-₹{couponDiscount.toFixed(2)}</p>
                                     </div>
                                     <div className="flex justify-between items-center border-b pb-4">
                                         <p>Payment Fee</p>
-                                        <p>+₹{convenienceFee.toFixed(2)}</p>
+                                        <p>+₹{platformFee.toFixed(2)}</p>
                                     </div>
                                     <div className="flex justify-between items-center font-bold text-lg">
                                         <p>Total Amount</p>
