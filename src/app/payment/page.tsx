@@ -47,23 +47,25 @@ function PaymentPageContent() {
       <main className="p-4 space-y-6 pb-28">
         <Card>
           <CardHeader>
-            <CardTitle>Player Information</CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle>Player Information</CardTitle>
+              <Button variant="ghost" size="icon" onClick={handleEditUid}>
+                  <Pencil className="h-5 w-5" />
+              </Button>
+            </div>
           </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                    <Avatar>
-                        <AvatarImage src="https://placehold.co/40x40.png" data-ai-hint="player avatar" />
-                        <AvatarFallback>U</AvatarFallback>
-                    </Avatar>
-                    <div>
-                        <p className="font-bold">Player UID</p>
-                        <p className="text-muted-foreground">{uid}</p>
-                    </div>
-                </div>
-                <Button variant="ghost" size="icon" onClick={handleEditUid}>
-                    <Pencil className="h-5 w-5" />
-                </Button>
+          <CardContent className="space-y-4">
+             <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Product</span>
+                <span className="font-semibold">{name}</span>
+            </div>
+             <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Price</span>
+                <span className="font-semibold">₹{price}</span>
+            </div>
+            <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Player UID</span>
+                <span className="font-semibold">{uid}</span>
             </div>
           </CardContent>
         </Card>
