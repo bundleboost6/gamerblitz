@@ -129,9 +129,9 @@ export default function Home() {
                       <p className="text-xs sm:text-sm text-muted-foreground">{product.seller}</p>
                       <div className="mt-2 flex flex-col items-start">
                         <div className="flex items-baseline gap-1">
-                          <p className="text-base sm:text-lg font-bold text-primary">₹{product.price.toFixed(2)}</p>
+                          <p className="text-base sm:text-lg font-bold text-red-500">₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
-                            <p className="text-xs sm:text-sm text-red-500 line-through">₹{product.originalPrice.toFixed(2)}</p>
+                            <p className="text-xs sm:text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
                         </div>
                       </div>
