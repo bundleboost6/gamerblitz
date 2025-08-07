@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'encrypted-tbn0.gstatic.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'st1.techlusive.in',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
