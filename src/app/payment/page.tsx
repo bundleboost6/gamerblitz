@@ -4,101 +4,75 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
-import { ChevronLeft, Minus, Plus, Pencil } from 'lucide-react';
-import Image from 'next/image';
+import { X, HelpCircle } from 'lucide-react';
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
-  const uid = searchParams.get('uid') || '';
+  
+  const orderId = searchParams.get('id');
+
+  const backUrl = orderId ? `/?selectedProduct=${orderId}` : '/';
 
   const priceFloat = parseFloat(price);
   const quantityInt = parseInt(quantity);
   const total = (priceFloat * quantityInt);
   const coupon = total > 500 ? 50 : 0;
-  const paymentFee = (total - coupon) * 0.025;
+  // This is a sample calculation, you might want to adjust it to your needs
+  const paymentFee = (total - coupon) * 0.035 + 0.15;
   const finalAmount = total - coupon + paymentFee;
-
-  const orderPageUrl = `/order?${searchParams.toString()}`;
 
   return (
     <div className="min-h-screen bg-background text-foreground pb-28">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10">
-        <Link href={orderPageUrl} className="flex items-center gap-2">
-          <ChevronLeft className="h-6 w-6" />
+        <Link href={backUrl} className="flex items-center gap-2">
+          <X className="h-6 w-6" />
         </Link>
-        <h1 className="text-xl font-bold text-center flex-1">Payment</h1>
+        <h1 className="text-xl font-bold text-center flex-1">Price Details</h1>
       </header>
 
-      <main className="p-4 space-y-4">
-        {/* Product Details */}
-        <Card>
-          <CardContent className="p-4 flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Image src="https://placehold.co/80x80.png" alt={name} width={80} height={80} className="rounded-lg" data-ai-hint="game character" />
-              <div>
-                <h2 className="font-bold text-lg">{name}</h2>
-                <div className="flex items-center gap-2">
-                    <p className="text-muted-foreground">UID: {uid}</p>
-                    <Link href={orderPageUrl}>
-                        <Pencil className="h-4 w-4 text-primary cursor-pointer"/>
-                    </Link>
-                </div>
+      <main className="p-6">
+        <div className="space-y-6">
+          {/* Product */}
+          <div className="flex justify-between items-center text-lg">
+            <div>
+              <p className="text-muted-foreground">Product</p>
+              <p className="font-semibold">{name}</p>
+            </div>
+            <span className="text-muted-foreground">x{quantity}</span>
+          </div>
+          <hr className="border-border" />
+
+          {/* Price Breakdown */}
+          <div className="space-y-4 text-lg">
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Price</span>
+              <span className="font-semibold">₹{total.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-muted-foreground">Coupon</span>
+              <span className="font-semibold text-red-500">-₹{coupon.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground">Payment Fee (3.5%+₹0.15)</span>
+                <HelpCircle className="h-4 w-4 text-muted-foreground" />
               </div>
+              <span className="font-semibold">+₹{paymentFee.toFixed(2)}</span>
             </div>
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon" disabled><Minus/></Button>
-                <span className="font-bold text-lg w-10 text-center">{quantity}</span>
-                <Button variant="outline" size="icon" disabled><Plus/></Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Payment Method */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Payment Method</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="border border-primary rounded-lg p-4 flex justify-between items-center">
-                <div className="flex items-center gap-4">
-                    <Image src="https://placehold.co/80x30.png" data-ai-hint="upi logo" alt="UPI Logo" width={80} height={30} />
-                    <span className="font-semibold">UPI</span>
-                </div>
-                <div className="w-5 h-5 rounded-full bg-primary border-2 border-background ring-2 ring-primary"/>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Payment Details */}
-        <Card>
-            <CardHeader>
-                <CardTitle className="text-lg">Payment Details</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2">
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Price</span>
-                    <span>₹{total.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Coupon</span>
-                    <span className="text-red-500">-₹{coupon.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between">
-                    <span className="text-muted-foreground">Payment Fee (2.5%)</span>
-                    <span>+₹{paymentFee.toFixed(2)}</span>
-                </div>
-                <hr className="my-2 border-border"/>
-                <div className="flex justify-between font-bold text-lg">
-                    <span>Total Amount</span>
-                    <span className="text-primary">₹{finalAmount.toFixed(2)}</span>
-                </div>
-            </CardContent>
-        </Card>
+          </div>
+          <hr className="border-border" />
+          
+          {/* Total */}
+          <div className="flex justify-between items-center">
+            <span className="font-bold text-xl">Total Amount</span>
+            <span className="text-primary font-bold text-2xl">₹{finalAmount.toFixed(2)}</span>
+          </div>
+        </div>
       </main>
 
        {/* Sticky Bottom Bar */}
