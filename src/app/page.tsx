@@ -194,11 +194,6 @@ const UserReviews = ({reviews}: {reviews: Review[]}) => (
                 </Card>
             ))}
         </div>
-        <div className="mt-6 text-center">
-            <Link href="/reviews">
-                <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
-            </Link>
-        </div>
     </div>
 )
 
@@ -353,6 +348,12 @@ export default function Home() {
           <InfoSection />
 
           <UserReviews reviews={reviews} />
+          
+          <div className="mt-6 text-center">
+              <Link href="/reviews">
+                  <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
+              </Link>
+          </div>
 
         </div>
 
@@ -401,7 +402,3 @@ export default function Home() {
     </>
   );
 }
-
-    
-
-    
