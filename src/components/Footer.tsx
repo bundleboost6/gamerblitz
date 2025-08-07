@@ -20,7 +20,9 @@ const Footer = () => {
             <ul className="mt-3 space-y-1.5 text-xs">
               <li><Link href="/" className="text-muted-foreground hover:text-primary">Home</Link></li>
               <li><Link href="/promotions" className="text-muted-foreground hover:text-primary">Promotions</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Support</Link></li>
+              <li><Link href="/support" className="text-muted-foreground hover:text-primary">Support</Link></li>
+              <li><Link href="/faq" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
+              <li><Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary">How to Recharge</Link></li>
             </ul>
           </div>
           <div>
