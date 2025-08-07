@@ -38,21 +38,21 @@ function OrderPageContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10">
         <Link href="/" className="flex items-center gap-2">
           <ChevronLeft className="h-6 w-6" />
         </Link>
-        <h1 className="text-lg sm:text-xl font-bold text-center flex-1">Order Information</h1>
+        <h1 className="text-xl font-bold text-center flex-1 font-headline">Order Information</h1>
         <div className="w-6"></div> {/* Spacer */}
       </header>
 
       <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto">
-        <div className="p-4 border rounded-lg">
-          <h2 className="font-bold text-base sm:text-lg">{name}</h2>
+        <div className="p-4 border rounded-lg bg-card shadow-sm">
+          <h2 className="font-bold text-lg font-headline">{name}</h2>
           <div className="flex justify-between items-center mt-2">
-            <span className="text-sm sm:text-base">Quantity: {quantity}</span>
-            <span className="font-bold text-primary text-base sm:text-lg">₹{total}</span>
+            <span className="text-base text-muted-foreground">Quantity: {quantity}</span>
+            <span className="font-bold text-primary text-lg">₹{total}</span>
           </div>
         </div>
 
@@ -61,14 +61,14 @@ function OrderPageContent() {
           <Input 
             id="uid" 
             placeholder="Please fill in the game UID" 
-            className="mt-1 border-primary focus:ring-primary text-sm sm:text-base"
+            className="mt-1 border-primary focus:ring-primary text-base"
             value={uid}
             onChange={(e) => setUid(e.target.value)}
             />
-          <p className="mt-2 text-xs sm:text-sm text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
+          <p className="mt-2 text-sm text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </div>
 
-        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-base sm:text-lg py-4 sm:py-6" onClick={handleTopUp}>
+        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6 font-bold" onClick={handleTopUp}>
           Top-up Now
         </Button>
       </main>
