@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -24,6 +24,18 @@ type Product = {
   dataAiHint?: string;
 };
 
+type Review = {
+  id: string;
+  avatar: string;
+  dataAiHint?: string;
+  date: string;
+  purchase: string;
+  rating: number;
+  comment: string;
+  helpfulCount: number;
+};
+
+
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
   { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
@@ -38,6 +50,40 @@ const products: Product[] = [
   { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "treasure chest", price: 5000.00 },
   { id: 11, name: "14400 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
+
+const reviews: Review[] = [
+  {
+    id: 'U1067483594',
+    avatar: 'https://placehold.co/40x40.png',
+    dataAiHint: 'gamer avatar',
+    date: 'Mar 20, 2025',
+    purchase: 'Purchased 625 Diamond',
+    rating: 5,
+    comment: 'Very fast',
+    helpfulCount: 1274,
+  },
+  {
+    id: 'U1068297336',
+    avatar: 'https://placehold.co/40x40.png',
+    dataAiHint: 'profile picture',
+    date: 'Mar 19, 2025',
+    purchase: 'Purchased 520+52 Diamonds',
+    rating: 5,
+    comment: 'Great service, will use again.',
+    helpfulCount: 976,
+  },
+  {
+    id: 'U1068413014',
+    avatar: 'https://placehold.co/40x40.png',
+    dataAiHint: 'gaming character',
+    date: 'Mar 20, 2025',
+    purchase: 'Purchased 625 Diamond',
+    rating: 5,
+    comment: 'It very beautiful app for business',
+    helpfulCount: 897,
+  },
+];
+
 
 const InfoSection = () => (
     <div className="mt-8 space-y-6 text-xs text-muted-foreground">
@@ -92,41 +138,43 @@ const InfoSection = () => (
 
 const UserReviews = () => (
     <div className="mt-8">
-        <h3 className="text-lg font-bold font-headline mb-4">User Reviews</h3>
-        <Card>
-            <CardContent className="p-4">
-                <div className="flex items-center gap-4">
-                    <div className="flex flex-col items-center">
-                        <p className="text-4xl font-bold">5.0</p>
-                        <div className="flex text-yellow-400">
-                           <Star className="w-5 h-5 fill-current" />
-                           <Star className="w-5 h-5 fill-current" />
-                           <Star className="w-5 h-5 fill-current" />
-                           <Star className="w-5 h-5 fill-current" />
-                           <Star className="w-5 h-5 fill-current" />
+        <div className="flex justify-between items-center mb-4">
+            <h3 className="text-lg font-bold font-headline">User Reviews (9,647)</h3>
+            <div className="flex items-center gap-4 text-sm">
+                <Button variant="link" className="text-primary p-0 h-auto font-bold">All reviews</Button>
+                <Button variant="link" className="text-muted-foreground p-0 h-auto">Image</Button>
+            </div>
+        </div>
+        <div className="space-y-4">
+            {reviews.map((review) => (
+                <Card key={review.id} className="bg-transparent shadow-none border-b rounded-none last:border-b-0">
+                    <CardContent className="p-4 pl-0">
+                        <div className="flex items-start gap-3">
+                            <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full" data-ai-hint={review.dataAiHint} />
+                            <div className="flex-1">
+                                <p className="text-sm font-semibold">{review.id}</p>
+                                <p className="text-xs text-muted-foreground">{review.date} | {review.purchase}</p>
+                                <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
+                                    ))}
+                                </div>
+                                <p className="text-sm mt-2">{review.comment}</p>
+                                <div className="mt-3">
+                                    <Button variant="outline" size="sm" className="text-xs h-7 rounded-full bg-secondary">
+                                        <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
+                                        Helpful ({review.helpfulCount.toLocaleString()})
+                                    </Button>
+                                </div>
+                            </div>
                         </div>
-                        <p className="text-xs text-muted-foreground mt-1">9,643 Ratings</p>
-                    </div>
-                    <div className="flex-1 text-xs">
-                        <div className="flex items-center gap-2">
-                           <span>5</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '90%'}}></div></div><span>90%</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                           <span>4</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '6%'}}></div></div><span>6%</span>
-                        </div>
-                         <div className="flex items-center gap-2">
-                           <span>3</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '2%'}}></div></div><span>2%</span>
-                        </div>
-                         <div className="flex items-center gap-2">
-                           <span>2</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '1%'}}></div></div><span>1%</span>
-                        </div>
-                         <div className="flex items-center gap-2">
-                           <span>1</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '1%'}}></div></div><span>1%</span>
-                        </div>
-                    </div>
-                </div>
-            </CardContent>
-        </Card>
+                    </CardContent>
+                </Card>
+            ))}
+        </div>
+        <div className="mt-6 text-center">
+            <Button variant="outline" className="w-full sm:w-auto">Show more</Button>
+        </div>
     </div>
 )
 
