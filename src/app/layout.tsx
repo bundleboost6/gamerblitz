@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Diamond Dash',
-  description: 'Top-up your Garena Free Fire diamonds quickly and securely.',
+  title: 'LOKEE',
+  description: 'Game top-up platform',
 };
 
 export default function RootLayout({
