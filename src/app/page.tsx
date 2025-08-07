@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Search, Star, User, ShoppingCart, Minus, Plus, ChevronLeft, Zap, ShieldCheck, Headset } from 'lucide-react';
+import { Search, Star, User, ShoppingCart, Minus, Plus, ChevronLeft, Zap, ShieldCheck, Headset, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -150,8 +150,9 @@ export default function Home() {
                 <div className="flex items-center gap-2 sm:gap-4 flex-1">
                     <div>
                         {selectedProduct.originalPrice && (
-                            <div className="text-red-600 text-[10px] sm:text-xs px-2 py-0.5 rounded-full mb-1">
-                                Save ₹{((selectedProduct.originalPrice - selectedProduct.price) * quantity).toFixed(2)}
+                             <div className="inline-flex items-center text-orange-600 text-xs sm:text-sm px-3 py-1 rounded-md mb-1 bg-orange-100/50" style={{background: 'linear-gradient(to right, rgba(255,165,0,0.1), rgba(255,165,0,0.2))'}}>
+                                Savings ₹{((selectedProduct.originalPrice - selectedProduct.price) * quantity).toFixed(2)}
+                                <ChevronRight className="h-4 w-4 ml-1" />
                             </div>
                         )}
                         <p className="text-lg sm:text-2xl font-bold text-red-500">
