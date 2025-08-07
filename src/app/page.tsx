@@ -11,6 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import Footer from '@/components/Footer';
+import Header from '@/components/Header';
 
 // Types
 type Product = {
@@ -63,17 +64,11 @@ export default function Home() {
 
   return (
     <>
+      <Header />
       <main className="min-h-screen bg-background text-foreground pb-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
-          <header className="flex items-center py-4 sticky top-0 z-50 bg-background border-b border-border">
-            <Button variant="ghost" size="icon">
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-            <div className="w-10"></div> {/* Spacer */}
-          </header>
           
-          <div className="flex justify-around items-center py-3 border-b border-border text-sm text-muted-foreground">
+          <div className="flex justify-around items-center py-3 border-b border-border text-sm text-muted-foreground mt-16">
              <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-yellow-500"/>
                 <span>Fast</span>
@@ -185,3 +180,5 @@ export default function Home() {
     </>
   );
 }
+
+    
