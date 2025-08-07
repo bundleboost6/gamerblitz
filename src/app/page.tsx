@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
+import { Progress } from '@/components/ui/progress';
 
 // Types
 type Product = {
@@ -98,6 +99,13 @@ const initialReviews: Review[] = [
   },
 ];
 
+const ratingsDistribution = [
+    { stars: 5, percentage: 95, count: 9165 },
+    { stars: 4, percentage: 4, count: 386 },
+    { stars: 3, percentage: 1, count: 96 },
+    { stars: 2, percentage: 0, count: 0 },
+    { stars: 1, percentage: 0, count: 0 },
+]
 
 const InfoSection = () => (
     <div className="mt-8 space-y-6 text-xs text-muted-foreground">
@@ -259,16 +267,19 @@ export default function Home() {
             <div className="flex-1">
               <h2 className="text-base font-bold font-headline">Free Fire Max</h2>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
-              <div className="flex items-center gap-1.5 mt-1.5">
-                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-[10px]">5.0</Badge>
-                <div className="flex items-center text-yellow-400">
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                </div>
-                 <span className="text-xs text-muted-foreground">(9,643)</span>
+               <div className="flex items-center gap-1.5 mt-1.5">
+                <Link href="/reviews" className="flex items-center gap-1.5">
+                  <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-[10px]">5.0</Badge>
+                  <div className="flex items-center text-yellow-400">
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                    <Star className="w-3.5 h-3.5 fill-current" />
+                  </div>
+                  <span className="text-xs text-muted-foreground">(9,643)</span>
+                  <ChevronRight className="w-3 h-3 text-muted-foreground" />
+                </Link>
               </div>
             </div>
             <div className="relative w-20 h-10 self-center">
@@ -311,6 +322,33 @@ export default function Home() {
           </section>
 
           <Separator className="my-6" />
+
+          <section>
+              <div className="flex gap-6 items-center">
+                  <div className="flex flex-col items-center justify-center">
+                      <p className="text-4xl font-bold">5.0</p>
+                      <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+                          {[...Array(5)].map((_, i) => (
+                              <Star key={i} className="w-4 h-4 fill-current" />
+                          ))}
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-1.5">9,647 reviews</p>
+                  </div>
+                  <div className="flex-1 space-y-1">
+                      {ratingsDistribution.map(item => (
+                          <div key={item.stars} className="flex items-center gap-2 text-xs">
+                              <span className="text-muted-foreground w-6 text-right">{item.stars}</span>
+                              <Star className="w-3 h-3 text-yellow-400 fill-current" />
+                              <Progress value={item.percentage} className="h-1.5 flex-1" />
+                              <span className="w-10 text-right text-muted-foreground">{item.percentage}%</span>
+                          </div>
+                      ))}
+                  </div>
+              </div>
+          </section>
+
+          <Separator className="my-6" />
+
 
           <InfoSection />
 
