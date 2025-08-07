@@ -50,33 +50,29 @@ function PaymentPageContent() {
 
       <main className="p-4 space-y-6 pb-28 max-w-2xl mx-auto">
         <Card>
-          <CardHeader>
-            <div className="flex justify-between items-center">
-              <CardTitle className="text-base sm:text-lg">Player Information</CardTitle>
-              <Button variant="ghost" size="icon" onClick={handleEditUid}>
-                  <Pencil className="h-5 w-5" />
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4 text-sm sm:text-base">
-            <div className="flex items-start gap-4">
-                {image && <Image src={image} alt={name} width={60} height={60} className="rounded-md sm:w-20 sm:h-20" />}
-                <div className="flex-1">
-                    <div className="flex justify-between items-center">
+            <CardHeader>
+                <div className="flex justify-between items-center">
+                <CardTitle className="text-base sm:text-lg">Player Information</CardTitle>
+                <Button variant="ghost" size="icon" onClick={handleEditUid}>
+                    <Pencil className="h-5 w-5" />
+                </Button>
+                </div>
+            </CardHeader>
+            <CardContent className="space-y-4 text-sm sm:text-base">
+                <div className="flex items-center gap-4">
+                    {image && <Image src={image} alt={name} width={60} height={40} className="rounded-md object-cover" data-ai-hint="diamond pack" />}
+                    <div className="grid grid-cols-2 flex-1 gap-x-4 gap-y-2">
                         <span className="text-muted-foreground">Product</span>
                         <span className="font-semibold text-right">{name}</span>
-                    </div>
-                    <div className="flex justify-between items-center mt-2">
                         <span className="text-muted-foreground">Price</span>
-                        <span className="font-semibold">₹{price}</span>
+                        <span className="font-semibold text-right">₹{price}</span>
                     </div>
                 </div>
-            </div>
-            <div className="flex justify-between items-center border-t pt-4 mt-4">
-                <span className="text-muted-foreground">Player UID</span>
-                <span className="font-semibold">{uid}</span>
-            </div>
-          </CardContent>
+                <div className="flex justify-between items-center border-t pt-4 mt-4">
+                    <span className="text-muted-foreground">Player UID</span>
+                    <span className="font-semibold">{uid}</span>
+                </div>
+            </CardContent>
         </Card>
 
         <Card>
