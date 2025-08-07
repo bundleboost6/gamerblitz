@@ -36,6 +36,19 @@ type Review = {
 };
 
 
+const sampleComments = [
+    'Very fast',
+    'Great service, will use again.',
+    'It very beautiful app for business',
+    'Instant delivery, highly recommended.',
+    'Good but could be faster.',
+    'Excellent experience!',
+    'So easy to use.',
+    'Got my diamonds in seconds!',
+    'Reliable and trustworthy.',
+    'Will definitely be back for more.'
+];
+
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
   { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
@@ -59,7 +72,7 @@ const reviews: Review[] = [
     date: 'Mar 20, 2025',
     purchase: 'Purchased 625 Diamond',
     rating: 5,
-    comment: 'Very fast',
+    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
     helpfulCount: 1274,
   },
   {
@@ -69,7 +82,7 @@ const reviews: Review[] = [
     date: 'Mar 19, 2025',
     purchase: 'Purchased 520+52 Diamonds',
     rating: 5,
-    comment: 'Great service, will use again.',
+    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
     helpfulCount: 976,
   },
   {
@@ -79,7 +92,7 @@ const reviews: Review[] = [
     date: 'Mar 20, 2025',
     purchase: 'Purchased 625 Diamond',
     rating: 5,
-    comment: 'It very beautiful app for business',
+    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
     helpfulCount: 897,
   },
 ];
@@ -338,5 +351,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     

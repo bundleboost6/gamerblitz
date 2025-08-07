@@ -22,43 +22,51 @@ type Review = {
   helpfulCount: number;
 };
 
+const sampleComments = [
+    'Very fast',
+    'Great service, will use again.',
+    'It very beautiful app for business',
+    'Instant delivery, highly recommended.',
+    'Good but could be faster.',
+    'Excellent experience!',
+    'So easy to use.',
+    'Got my diamonds in seconds!',
+    'Reliable and trustworthy.',
+    'Will definitely be back for more.'
+];
+
 // Generate a large number of fake reviews
 const generateFakeReviews = (count: number): Review[] => {
-  const sampleReviews: Omit<Review, 'id' | 'date' | 'helpfulCount'>[] = [
+  const sampleReviews: Omit<Review, 'id' | 'date' | 'helpfulCount' | 'comment'>[] = [
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'gamer avatar',
       purchase: 'Purchased 625 Diamond',
       rating: 5,
-      comment: 'Very fast',
     },
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'profile picture',
       purchase: 'Purchased 520+52 Diamonds',
       rating: 5,
-      comment: 'Great service, will use again.',
     },
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'gaming character',
       purchase: 'Purchased 625 Diamond',
       rating: 4,
-      comment: 'It very beautiful app for business',
     },
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'user icon',
       purchase: 'Purchased 1100 Diamond',
       rating: 5,
-      comment: 'Instant delivery, highly recommended.',
     },
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'player avatar',
       purchase: 'Purchased 150 Diamond',
       rating: 3,
-      comment: 'Good but could be faster.',
     },
   ];
 
@@ -74,6 +82,7 @@ const generateFakeReviews = (count: number): Review[] => {
       date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       helpfulCount: Math.floor(Math.random() * 2000),
       rating: Math.floor(Math.random() * 2) + 4, // 4 or 5 stars
+      comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
     });
   }
   return reviews;
@@ -212,3 +221,5 @@ export default function ReviewsPage() {
     </div>
   );
 }
+
+    
