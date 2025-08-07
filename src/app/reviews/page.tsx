@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
@@ -11,6 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 
 // Types
 type Review = {
@@ -86,13 +87,13 @@ const generateFakeReviews = (count: number): Review[] => {
       date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       helpfulCount: Math.floor(Math.random() * 2000),
       rating: Math.floor(Math.random() * 2) + 4, // 4 or 5 stars
-      comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
+      comment: '',
     });
   }
   return reviews;
 };
 
-const allReviews = generateFakeReviews(9647);
+const allReviewsData = generateFakeReviews(9647);
 const REVIEWS_PER_PAGE = 10;
 
 const ratingsDistribution = [
@@ -105,6 +106,18 @@ const ratingsDistribution = [
 
 export default function ReviewsPage() {
   const [currentPage, setCurrentPage] = useState(1);
+  const [allReviews, setAllReviews] = useState<Review[]>([]);
+
+  useEffect(() => {
+    // Randomize comments on initial load
+    setAllReviews(
+      allReviewsData.map(review => ({
+        ...review,
+        comment: sampleComments[Math.floor(Math.random() * sampleComments.length)]
+      }))
+    );
+  }, []);
+
   const totalPages = Math.ceil(allReviews.length / REVIEWS_PER_PAGE);
 
   const paginatedReviews = allReviews.slice(

@@ -57,7 +57,7 @@ const products: Product[] = [
   { id: 4, name: "1100 Diamonds", seller: "Garena", image: "https://cdn1.codashop.com/S/content/common/images/denom-image/FREEFIRE/1060_Diamonds.png", dataAiHint: "gaming currency", price: 830.00, originalPrice: 900.00 },
   { id: 5, name: "2250 Diamonds", seller: "Garena", image: "https://cdn1.codashop.com/S/content/common/images/denom-image/FREEFIRE/2180_Diamonds.png", dataAiHint: "virtual items", price: 1650.00 },
   { id: 6, name: "3500 Diamonds", seller: "Garena", image: "https://img.itemku.com/library/images/product/preorder/2022/10/25/a7904439-05a8-444a-b5ff-f0187849f28c.webp", dataAiHint: "online game", price: 2500.00, originalPrice: 2800.00 },
-  { id: 7, name: "4500 Diamonds", seller: "Garena", image: "https://something.com", dataAiHint: "gamer gear", price: 3200.00 },
+  { id: 7, name: "4500 Diamonds", seller: "Garena", image: "https://placehold.co/112x112.png", dataAiHint: "gamer gear", price: 3200.00 },
   { id: 8, name: "5800 Diamonds", seller: "Garena", image: "https://cdn1.codashop.com/S/content/common/images/denom-image/FREEFIRE/5600_Diamonds.png", dataAiHint: "esports prize", price: 4100.00 },
   { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://www.smile.one/smileone/metadata/images/20240722/1a1237e0-f201-443b-8217-ef3d5e2d1da2.png", dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
   { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_p6mKqcCjOewfB8yB61Xv2v-U2OcsQJ717g&s", dataAiHint: "treasure chest", price: 5000.00 },
@@ -366,3 +366,4 @@ export default function Home() {
     
 
     
+
