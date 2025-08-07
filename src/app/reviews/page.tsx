@@ -9,6 +9,8 @@ import Image from 'next/image';
 import { ChevronLeft, Star, ThumbsUp, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 // Types
 type Review = {
@@ -32,7 +34,9 @@ const sampleComments = [
     'So easy to use.',
     'Got my diamonds in seconds!',
     'Reliable and trustworthy.',
-    'Will definitely be back for more.'
+    'Will definitely be back for more.',
+    'Lol',
+    'Bzjz'
 ];
 
 // Generate a large number of fake reviews
@@ -41,7 +45,7 @@ const generateFakeReviews = (count: number): Review[] => {
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'gamer avatar',
-      purchase: 'Purchased 625 Diamond',
+      purchase: 'Purchased 100+10 Diamonds',
       rating: 5,
     },
     {
@@ -75,7 +79,7 @@ const generateFakeReviews = (count: number): Review[] => {
     const sample = sampleReviews[i % sampleReviews.length];
     const date = new Date();
     date.setDate(date.getDate() - (i % 30));
-    date.setFullYear(2024); // Use a valid recent year
+    date.setFullYear(2025);
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
@@ -88,8 +92,16 @@ const generateFakeReviews = (count: number): Review[] => {
   return reviews;
 };
 
-const allReviews = generateFakeReviews(523);
+const allReviews = generateFakeReviews(9647);
 const REVIEWS_PER_PAGE = 10;
+
+const ratingsDistribution = [
+    { stars: 5, percentage: 100, count: 9647 },
+    { stars: 4, percentage: 0, count: 0 },
+    { stars: 3, percentage: 0, count: 0 },
+    { stars: 2, percentage: 0, count: 0 },
+    { stars: 1, percentage: 0, count: 0 },
+]
 
 export default function ReviewsPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -138,7 +150,7 @@ export default function ReviewsPage() {
     }
     
     if (endPage < totalPages) {
-         if (endPage < totalPages -1) {
+         if (endPage < totalPages - 1) {
              pageNumbers.push(<span key="end-ellipsis" className="px-2">...</span>);
          }
         pageNumbers.push(<Button key="last" variant="ghost" size="icon" onClick={() => handlePageChange(totalPages)} className="h-8 w-8 text-xs">{totalPages}</Button>);
@@ -149,77 +161,128 @@ export default function ReviewsPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-grow bg-background text-foreground pt-14 font-body">
-        <div className="max-w-4xl mx-auto">
-          <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-            <Link href="/" className="flex items-center gap-2 text-primary">
-              <ChevronLeft className="h-4 w-4" />
-              <span className="text-xs font-medium">Back</span>
-            </Link>
-            <h1 className="text-base font-bold text-center flex-1 font-headline">User Reviews ({allReviews.length})</h1>
-            <div className="w-12"></div>
-          </header>
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
+        <Header />
+         <main className="flex-grow pt-14 font-body">
+            <div className="max-w-4xl mx-auto">
+                <div className="p-4 sm:p-6">
+                    <section className="flex justify-between items-center">
+                        <div>
+                            <h1 className="text-xl font-bold">Free Fire</h1>
+                            <p className="text-sm text-muted-foreground mt-1">Sales Volume: 100k+</p>
+                        </div>
+                        <Image src="https://placehold.co/80x80.png" alt="Free Fire" width={60} height={60} className="rounded-lg border" data-ai-hint="game character" />
+                    </section>
 
-          <div className="p-4 sm:p-6 text-xs">
-            <div className="space-y-4">
-              {paginatedReviews.map((review) => (
-                <Card key={review.id} className="bg-transparent shadow-none border-b rounded-none last:border-b-0">
-                  <CardContent className="p-4 pl-0">
-                    <div className="flex items-start gap-3">
-                      <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full" data-ai-hint={review.dataAiHint} />
-                      <div className="flex-1">
-                        <p className="text-sm font-semibold">{review.id}</p>
-                        <p className="text-xs text-muted-foreground">{review.date} | {review.purchase}</p>
-                        <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
-                          ))}
+                    <hr className="my-4"/>
+
+                    <section>
+                        <h2 className="text-base font-bold mb-3">Review: Free Fire Top-Up</h2>
+                        <div className="flex gap-6">
+                            <div className="flex flex-col items-center justify-center">
+                                <p className="text-5xl font-bold">5.0</p>
+                                <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className="w-5 h-5 fill-current" />
+                                    ))}
+                                </div>
+                                <p className="text-sm text-muted-foreground mt-1.5">{allReviews.length.toLocaleString()} reviews</p>
+                            </div>
+                            <div className="flex-1 space-y-1.5">
+                                {ratingsDistribution.map(item => (
+                                    <div key={item.stars} className="flex items-center gap-3 text-sm">
+                                        <span className="text-muted-foreground">{item.stars} stars</span>
+                                        <Progress value={item.percentage} className="h-2 flex-1" />
+                                        <span className="w-10 text-right text-muted-foreground">{item.percentage}%</span>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                        <p className="text-sm mt-2">{review.comment}</p>
-                        <div className="mt-3">
-                          <Button variant="outline" size="sm" className="text-xs h-7 rounded-full bg-secondary">
-                            <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
-                            Helpful ({review.helpfulCount.toLocaleString()})
-                          </Button>
+                        <div className="mt-4">
+                             <Select defaultValue="all">
+                                <SelectTrigger className="w-[180px] h-9 text-xs">
+                                    <SelectValue placeholder="All reviews" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">All reviews</SelectItem>
+                                    <SelectItem value="5">5 stars only</SelectItem>
+                                    <SelectItem value="4">4 stars only</SelectItem>
+                                    <SelectItem value="3">3 stars only</SelectItem>
+                                    <SelectItem value="2">2 stars only</SelectItem>
+                                    <SelectItem value="1">1 star only</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
-                      </div>
+                    </section>
+                </div>
+
+                <hr />
+
+                <div className="p-4 sm:p-6 text-xs">
+                    <div className="space-y-4">
+                    {paginatedReviews.map((review) => (
+                        <Card key={review.id} className="bg-transparent shadow-none border-0 p-0">
+                        <CardContent className="p-0">
+                            <div className="flex items-start gap-3">
+                            <div className="relative">
+                                <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full" data-ai-hint={review.dataAiHint} />
+                                <Badge className="absolute -bottom-1 -right-1 text-[10px] h-4 px-1 bg-blue-500 text-white">v{Math.floor(Math.random() * 2)+2}</Badge>
+                            </div>
+                            <div className="flex-1">
+                                <p className="text-sm font-semibold">{review.id}</p>
+                                <p className="text-xs text-muted-foreground">{review.date} | {review.purchase}</p>
+                                <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+                                {[...Array(5)].map((_, i) => (
+                                    <Star key={i} className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
+                                ))}
+                                </div>
+                                <p className="text-sm mt-2 flex items-center gap-2">
+                                    {review.comment}
+                                    <Button variant="link" className="text-xs p-0 h-auto text-muted-foreground hover:text-primary">
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                                        Translate
+                                    </Button>
+                                </p>
+                                <div className="mt-3">
+                                <Button variant="outline" size="sm" className="text-xs h-8 rounded-full bg-secondary hover:bg-muted">
+                                    <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
+                                    Helpful
+                                </Button>
+                                </div>
+                            </div>
+                            </div>
+                        </CardContent>
+                        </Card>
+                    ))}
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
 
-            <div className="mt-8 flex justify-center items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 px-3 text-xs"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-              >
-                <ChevronLeft className="h-3 w-3 mr-1" />
-                Previous
-              </Button>
-              {renderPageNumbers()}
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 px-3 text-xs"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-              >
-                Next
-                <ChevronRight className="h-3 w-3 ml-1" />
-              </Button>
+                    <div className="mt-8 flex justify-center items-center gap-2">
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 px-3 text-xs"
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        disabled={currentPage === 1}
+                    >
+                        <ChevronLeft className="h-3 w-3 mr-1" />
+                        Previous
+                    </Button>
+                    {renderPageNumbers()}
+                    <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-8 px-3 text-xs"
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        disabled={currentPage === totalPages}
+                    >
+                        Next
+                        <ChevronRight className="h-3 w-3 ml-1" />
+                    </Button>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </main>
+        </main>
       <Footer />
     </div>
   );
 }
-
-    

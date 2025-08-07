@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -64,7 +64,7 @@ const products: Product[] = [
   { id: 11, name: "14400 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
 
-const reviews: Review[] = [
+const initialReviews: Review[] = [
   {
     id: 'U1067483594',
     avatar: 'https://placehold.co/40x40.png',
@@ -72,7 +72,7 @@ const reviews: Review[] = [
     date: 'Mar 20, 2025',
     purchase: 'Purchased 625 Diamond',
     rating: 5,
-    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
+    comment: '',
     helpfulCount: 1274,
   },
   {
@@ -82,7 +82,7 @@ const reviews: Review[] = [
     date: 'Mar 19, 2025',
     purchase: 'Purchased 520+52 Diamonds',
     rating: 5,
-    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
+    comment: '',
     helpfulCount: 976,
   },
   {
@@ -92,7 +92,7 @@ const reviews: Review[] = [
     date: 'Mar 20, 2025',
     purchase: 'Purchased 625 Diamond',
     rating: 5,
-    comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
+    comment: '',
     helpfulCount: 897,
   },
 ];
@@ -149,7 +149,7 @@ const InfoSection = () => (
 );
 
 
-const UserReviews = () => (
+const UserReviews = ({reviews}: {reviews: Review[]}) => (
     <div className="mt-8">
         <div className="flex justify-between items-center mb-4">
             <h3 className="text-base font-bold font-headline">User Reviews (9,647)</h3>
@@ -197,6 +197,17 @@ const UserReviews = () => (
 export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
   const [quantity, setQuantity] = useState(1);
+  const [reviews, setReviews] = useState<Review[]>(initialReviews);
+
+  useEffect(() => {
+    // Randomize comments on initial load
+    setReviews(prevReviews =>
+      prevReviews.map(review => ({
+        ...review,
+        comment: sampleComments[Math.floor(Math.random() * sampleComments.length)]
+      }))
+    );
+  }, []);
 
   const handleProductSelect = (product: Product) => {
     setSelectedProduct(product);
@@ -302,7 +313,7 @@ export default function Home() {
 
           <InfoSection />
 
-          <UserReviews />
+          <UserReviews reviews={reviews} />
 
         </div>
 
