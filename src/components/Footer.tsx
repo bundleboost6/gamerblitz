@@ -2,12 +2,13 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Facebook, Instagram, Twitter, Youtube, Send } from 'lucide-react';
 
 const Footer = () => {
   return (
     <footer className="bg-card text-card-foreground border-t border-border font-body">
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           <div className="col-span-2 md:col-span-1">
             <h3 className="text-base font-bold font-headline">Diamond Dash</h3>
             <p className="text-xs text-muted-foreground mt-2">
@@ -38,6 +39,16 @@ const Footer = () => {
               <li><Link href="/refund-policy" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
               <li><Link href="/disclaimer" className="text-muted-foreground hover:text-primary">Disclaimer</Link></li>
             </ul>
+          </div>
+           <div>
+            <h4 className="font-semibold font-headline text-sm">Follow Us</h4>
+            <div className="flex items-center space-x-3 mt-3">
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Facebook className="h-5 w-5" /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram className="h-5 w-5" /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Send className="h-5 w-5" /></Link>
+                <Link href="#" className="text-muted-foreground hover:text-primary"><Youtube className="h-5 w-5" /></Link>
+            </div>
           </div>
           <div className="col-span-2 md:col-span-1">
             <h4 className="font-semibold font-headline text-sm">Newsletter</h4>
