@@ -2,9 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { ChevronLeft, Star, ThumbsUp, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -96,14 +94,15 @@ const allReviewsData = generateFakeReviews(9647);
 const REVIEWS_PER_PAGE = 10;
 
 const ratingsDistribution = [
-    { stars: 5, percentage: 100, count: 9647 },
-    { stars: 4, percentage: 0, count: 0 },
-    { stars: 3, percentage: 0, count: 0 },
+    { stars: 5, percentage: 95, count: 9165 },
+    { stars: 4, percentage: 4, count: 386 },
+    { stars: 3, percentage: 1, count: 96 },
     { stars: 2, percentage: 0, count: 0 },
     { stars: 1, percentage: 0, count: 0 },
 ]
 
 export default function ReviewsPage() {
+  const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const [allReviews, setAllReviews] = useState<Review[]>([]);
 
@@ -174,8 +173,14 @@ export default function ReviewsPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
-        <Header />
-         <main className="flex-grow pt-14 font-body">
+        <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+                <ChevronLeft className="h-5 w-5" />
+            </Button>
+            <h1 className="text-lg font-bold text-center flex-1 font-headline">Reviews</h1>
+            <div className="w-8"></div>
+        </header>
+         <main className="flex-grow font-body">
             <div className="max-w-4xl mx-auto">
                 <div className="p-4 sm:p-6">
                     <section className="flex justify-between items-center">
@@ -205,7 +210,7 @@ export default function ReviewsPage() {
                                     <div key={item.stars} className="flex items-center gap-3 text-sm">
                                         <span className="text-muted-foreground">{item.stars} stars</span>
                                         <Progress value={item.percentage} className="h-2 flex-1" />
-                                        <span className="w-10 text-right text-muted-foreground">{item.percentage}%</span>
+                                        <span className="w-10 text-right text-muted-foreground">{item.count.toLocaleString()}</span>
                                     </div>
                                 ))}
                             </div>
@@ -294,7 +299,8 @@ export default function ReviewsPage() {
                 </div>
             </div>
         </main>
-      <Footer />
     </div>
   );
 }
+
+    
