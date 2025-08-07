@@ -254,7 +254,7 @@ export default function Home() {
           {/* Hero Section */}
           <section className="mt-4 flex gap-3 items-start">
             <div className="relative w-20 h-20 flex-shrink-0">
-               <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={80} height={80} className="rounded-lg border border-border shadow-sm" data-ai-hint="game character"/>
+               <Image src="https://activeplayer.io/wp-content/uploads/preview/Free%20Fire%20MAX%20preview.png" alt="Free Fire Max" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
             </div>
             <div className="flex-1">
               <h2 className="text-base font-bold font-headline">Free Fire Max</h2>

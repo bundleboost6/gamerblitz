@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         hostname: 'st1.techlusive.in',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'activeplayer.io',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
