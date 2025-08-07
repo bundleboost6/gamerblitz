@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Pencil, IndianRupee, ChevronRight, X } from 'lucide-react';
+import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
 function PaymentPageContent() {
@@ -36,7 +36,11 @@ function PaymentPageContent() {
   return (
     <div className="min-h-screen bg-gray-50 text-foreground">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10">
+        <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ChevronLeft className="h-6 w-6" />
+        </Button>
         <h1 className="text-xl font-bold text-center flex-1">Payment</h1>
+        <div className="w-10"></div> {/* Spacer to balance the header */}
       </header>
 
       <main className="p-4 space-y-6 pb-28">
