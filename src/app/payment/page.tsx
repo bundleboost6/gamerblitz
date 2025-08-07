@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Pencil, IndianRupee } from 'lucide-react';
+import { Pencil, IndianRupee, ChevronRight } from 'lucide-react';
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
@@ -19,6 +19,9 @@ function PaymentPageContent() {
   const id = searchParams.get('id');
 
   const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
+  const convenienceFee = 5.00;
+  const finalTotal = (parseFloat(total) + convenienceFee).toFixed(2);
+
 
   const handleEditUid = () => {
     const params = new URLSearchParams();
@@ -90,7 +93,7 @@ function PaymentPageContent() {
                 </div>
                 <div className="flex justify-between text-muted-foreground text-sm">
                     <span>Convenience Fee</span>
-                    <span>₹5.00</span>
+                    <span>₹{convenienceFee.toFixed(2)}</span>
                 </div>
             </CardContent>
         </Card>
@@ -98,10 +101,16 @@ function PaymentPageContent() {
 
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-4">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-            <div>
-                <p className="text-lg font-bold">Total: ₹{(parseFloat(total) + 5.00).toFixed(2)}</p>
+            <div className="flex items-center gap-4">
+                <div>
+                    <div className="flex items-center gap-2">
+                        <p className="text-muted-foreground">Total Amount</p>
+                        <Button variant="link" className="p-0 h-auto text-blue-500">Details <ChevronRight className="h-4 w-4" /></Button>
+                    </div>
+                    <p className="text-2xl font-bold text-red-500">₹{finalTotal}</p>
+                </div>
             </div>
-            <Button className="bg-primary text-primary-foreground px-8 py-6 text-lg">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg">
                 Pay Now
             </Button>
         </div>
