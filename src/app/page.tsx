@@ -139,10 +139,10 @@ const InfoSection = () => (
 const UserReviews = () => (
     <div className="mt-8">
         <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-bold font-headline">User Reviews (9,647)</h3>
+            <h3 className="text-base font-bold font-headline">User Reviews (9,647)</h3>
             <div className="flex items-center gap-4 text-sm">
-                <Button variant="link" className="text-primary p-0 h-auto font-bold">All reviews</Button>
-                <Button variant="link" className="text-muted-foreground p-0 h-auto">Image</Button>
+                <Link href="/reviews" className="text-primary p-0 h-auto font-bold text-xs hover:underline">All reviews</Link>
+                <Button variant="link" className="text-muted-foreground p-0 h-auto text-xs">Image</Button>
             </div>
         </div>
         <div className="space-y-4">
@@ -173,7 +173,9 @@ const UserReviews = () => (
             ))}
         </div>
         <div className="mt-6 text-center">
-            <Button variant="outline" className="w-full sm:w-auto">Show more</Button>
+            <Link href="/reviews">
+                <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
+            </Link>
         </div>
     </div>
 )
@@ -230,7 +232,7 @@ export default function Home() {
                <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={80} height={80} className="rounded-lg border border-border shadow-sm" data-ai-hint="game character"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-lg font-bold font-headline">Free Fire Max</h2>
+              <h2 className="text-base font-bold font-headline">Free Fire Max</h2>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
               <div className="flex items-center gap-1.5 mt-1.5">
                 <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-[10px]">5.0</Badge>
@@ -252,7 +254,7 @@ export default function Home() {
 
           {/* Product Grid */}
           <section className="mt-6">
-            <h3 className="text-base font-bold font-headline mb-3">Select a top-up</h3>
+            <h3 className="text-sm font-bold font-headline mb-3">Select a top-up</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {products.map((product) => (
                 <Card 
@@ -336,3 +338,5 @@ export default function Home() {
     </>
   );
 }
+
+    
