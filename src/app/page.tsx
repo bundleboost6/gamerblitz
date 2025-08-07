@@ -62,53 +62,53 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-background text-foreground pb-28">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <header className="flex justify-between items-center py-4 sticky top-0 z-50 bg-background border-b border-border shadow-sm">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-primary rounded-full"></div>
-            <h1 className="text-2xl font-bold text-foreground">Diamond Dash</h1>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-full"></div>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">Diamond Dash</h1>
           </div>
-          <div className="relative flex-1 max-w-lg hidden sm:block">
+          <div className="relative flex-1 max-w-lg hidden sm:block mx-4">
             <Input placeholder="Search" className="bg-card border-border pl-10" />
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           </div>
-          <div className="flex items-center gap-4">
-            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <User className="mr-2 h-4 w-4" /> Guest Login
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs sm:text-sm">
+              <User className="mr-1 sm:mr-2 h-4 w-4" /> Guest Login
             </Button>
           </div>
         </header>
 
         {/* Hero Section */}
-        <section className="mt-8 flex gap-8 items-start">
-          <div className="relative w-40 h-40">
+        <section className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 sm:gap-8 items-center sm:items-start">
+          <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0">
              <Image src="https://placehold.co/160x160.png" alt="Free Fire Max" width={160} height={160} className="rounded-lg" data-ai-hint="game character"/>
           </div>
-          <div>
-            <h2 className="text-3xl font-bold">Free Fire Max Diamonds</h2>
-            <div className="flex items-center gap-2 mt-2">
+          <div className="text-center sm:text-left">
+            <h2 className="text-2xl sm:text-3xl font-bold">Free Fire Max Diamonds</h2>
+            <div className="flex items-center justify-center sm:justify-start gap-2 mt-2">
               <div className="flex items-center gap-1 text-yellow-400">
-                <Star className="w-5 h-5 fill-current" />
-                <Star className="w-5 h-5 fill-current" />
-                <Star className="w-5 h-5 fill-current" />
-                <Star className="w-5 h-5 fill-current" />
-                <Star className="w-5 h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
               </div>
-              <span className="text-muted-foreground">(1.1M+)</span>
+              <span className="text-xs sm:text-sm text-muted-foreground">(1.1M+)</span>
             </div>
-             <p className="text-green-600 mt-1 text-sm">9.8M+ Sold</p>
-             <div className="mt-4 flex gap-2">
-                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">Official Distributor</Button>
-                <Button variant="outline">Direct</Button>
-                <Button variant="outline">API</Button>
+             <p className="text-green-600 mt-1 text-xs sm:text-sm">9.8M+ Sold</p>
+             <div className="mt-3 sm:mt-4 flex gap-2 justify-center sm:justify-start">
+                <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm">Official Distributor</Button>
+                <Button size="sm" variant="outline" className="text-xs sm:text-sm">Direct</Button>
+                <Button size="sm" variant="outline" className="text-xs sm:text-sm">API</Button>
              </div>
           </div>
         </section>
 
         {/* Product Grid */}
-        <section className="mt-12">
-          <div className="grid grid-cols-2 gap-6">
+        <section className="mt-8 sm:mt-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
             {products.map((product) => (
               <Card 
                 key={product.id} 
@@ -117,17 +117,17 @@ export default function Home() {
               >
                 <CardContent className="p-0">
                   <div className="relative">
-                    <Image src={product.image} alt={product.name} width={300} height={200} className="w-full h-48 object-cover" data-ai-hint={product.dataAiHint} />
-                     <Badge className="absolute top-2 right-2 bg-primary/20 text-primary border-primary">TOP UP</Badge>
+                    <Image src={product.image} alt={product.name} width={300} height={200} className="w-full h-32 sm:h-48 object-cover" data-ai-hint={product.dataAiHint} />
+                     <Badge className="absolute top-2 right-2 bg-primary/20 text-primary border-primary text-xs">TOP UP</Badge>
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-bold text-lg truncate group-hover:text-primary">{product.name}</h3>
-                    <p className="text-sm text-muted-foreground">{product.seller}</p>
-                    <div className="mt-4 flex justify-between items-center">
-                      <div className="flex items-baseline gap-2">
-                        <p className="text-xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
+                  <div className="p-2 sm:p-4">
+                    <h3 className="font-bold text-sm sm:text-lg truncate group-hover:text-primary">{product.name}</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground">{product.seller}</p>
+                    <div className="mt-2 sm:mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                      <div className="flex items-baseline gap-1 sm:gap-2">
+                        <p className="text-base sm:text-xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
                         {product.originalPrice && (
-                          <p className="text-sm text-red-500 line-through">₹{product.originalPrice.toFixed(2)}</p>
+                          <p className="text-xs sm:text-sm text-red-500 line-through">₹{product.originalPrice.toFixed(2)}</p>
                         )}
                       </div>
                     </div>
@@ -138,7 +138,7 @@ export default function Home() {
           </div>
         </section>
         
-        <div className="text-center my-12">
+        <div className="text-center my-8 sm:my-12">
             <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 Load More
             </Button>
@@ -147,26 +147,26 @@ export default function Home() {
 
       {/* Sticky Bottom Bar */}
       {selectedProduct && (
-          <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-4 z-50">
-            <div className="max-w-7xl mx-auto flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <Button variant="outline" size="icon" onClick={() => handleQuantityChange(-1)}><Minus/></Button>
-                  <span className="font-bold text-lg w-10 text-center">{quantity}</span>
-                  <Button variant="outline" size="icon" onClick={() => handleQuantityChange(1)}><Plus/></Button>
+          <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-3 sm:p-4 z-50">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 sm:gap-4 flex-1">
+                <div className="flex items-center gap-1 sm:gap-2">
+                  <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10" onClick={() => handleQuantityChange(-1)}><Minus className="h-4 w-4"/></Button>
+                  <span className="font-bold text-base sm:text-lg w-8 sm:w-10 text-center">{quantity}</span>
+                  <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                 </div>
-                <div>
-                  <p className="font-bold text-lg">{selectedProduct.name}</p>
-                  <p className="text-xl font-bold text-primary">Total: ₹{(selectedProduct.price * quantity).toFixed(2)}</p>
+                <div className="hidden sm:block">
+                  <p className="font-bold text-sm sm:text-lg">{selectedProduct.name}</p>
+                  <p className="text-base sm:text-xl font-bold text-primary">Total: ₹{(selectedProduct.price * quantity).toFixed(2)}</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4">
-                  <Button variant="outline" size="icon">
-                      <ShoppingCart/>
+              <div className="flex items-center gap-2 sm:gap-4">
+                  <Button variant="outline" size="icon" className="h-8 w-8 sm:h-10 sm:w-10">
+                      <ShoppingCart className="h-4 w-4 sm:h-5 sm:w-5"/>
                   </Button>
                   <Link href={generateOrderUrl()}>
-                    <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8">
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground sm:px-8 h-10 text-sm">
                         Top Up
                     </Button>
                   </Link>
