@@ -35,6 +35,7 @@ const products: Product[] = [
   { id: 8, name: "5800 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "esports prize", price: 4100.00 },
   { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
   { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "treasure chest", price: 5000.00 },
+  { id: 11, name: "14400 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
 
 export default function Home() {
