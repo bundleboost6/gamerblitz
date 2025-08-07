@@ -51,7 +51,7 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-1">Applicable Server</h3>
-            <p>Indonesia & Singapore Only. Other servers are not supported.</p>
+            <p>India Only. Other countries are not supported.</p>
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-1">Required Information</h3>
