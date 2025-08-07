@@ -1,19 +1,21 @@
 
 "use client";
 
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft, QrCode } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from "@/components/ui/label"
 
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const [paymentMethod, setPaymentMethod] = useState('upi');
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -80,36 +82,39 @@ function PaymentPageContent() {
                 <CardTitle className="text-base font-headline">Payment Method</CardTitle>
             </CardHeader>
             <CardContent className="p-4 pt-0">
-                <Tabs defaultValue="upi" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="upi" className="text-xs">
-                            <IndianRupee className="mr-1.5 h-4 w-4"/> UPI
-                        </TabsTrigger>
-                        <TabsTrigger value="qrcode" className="text-xs">
-                            <QrCode className="mr-1.5 h-4 w-4"/> QR Code
-                        </TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="upi">
-                       <div className="flex items-center justify-between p-3 border rounded-lg bg-yellow-50 dark:bg-yellow-50/10 border-yellow-200 dark:border-yellow-900/50 mt-4">
-                            <div className="flex items-center gap-3">
-                                <div className="p-1.5 bg-white rounded-md border">
-                                    <IndianRupee className="h-5 w-5 text-yellow-500" />
-                                </div>
-                                <div>
-                                    <p className="font-bold text-sm">UPI</p>
-                                    <p className="text-xs text-muted-foreground">Pay with any UPI app</p>
-                                </div>
+                <RadioGroup defaultValue="upi" value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
+                    <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
+                         <div className="flex items-center gap-3">
+                            <div className="p-1.5 bg-white rounded-md border">
+                                <IndianRupee className="h-5 w-5 text-primary" />
                             </div>
-                            <div className="w-4 h-4 rounded-full bg-primary border-2 border-background ring-1 ring-primary"></div>
+                            <div>
+                                <p className="font-bold text-sm">UPI</p>
+                                <p className="text-xs text-muted-foreground">Pay with any UPI app</p>
+                            </div>
                         </div>
-                    </TabsContent>
-                    <TabsContent value="qrcode">
-                        <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-100 dark:bg-gray-800 mt-4">
-                            <Image src="https://placehold.co/200x200.png" alt="QR Code" width={128} height={128} data-ai-hint="qr code" className="rounded-md"/>
-                            <p className="mt-3 text-xs text-muted-foreground">Scan the QR code to pay</p>
+                        <RadioGroupItem value="upi" id="upi" />
+                    </Label>
+                     <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
+                         <div className="flex items-center gap-3">
+                            <div className="p-1.5 bg-white rounded-md border">
+                                <QrCode className="h-5 w-5 text-primary" />
+                            </div>
+                            <div>
+                                <p className="font-bold text-sm">QR Code</p>
+                                <p className="text-xs text-muted-foreground">Scan and pay</p>
+                            </div>
                         </div>
-                    </TabsContent>
-                </Tabs>
+                        <RadioGroupItem value="qrcode" id="qrcode" />
+                    </Label>
+                </RadioGroup>
+
+                {paymentMethod === 'qrcode' && (
+                    <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-100 dark:bg-gray-800 mt-4">
+                        <Image src="https://placehold.co/200x200.png" alt="QR Code" width={128} height={128} data-ai-hint="qr code" className="rounded-md"/>
+                        <p className="mt-3 text-xs text-muted-foreground">Scan the QR code to pay</p>
+                    </div>
+                )}
             </CardContent>
         </Card>
 
@@ -206,3 +211,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
