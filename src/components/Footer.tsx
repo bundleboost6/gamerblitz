@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="bg-card text-card-foreground border-t border-border font-body">
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           <div className="col-span-2 md:col-span-1">
             <h3 className="text-base font-bold font-headline">Diamond Dash</h3>
             <p className="text-xs text-muted-foreground mt-2">
@@ -18,9 +18,16 @@ const Footer = () => {
             <h4 className="font-semibold font-headline text-sm">Quick Links</h4>
             <ul className="mt-3 space-y-1.5 text-xs">
               <li><Link href="/" className="text-muted-foreground hover:text-primary">Home</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Games</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Promotions</Link></li>
+              <li><Link href="/promotions" className="text-muted-foreground hover:text-primary">Promotions</Link></li>
               <li><Link href="#" className="text-muted-foreground hover:text-primary">Support</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold font-headline text-sm">About</h4>
+            <ul className="mt-3 space-y-1.5 text-xs">
+              <li><Link href="/about-us" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+              <li><Link href="/career" className="text-muted-foreground hover:text-primary">Careers</Link></li>
+              <li><Link href="/affiliate" className="text-muted-foreground hover:text-primary">Affiliate Program</Link></li>
             </ul>
           </div>
           <div>
@@ -29,13 +36,14 @@ const Footer = () => {
               <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
               <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
               <li><Link href="/refund-policy" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
+              <li><Link href="/disclaimer" className="text-muted-foreground hover:text-primary">Disclaimer</Link></li>
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <h4 className="font-semibold font-headline text-sm">Newsletter</h4>
             <p className="text-xs text-muted-foreground mt-3">Subscribe for updates and exclusive offers.</p>
             <div className="flex mt-2">
-              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs rounded-r-none" />
+              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs rounded-r-none focus-visible:ring-0 focus-visible:ring-offset-0" />
               <Button size="sm" className="text-xs rounded-l-none">Subscribe</Button>
             </div>
           </div>
