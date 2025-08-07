@@ -80,7 +80,6 @@ const generateFakeReviews = (count: number): Review[] => {
     const sample = sampleReviews[i % sampleReviews.length];
     const date = new Date();
     date.setDate(date.getDate() - (i % 30));
-    date.setFullYear(2025);
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
@@ -181,16 +180,16 @@ export default function ReviewsPage() {
                 <div className="p-4 sm:p-6">
                     <section className="flex justify-between items-center">
                         <div>
-                            <h1 className="text-xl font-bold">Free Fire</h1>
+                            <h1 className="text-xl font-bold">Free Fire Max</h1>
                             <p className="text-sm text-muted-foreground mt-1">Sales Volume: 100k+</p>
                         </div>
-                        <Image src="https://placehold.co/80x80.png" alt="Free Fire" width={60} height={60} className="rounded-lg border" data-ai-hint="game character" />
+                        <Image src="https://activeplayer.io/wp-content/uploads/preview/Free%20Fire%20MAX%20preview.png" alt="Free Fire Max" width={60} height={60} className="rounded-lg border" data-ai-hint="game logo" />
                     </section>
 
                     <hr className="my-4"/>
 
                     <section>
-                        <h2 className="text-base font-bold mb-3">Review: Free Fire Top-Up</h2>
+                        <h2 className="text-base font-bold mb-3">Review: Free Fire Max Top-Up</h2>
                         <div className="flex gap-6">
                             <div className="flex flex-col items-center justify-center">
                                 <p className="text-5xl font-bold">5.0</p>
