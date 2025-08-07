@@ -11,6 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import { Separator } from '@/components/ui/separator';
 
 // Types
 type Product = {
@@ -37,6 +38,98 @@ const products: Product[] = [
   { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "treasure chest", price: 5000.00 },
   { id: 11, name: "14400 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
+
+const InfoSection = () => (
+    <div className="mt-8 space-y-6 text-xs text-muted-foreground">
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">Free Fire Diamond Top-up Guidance</h3>
+            <p>Please make sure to fill in the correct Player UID. We are not responsible for any wrong top-up due to incorrect ID provided.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-1">Applicable Platform</h3>
+            <p>Mobile Game</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-1">Applicable Server</h3>
+            <p>Indonesia & Singapore Only. Other servers are not supported.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-1">Required Information</h3>
+            <p className="text-red-500">Player UID</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-1">Free Fire Recharge Result</h3>
+            <p>After the recharge is successful, you can log in to the game to check the diamond balance.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to get Free Fire UID + Character Name in the game?</h3>
+            <Image src="https://placehold.co/600x300.png" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">What is Free Fire?</h3>
+            <p>Free Fire is a world-renowned survival shooter game available on mobile. Each 10-minute game places you on a remote island where you are pit against 49 other players, all seeking survival. Players freely choose their starting point with their parachute, and aim to stay in the safe zone for as long as possible.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">What are Free Fire Diamonds?</h3>
+            <p>Free Fire Diamonds are the in-game currency used to purchase items and cosmetics to enhance your gaming experience. Players can buy weapon skins, characters, and other premium items.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">Why should you top up Free Fire Diamonds?</h3>
+            <p>Topping up Free Fire Diamonds allows you to access exclusive content, special characters, and unique weapon skins that are not available for free. It gives you a competitive edge and a more personalized gameplay experience.</p>
+        </div>
+        <div>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on Diamond Dash?</h3>
+            <ol className="list-decimal list-inside space-y-1 pl-4">
+                <li>Select the amount of diamonds you want to purchase.</li>
+                <li>Enter your Player UID.</li>
+                <li>Proceed to payment and select your preferred payment method.</li>
+                <li>Once the payment is complete, the diamonds will be added to your account instantly.</li>
+            </ol>
+        </div>
+    </div>
+);
+
+
+const UserReviews = () => (
+    <div className="mt-8">
+        <h3 className="text-lg font-bold font-headline mb-4">User Reviews</h3>
+        <Card>
+            <CardContent className="p-4">
+                <div className="flex items-center gap-4">
+                    <div className="flex flex-col items-center">
+                        <p className="text-4xl font-bold">5.0</p>
+                        <div className="flex text-yellow-400">
+                           <Star className="w-5 h-5 fill-current" />
+                           <Star className="w-5 h-5 fill-current" />
+                           <Star className="w-5 h-5 fill-current" />
+                           <Star className="w-5 h-5 fill-current" />
+                           <Star className="w-5 h-5 fill-current" />
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">9,643 Ratings</p>
+                    </div>
+                    <div className="flex-1 text-xs">
+                        <div className="flex items-center gap-2">
+                           <span>5</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '90%'}}></div></div><span>90%</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                           <span>4</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '6%'}}></div></div><span>6%</span>
+                        </div>
+                         <div className="flex items-center gap-2">
+                           <span>3</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '2%'}}></div></div><span>2%</span>
+                        </div>
+                         <div className="flex items-center gap-2">
+                           <span>2</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '1%'}}></div></div><span>1%</span>
+                        </div>
+                         <div className="flex items-center gap-2">
+                           <span>1</span><Star className="w-3 h-3 text-yellow-400 fill-current" /><div className="bg-gray-200 h-1.5 rounded-full w-full"><div className="bg-yellow-400 h-1.5 rounded-full" style={{width: '1%'}}></div></div><span>1%</span>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+    </div>
+)
+
 
 export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
@@ -68,51 +161,51 @@ export default function Home() {
       <main className="min-h-screen bg-background text-foreground pb-28 pt-16 font-body">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex justify-around items-center py-2.5 border-b border-border text-muted-foreground">
+          <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
              <div className="flex items-center gap-1.5">
-                <Zap className="w-4 h-4 text-yellow-500"/>
+                <Zap className="w-3.5 h-3.5 text-yellow-500"/>
                 <span className="text-xs font-medium">Fast</span>
              </div>
              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-green-500"/>
+                <ShieldCheck className="w-3.5 h-3.5 text-green-500"/>
                 <span className="text-xs font-medium">Safe</span>
              </div>
              <div className="flex items-center gap-1.5">
-                <Headset className="w-4 h-4 text-blue-500"/>
+                <Headset className="w-3.5 h-3.5 text-blue-500"/>
                 <span className="text-xs font-medium">24/7</span>
              </div>
           </div>
 
           {/* Hero Section */}
-          <section className="mt-4 sm:mt-6 flex gap-4 items-start">
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
-               <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={96} height={96} className="rounded-lg border border-border shadow-sm" data-ai-hint="game character"/>
+          <section className="mt-4 flex gap-3 items-start">
+            <div className="relative w-20 h-20 flex-shrink-0">
+               <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={80} height={80} className="rounded-lg border border-border shadow-sm" data-ai-hint="game character"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-xl sm:text-2xl font-bold font-headline">Free Fire Max</h2>
-              <p className="text-xs text-muted-foreground mt-1">100k+ Sold</p>
-              <div className="flex items-center gap-2 mt-2">
-                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-xs">5.0</Badge>
+              <h2 className="text-lg font-bold font-headline">Free Fire Max</h2>
+              <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
+              <div className="flex items-center gap-1.5 mt-1.5">
+                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-[10px]">5.0</Badge>
                 <div className="flex items-center text-yellow-400">
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
-                  <Star className="w-4 h-4 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
                  <span className="text-xs text-muted-foreground">(9,643)</span>
               </div>
             </div>
-            <div className="relative w-20 h-10 sm:w-28 sm:h-14 flex-shrink-0 self-center">
+            <div className="relative w-20 h-10 self-center">
               <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box discount"/>
             </div>
           </section>
 
 
           {/* Product Grid */}
-          <section className="mt-6 sm:mt-8">
-            <h3 className="text-lg font-bold font-headline mb-4">Select a top-up</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+          <section className="mt-6">
+            <h3 className="text-base font-bold font-headline mb-3">Select a top-up</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
               {products.map((product) => (
                 <Card 
                   key={product.id} 
@@ -120,18 +213,18 @@ export default function Home() {
                   onClick={() => handleProductSelect(product)}
                 >
                   <CardContent className="p-0">
-                    <div className="relative h-24 sm:h-28">
+                    <div className="relative h-20 sm:h-24">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-1.5 right-1.5 bg-primary/20 text-primary border-primary text-xs font-semibold">TOP UP</Badge>
+                       <Badge className="absolute top-1.5 right-1.5 bg-primary/20 text-primary border-primary text-[10px] font-semibold">TOP UP</Badge>
                     </div>
-                    <div className="p-2 sm:p-3">
-                      <h3 className="font-bold text-sm truncate group-hover:text-primary">{product.name}</h3>
+                    <div className="p-2">
+                      <h3 className="font-bold text-xs sm:text-sm truncate group-hover:text-primary">{product.name}</h3>
                       <p className="text-xs text-muted-foreground">{product.seller}</p>
-                      <div className="mt-1.5 flex flex-col items-start">
-                        <div className="flex items-baseline gap-1.5">
-                          <p className="text-base font-bold text-red-600">₹{product.price.toFixed(2)}</p>
+                      <div className="mt-1 flex flex-col items-start">
+                        <div className="flex items-baseline gap-1">
+                          <p className="text-sm sm:text-base font-bold text-red-600">₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
-                            <p className="text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                            <p className="text-[10px] sm:text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
                         </div>
                       </div>
@@ -141,30 +234,36 @@ export default function Home() {
               ))}
             </div>
           </section>
+
+          <Separator className="my-6" />
+
+          <InfoSection />
+
+          <UserReviews />
+
         </div>
 
         {/* Sticky Bottom Bar */}
         {selectedProduct && (
-            <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-2.5 sm:p-4 z-50">
-              <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-                <div className="flex items-center gap-3 sm:gap-4 flex-1">
+            <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t border-border shadow-lg p-2 z-50">
+              <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+                <div className="flex items-center gap-3 flex-1">
                     <div>
                         {selectedProduct.originalPrice && (
-                             <div className="inline-flex items-center text-orange-600 text-[10px] px-1.5 py-0.5 rounded-md mb-0.5 bg-orange-100" style={{background: 'linear-gradient(to right, rgba(255,165,0,0.1), rgba(255,165,0,0.2))'}}>
+                             <div className="inline-flex items-center text-orange-500 text-[10px] px-1 py-0 rounded-md mb-0.5 bg-orange-500/10 border border-orange-500/20" >
                                 Savings ₹{((selectedProduct.originalPrice - selectedProduct.price) * quantity).toFixed(2)}
-                                <ChevronRight className="h-3 w-3 ml-0.5" />
                             </div>
                         )}
-                        <p className="text-lg sm:text-xl font-bold text-red-600">
+                        <p className="text-base sm:text-lg font-bold text-red-600">
                             ₹{(selectedProduct.price * quantity).toFixed(2)}
                         </p>
                     </div>
-                    <div className="hidden sm:flex items-center gap-2">
-                        <p className="text-sm text-muted-foreground">Quantity</p>
-                        <div className="flex items-center gap-1">
-                            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}><Minus className="h-4 w-4"/></Button>
-                            <span className="font-bold text-base w-10 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
-                            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
+                    <div className="hidden sm:flex items-center gap-1">
+                        <p className="text-xs text-muted-foreground">Quantity</p>
+                        <div className="flex items-center">
+                            <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => handleQuantityChange(-1)}><Minus className="h-3.5 w-3.5"/></Button>
+                            <span className="font-bold text-sm w-8 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-0.5 mx-0.5">{quantity}</span>
+                            <Button variant="outline" size="icon" className="h-7 w-7" onClick={() => handleQuantityChange(1)}><Plus className="h-3.5 w-3.5"/></Button>
                         </div>
                     </div>
                 </div>
@@ -176,7 +275,7 @@ export default function Home() {
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                   </div>
                   <Link href={generateOrderUrl()}>
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm px-4 sm:px-8 py-4 sm:py-5">
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm px-4 h-9 sm:h-10 sm:px-6">
                         Top-up Now
                     </Button>
                   </Link>
