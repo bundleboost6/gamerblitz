@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Search, Star } from 'lucide-react';
+import { Search, Star, User } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
@@ -36,21 +36,22 @@ const products: Product[] = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground p-4">
-      <div className="max-w-7xl mx-auto">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
-        <header className="flex justify-between items-center py-4">
+        <header className="flex justify-between items-center py-4 sticky top-0 z-50 bg-background border-b border-border shadow-sm">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 bg-primary rounded-full"></div>
-            <h1 className="text-2xl font-bold text-primary-foreground">LOKEE</h1>
+            <h1 className="text-2xl font-bold text-foreground">LOKEE</h1>
           </div>
-          <div className="relative flex-1 max-w-lg">
+          <div className="relative flex-1 max-w-lg hidden sm:block">
             <Input placeholder="Search" className="bg-card border-border pl-10" />
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost">Login</Button>
-            <Button className="bg-primary text-primary-foreground">Register</Button>
+            <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
+              <User className="mr-2 h-4 w-4" /> Guest Login
+            </Button>
           </div>
         </header>
 
@@ -111,7 +112,7 @@ export default function Home() {
           </div>
         </section>
         
-        <div className="text-center mt-12">
+        <div className="text-center my-12">
             <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
                 Load More
             </Button>
