@@ -67,51 +67,51 @@ export default function Home() {
       <main className="min-h-screen bg-background text-foreground pb-28 pt-16 font-body">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex justify-around items-center py-3 border-b border-border text-muted-foreground">
-             <div className="flex items-center gap-2">
-                <Zap className="w-5 h-5 text-yellow-500"/>
-                <span className="text-sm font-medium">Fast</span>
+          <div className="flex justify-around items-center py-2.5 border-b border-border text-muted-foreground">
+             <div className="flex items-center gap-1.5">
+                <Zap className="w-4 h-4 text-yellow-500"/>
+                <span className="text-xs font-medium">Fast</span>
              </div>
-             <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-green-500"/>
-                <span className="text-sm font-medium">Safe</span>
+             <div className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-green-500"/>
+                <span className="text-xs font-medium">Safe</span>
              </div>
-             <div className="flex items-center gap-2">
-                <Headset className="w-5 h-5 text-blue-500"/>
-                <span className="text-sm font-medium">24/7</span>
+             <div className="flex items-center gap-1.5">
+                <Headset className="w-4 h-4 text-blue-500"/>
+                <span className="text-xs font-medium">24/7</span>
              </div>
           </div>
 
           {/* Hero Section */}
-          <section className="mt-6 sm:mt-8 flex gap-4 sm:gap-6 items-start">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
-               <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={112} height={112} className="rounded-lg border-2 border-border shadow-md" data-ai-hint="game character"/>
+          <section className="mt-4 sm:mt-6 flex gap-4 items-start">
+            <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
+               <Image src="https://placehold.co/112x112.png" alt="Free Fire Max" width={96} height={96} className="rounded-lg border border-border shadow-sm" data-ai-hint="game character"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-2xl sm:text-3xl font-bold font-headline">Free Fire Max</h2>
-              <p className="text-sm text-muted-foreground mt-1">100k+ Sold</p>
+              <h2 className="text-xl sm:text-2xl font-bold font-headline">Free Fire Max</h2>
+              <p className="text-xs text-muted-foreground mt-1">100k+ Sold</p>
               <div className="flex items-center gap-2 mt-2">
-                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-2 py-0.5 text-sm">5.0</Badge>
+                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-xs">5.0</Badge>
                 <div className="flex items-center text-yellow-400">
-                  <Star className="w-5 h-5 fill-current" />
-                  <Star className="w-5 h-5 fill-current" />
-                  <Star className="w-5 h-5 fill-current" />
-                  <Star className="w-5 h-5 fill-current" />
-                  <Star className="w-5 h-5 fill-current" />
+                  <Star className="w-4 h-4 fill-current" />
+                  <Star className="w-4 h-4 fill-current" />
+                  <Star className="w-4 h-4 fill-current" />
+                  <Star className="w-4 h-4 fill-current" />
+                  <Star className="w-4 h-4 fill-current" />
                 </div>
-                 <span className="text-sm text-muted-foreground">(9,643)</span>
+                 <span className="text-xs text-muted-foreground">(9,643)</span>
               </div>
             </div>
-            <div className="relative w-24 h-12 sm:w-36 sm:h-16 flex-shrink-0 self-center">
+            <div className="relative w-20 h-10 sm:w-28 sm:h-14 flex-shrink-0 self-center">
               <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box discount"/>
             </div>
           </section>
 
 
           {/* Product Grid */}
-          <section className="mt-8 sm:mt-12">
-            <h3 className="text-xl font-bold font-headline mb-4 sm:mb-6">Select a top-up</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <section className="mt-6 sm:mt-8">
+            <h3 className="text-lg font-bold font-headline mb-4">Select a top-up</h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
               {products.map((product) => (
                 <Card 
                   key={product.id} 
@@ -119,18 +119,18 @@ export default function Home() {
                   onClick={() => handleProductSelect(product)}
                 >
                   <CardContent className="p-0">
-                    <div className="relative h-28 sm:h-32">
+                    <div className="relative h-24 sm:h-28">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-2 right-2 bg-primary/20 text-primary border-primary text-xs font-semibold">TOP UP</Badge>
+                       <Badge className="absolute top-1.5 right-1.5 bg-primary/20 text-primary border-primary text-xs font-semibold">TOP UP</Badge>
                     </div>
-                    <div className="p-3">
-                      <h3 className="font-bold text-base truncate group-hover:text-primary">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground">{product.seller}</p>
-                      <div className="mt-2 flex flex-col items-start">
+                    <div className="p-2 sm:p-3">
+                      <h3 className="font-bold text-sm truncate group-hover:text-primary">{product.name}</h3>
+                      <p className="text-xs text-muted-foreground">{product.seller}</p>
+                      <div className="mt-1.5 flex flex-col items-start">
                         <div className="flex items-baseline gap-1.5">
-                          <p className="text-lg font-bold text-red-600">₹{product.price.toFixed(2)}</p>
+                          <p className="text-base font-bold text-red-600">₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
-                            <p className="text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                            <p className="text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
                         </div>
                       </div>
@@ -144,17 +144,17 @@ export default function Home() {
 
         {/* Sticky Bottom Bar */}
         {selectedProduct && (
-            <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-3 sm:p-4 z-50">
-              <div className="max-w-4xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+            <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-2.5 sm:p-4 z-50">
+              <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
                 <div className="flex items-center gap-3 sm:gap-4 flex-1">
                     <div>
                         {selectedProduct.originalPrice && (
-                             <div className="inline-flex items-center text-orange-600 text-xs px-2 py-1 rounded-md mb-1 bg-orange-100" style={{background: 'linear-gradient(to right, rgba(255,165,0,0.1), rgba(255,165,0,0.2))'}}>
+                             <div className="inline-flex items-center text-orange-600 text-[10px] px-1.5 py-0.5 rounded-md mb-0.5 bg-orange-100" style={{background: 'linear-gradient(to right, rgba(255,165,0,0.1), rgba(255,165,0,0.2))'}}>
                                 Savings ₹{((selectedProduct.originalPrice - selectedProduct.price) * quantity).toFixed(2)}
-                                <ChevronRight className="h-4 w-4 ml-1" />
+                                <ChevronRight className="h-3 w-3 ml-0.5" />
                             </div>
                         )}
-                        <p className="text-xl sm:text-2xl font-bold text-red-600">
+                        <p className="text-lg sm:text-xl font-bold text-red-600">
                             ₹{(selectedProduct.price * quantity).toFixed(2)}
                         </p>
                     </div>
@@ -162,7 +162,7 @@ export default function Home() {
                         <p className="text-sm text-muted-foreground">Quantity</p>
                         <div className="flex items-center gap-1">
                             <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}><Minus className="h-4 w-4"/></Button>
-                            <span className="font-bold text-lg w-10 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
+                            <span className="font-bold text-base w-10 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
                             <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                         </div>
                     </div>
@@ -171,11 +171,11 @@ export default function Home() {
                 <div className="flex items-center gap-2">
                   <div className="flex sm:hidden items-center gap-1">
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}><Minus className="h-4 w-4"/></Button>
-                      <span className="font-bold text-base w-8 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
+                      <span className="font-bold text-sm w-8 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                   </div>
                   <Link href={generateOrderUrl()}>
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base px-6 sm:px-10 py-5 sm:py-6">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm px-4 sm:px-8 py-4 sm:py-5">
                         Top-up Now
                     </Button>
                   </Link>

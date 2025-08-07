@@ -40,35 +40,35 @@ function PaymentPageContent() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
-      <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10">
-        <Button variant="ghost" size="icon" onClick={() => router.back()}>
-            <ChevronLeft className="h-6 w-6" />
+      <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
+        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+            <ChevronLeft className="h-5 w-5" />
         </Button>
-        <h1 className="text-xl font-bold text-center flex-1 font-headline">Payment</h1>
-        <div className="w-10"></div> {/* Spacer to balance the header */}
+        <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
+        <div className="w-8"></div> {/* Spacer to balance the header */}
       </header>
 
-      <main className="p-4 space-y-6 pb-32 max-w-2xl mx-auto">
+      <main className="p-4 space-y-4 pb-28 max-w-2xl mx-auto">
         <Card className="shadow-sm">
-            <CardHeader>
+            <CardHeader className="p-4">
                 <div className="flex justify-between items-center">
-                <CardTitle className="text-lg font-headline">Player Information</CardTitle>
-                <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary">
-                    <Pencil className="h-4 w-4" /> Edit
+                <CardTitle className="text-base font-headline">Player Information</CardTitle>
+                <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8">
+                    <Pencil className="h-3 w-3" /> Edit
                 </Button>
                 </div>
             </CardHeader>
-            <CardContent className="space-y-4 text-base">
+            <CardContent className="p-4 pt-0 space-y-3 text-sm">
                 <div className="flex items-center gap-4">
-                    {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
-                    <div className="grid grid-cols-2 flex-1 gap-x-4 gap-y-2">
+                    {image && <Image src={image} alt={name} width={48} height={48} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
+                    <div className="grid grid-cols-2 flex-1 gap-x-4 gap-y-1">
                         <span className="text-muted-foreground">Product</span>
                         <span className="font-semibold text-right">{name}</span>
                         <span className="text-muted-foreground">Price</span>
                         <span className="font-semibold text-right">₹{parseFloat(price).toFixed(2)}</span>
                     </div>
                 </div>
-                <div className="flex justify-between items-center border-t pt-4 mt-4">
+                <div className="flex justify-between items-center border-t pt-3 mt-3">
                     <span className="text-muted-foreground">Player UID</span>
                     <span className="font-semibold">{uid}</span>
                 </div>
@@ -76,37 +76,37 @@ function PaymentPageContent() {
         </Card>
 
         <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle className="text-lg font-headline">Payment Method</CardTitle>
+            <CardHeader className="p-4">
+                <CardTitle className="text-base font-headline">Payment Method</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-4 pt-0">
                 <Tabs defaultValue="upi" className="w-full">
                     <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="upi" className="text-sm">
-                            <IndianRupee className="mr-2 h-4 w-4"/> UPI
+                        <TabsTrigger value="upi" className="text-xs">
+                            <IndianRupee className="mr-1.5 h-4 w-4"/> UPI
                         </TabsTrigger>
-                        <TabsTrigger value="qrcode" className="text-sm">
-                            <QrCode className="mr-2 h-4 w-4"/> QR Code
+                        <TabsTrigger value="qrcode" className="text-xs">
+                            <QrCode className="mr-1.5 h-4 w-4"/> QR Code
                         </TabsTrigger>
                     </TabsList>
                     <TabsContent value="upi">
-                       <div className="flex items-center justify-between p-4 border rounded-lg bg-yellow-50 dark:bg-yellow-50/10 border-yellow-200 dark:border-yellow-900/50 mt-4">
-                            <div className="flex items-center gap-4">
-                                <div className="p-2 bg-white rounded-md border">
-                                    <IndianRupee className="h-6 w-6 text-yellow-500" />
+                       <div className="flex items-center justify-between p-3 border rounded-lg bg-yellow-50 dark:bg-yellow-50/10 border-yellow-200 dark:border-yellow-900/50 mt-4">
+                            <div className="flex items-center gap-3">
+                                <div className="p-1.5 bg-white rounded-md border">
+                                    <IndianRupee className="h-5 w-5 text-yellow-500" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-base">UPI</p>
-                                    <p className="text-sm text-muted-foreground">Pay with any UPI app</p>
+                                    <p className="font-bold text-sm">UPI</p>
+                                    <p className="text-xs text-muted-foreground">Pay with any UPI app</p>
                                 </div>
                             </div>
-                            <div className="w-5 h-5 rounded-full bg-primary border-4 border-background ring-2 ring-primary"></div>
+                            <div className="w-4 h-4 rounded-full bg-primary border-2 border-background ring-1 ring-primary"></div>
                         </div>
                     </TabsContent>
                     <TabsContent value="qrcode">
                         <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-100 dark:bg-gray-800 mt-4">
-                            <Image src="https://placehold.co/200x200.png" alt="QR Code" width={160} height={160} data-ai-hint="qr code" className="rounded-md"/>
-                            <p className="mt-4 text-sm text-muted-foreground">Scan the QR code to pay</p>
+                            <Image src="https://placehold.co/200x200.png" alt="QR Code" width={128} height={128} data-ai-hint="qr code" className="rounded-md"/>
+                            <p className="mt-3 text-xs text-muted-foreground">Scan the QR code to pay</p>
                         </div>
                     </TabsContent>
                 </Tabs>
@@ -114,10 +114,10 @@ function PaymentPageContent() {
         </Card>
 
         <Card className="shadow-sm">
-            <CardHeader>
-                <CardTitle className="text-lg font-headline">Price Details</CardTitle>
+            <CardHeader className="p-4">
+                <CardTitle className="text-base font-headline">Price Details</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 text-base">
+            <CardContent className="p-4 pt-0 space-y-2 text-sm">
                 <div className="flex justify-between">
                     <span className="text-muted-foreground">Price</span>
                     <span>₹{total.toFixed(2)}</span>
@@ -130,7 +130,7 @@ function PaymentPageContent() {
                      <span className="text-muted-foreground">Platform Fee</span>
                     <span>+₹{platformFee.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-lg border-t pt-3 mt-3">
+                <div className="flex justify-between font-bold text-base border-t pt-2 mt-2">
                     <span>Total Amount</span>
                     <span className="text-red-600">₹{finalTotal.toFixed(2)}</span>
                 </div>
@@ -138,29 +138,29 @@ function PaymentPageContent() {
         </Card>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-3 sm:p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-2.5 sm:p-4 z-50">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
                 <div>
                      <div className="flex items-center gap-1">
-                        <p className="text-muted-foreground text-base">Total</p>
+                        <p className="text-muted-foreground text-sm">Total</p>
                         <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="link" className="p-0 h-auto text-primary text-base">Details <ChevronRight className="h-4 w-4" /></Button>
+                                <Button variant="link" className="p-0 h-auto text-primary text-sm">Details <ChevronRight className="h-3.5 w-3.5" /></Button>
                             </SheetTrigger>
-                            <SheetContent side="bottom" className="rounded-t-lg max-w-2xl mx-auto font-body">
+                            <SheetContent side="bottom" className="rounded-t-lg max-w-2xl mx-auto font-body p-4">
                                 <SheetHeader className="text-left">
                                     <SheetTitle>
-                                        <div className="flex justify-between items-center text-lg">
+                                        <div className="flex justify-between items-center text-base">
                                             Price Details
                                             <SheetClose>
-                                                <X className="h-5 w-5" />
+                                                <X className="h-4 w-4" />
                                             </SheetClose>
                                         </div>
                                     </SheetTitle>
                                 </SheetHeader>
-                                <div className="mt-4 space-y-4 text-base">
-                                    <div className="flex justify-between items-center border-b pb-4">
+                                <div className="mt-4 space-y-3 text-sm">
+                                    <div className="flex justify-between items-center border-b pb-3">
                                         <div>
                                             <p className="text-muted-foreground">Product</p>
                                             <p className="font-semibold">{name}</p>
@@ -175,11 +175,11 @@ function PaymentPageContent() {
                                          <p className="text-muted-foreground">Coupon</p>
                                         <p className="text-red-500">-₹{couponDiscount.toFixed(2)}</p>
                                     </div>
-                                    <div className="flex justify-between items-center border-b pb-4">
+                                    <div className="flex justify-between items-center border-b pb-3">
                                          <p className="text-muted-foreground">Platform Fee</p>
                                         <p>+₹{platformFee.toFixed(2)}</p>
                                     </div>
-                                    <div className="flex justify-between items-center font-bold text-lg">
+                                    <div className="flex justify-between items-center font-bold text-base">
                                         <p>Total Amount</p>
                                         <p className="text-red-600">₹{finalTotal.toFixed(2)}</p>
                                     </div>
@@ -187,10 +187,10 @@ function PaymentPageContent() {
                             </SheetContent>
                         </Sheet>
                     </div>
-                    <p className="text-2xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
+                    <p className="text-xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
                 </div>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg font-bold">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold">
                 Pay Now
             </Button>
         </div>
