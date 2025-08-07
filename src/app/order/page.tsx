@@ -1,20 +1,39 @@
 
 "use client";
 
-import { Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { Suspense, useState } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 function OrderPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const { toast } = useToast();
+  const [uid, setUid] = useState('');
+
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
 
   const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
+
+  const handleTopUp = () => {
+    if (!uid) {
+        toast({
+            title: "Error",
+            description: "Please enter your Player UID.",
+            variant: "destructive",
+        })
+        return;
+    }
+    const params = new URLSearchParams(searchParams);
+    params.set('uid', uid);
+    router.push(`/payment?${params.toString()}`);
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -36,11 +55,17 @@ function OrderPageContent() {
 
         <div>
           <label htmlFor="uid" className="text-sm font-medium text-muted-foreground">*UID</label>
-          <Input id="uid" placeholder="Please fill in the game UID" className="mt-1 border-primary focus:ring-primary" />
+          <Input 
+            id="uid" 
+            placeholder="Please fill in the game UID" 
+            className="mt-1 border-primary focus:ring-primary"
+            value={uid}
+            onChange={(e) => setUid(e.target.value)}
+            />
           <p className="mt-2 text-sm text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </div>
 
-        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6">
+        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6" onClick={handleTopUp}>
           Top-up Now
         </Button>
       </main>
