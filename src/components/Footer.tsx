@@ -34,9 +34,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold font-headline text-sm">Newsletter</h4>
             <p className="text-xs text-muted-foreground mt-3">Subscribe for updates and exclusive offers.</p>
-            <div className="flex mt-2 gap-2">
-              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs" />
-              <Button size="sm" className="text-xs">Subscribe</Button>
+            <div className="flex mt-2">
+              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs rounded-r-none" />
+              <Button size="sm" className="text-xs rounded-l-none">Subscribe</Button>
             </div>
           </div>
         </div>
