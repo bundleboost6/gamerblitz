@@ -52,18 +52,18 @@ const sampleComments = [
 
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
-  { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
-  { id: 2, name: "320 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "action game", price: 250.00, originalPrice: 300.00 },
-  { id: 3, name: "550 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "battle royale", price: 420.00 },
-  { id: 4, name: "1100 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "gaming currency", price: 830.00, originalPrice: 900.00 },
-  { id: 5, name: "2250 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "virtual items", price: 1650.00 },
-  { id: 6, name: "3500 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "online game", price: 2500.00, originalPrice: 2800.00 },
-  { id: 7, name: "4500 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "gamer gear", price: 3200.00 },
-  { id: 8, name: "5800 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "esports prize", price: 4100.00 },
-  { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
-  { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "treasure chest", price: 5000.00 },
-  { id: 11, name: "10000 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "premium currency", price: 10000.00 },
-  { id: 12, name: "14400 Diamonds", seller: "Garena", image: "https://st1.techlusive.in/wp-content/uploads/2024/05/Free-Fire-Max-42.jpg?impolicy=Medium_Widthonly&w=400&h=246", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
+  { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
+  { id: 2, name: "320 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "action game", price: 250.00, originalPrice: 300.00 },
+  { id: 3, name: "550 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "battle royale", price: 420.00 },
+  { id: 4, name: "1100 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "gaming currency", price: 830.00, originalPrice: 900.00 },
+  { id: 5, name: "2250 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "virtual items", price: 1650.00 },
+  { id: 6, name: "3500 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "online game", price: 2500.00, originalPrice: 2800.00 },
+  { id: 7, name: "4500 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "gamer gear", price: 3200.00 },
+  { id: 8, name: "5800 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "esports prize", price: 4100.00 },
+  { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
+  { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "treasure chest", price: 5000.00 },
+  { id: 11, name: "10000 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "premium currency", price: 10000.00 },
+  { id: 12, name: "14400 Diamonds", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_x4U5-8bH6k-b5-rI-gY9t4d-lM9m6sT8w&s", dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
 
 const initialReviews: Review[] = [
@@ -194,6 +194,11 @@ const UserReviews = ({reviews}: {reviews: Review[]}) => (
                 </Card>
             ))}
         </div>
+        <div className="mt-6 text-center">
+            <Link href="/reviews">
+                <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
+            </Link>
+        </div>
     </div>
 )
 
@@ -205,12 +210,11 @@ export default function Home() {
 
   useEffect(() => {
     // Randomize comments on initial load
-    setReviews(prevReviews =>
-      prevReviews.map(review => ({
-        ...review,
-        comment: sampleComments[Math.floor(Math.random() * sampleComments.length)]
-      }))
-    );
+    const randomizedReviews = initialReviews.map(review => ({
+      ...review,
+      comment: sampleComments[Math.floor(Math.random() * sampleComments.length)]
+    }));
+    setReviews(randomizedReviews);
   }, []);
 
   const handleProductSelect = (product: Product) => {
@@ -315,6 +319,10 @@ export default function Home() {
               ))}
             </div>
           </section>
+          
+          <Separator className="my-6" />
+
+          <InfoSection />
 
           <Separator className="my-6" />
 
@@ -342,19 +350,8 @@ export default function Home() {
               </div>
           </section>
 
-          <Separator className="my-6" />
-
-
-          <InfoSection />
-
           <UserReviews reviews={reviews} />
           
-          <div className="mt-6 text-center">
-              <Link href="/reviews">
-                  <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
-              </Link>
-          </div>
-
         </div>
 
         {/* Sticky Bottom Bar */}
