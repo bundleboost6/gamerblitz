@@ -26,9 +26,9 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold font-headline text-sm">Legal</h4>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
-              <li><Link href="#" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
+              <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
+              <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+              <li><Link href="/refund-policy" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
             </ul>
           </div>
           <div>
