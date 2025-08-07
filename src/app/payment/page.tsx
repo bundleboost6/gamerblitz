@@ -6,8 +6,10 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft } from 'lucide-react';
+import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft, QrCode } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
@@ -82,18 +84,36 @@ function PaymentPageContent() {
                 <CardTitle>Payment Method</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="flex items-center justify-between p-4 border rounded-lg bg-yellow-50 border-yellow-200">
-                    <div className="flex items-center gap-4">
-                        <div className="p-2 bg-white rounded-md border">
-                            <IndianRupee className="h-6 w-6 text-yellow-500" />
+                <Tabs defaultValue="upi" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="upi">
+                            <IndianRupee className="mr-2 h-4 w-4"/> UPI
+                        </TabsTrigger>
+                        <TabsTrigger value="qrcode">
+                            <QrCode className="mr-2 h-4 w-4"/> QR Code
+                        </TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="upi">
+                       <div className="flex items-center justify-between p-4 border rounded-lg bg-yellow-50 border-yellow-200 mt-4">
+                            <div className="flex items-center gap-4">
+                                <div className="p-2 bg-white rounded-md border">
+                                    <IndianRupee className="h-6 w-6 text-yellow-500" />
+                                </div>
+                                <div>
+                                    <p className="font-bold">UPI</p>
+                                    <p className="text-sm text-muted-foreground">Pay with any UPI app</p>
+                                </div>
+                            </div>
+                            <div className="w-5 h-5 rounded-full bg-primary border-4 border-background ring-2 ring-primary"></div>
                         </div>
-                        <div>
-                            <p className="font-bold">UPI</p>
-                            <p className="text-sm text-muted-foreground">Pay with any UPI app</p>
+                    </TabsContent>
+                    <TabsContent value="qrcode">
+                        <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-50 mt-4">
+                            <Image src="https://placehold.co/200x200.png" alt="QR Code" width={200} height={200} data-ai-hint="qr code" />
+                            <p className="mt-4 text-sm text-muted-foreground">Scan the QR code to pay</p>
                         </div>
-                    </div>
-                    <div className="w-5 h-5 rounded-full bg-primary border-4 border-background ring-2 ring-primary"></div>
-                </div>
+                    </TabsContent>
+                </Tabs>
             </CardContent>
         </Card>
 
