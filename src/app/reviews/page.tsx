@@ -67,10 +67,11 @@ const generateFakeReviews = (count: number): Review[] => {
     const sample = sampleReviews[i % sampleReviews.length];
     const date = new Date();
     date.setDate(date.getDate() - (i % 30));
+    date.setFullYear(2025);
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
-      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2025' }),
+      date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       helpfulCount: Math.floor(Math.random() * 2000),
       rating: Math.floor(Math.random() * 2) + 4, // 4 or 5 stars
     });
@@ -211,5 +212,3 @@ export default function ReviewsPage() {
     </div>
   );
 }
-
-    
