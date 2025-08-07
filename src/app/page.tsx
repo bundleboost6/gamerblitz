@@ -146,12 +146,6 @@ export default function Home() {
               ))}
             </div>
           </section>
-          
-          <div className="text-center my-8 sm:my-12">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                  Load More
-              </Button>
-          </div>
         </div>
 
         {/* Sticky Bottom Bar */}
