@@ -91,7 +91,7 @@ export default function Home() {
             <div className="flex-1">
               <h2 className="text-xl sm:text-3xl font-bold font-headline">Free Fire Max</h2>
               <p className="text-sm text-muted-foreground mt-1">100k+ Sold</p>
-              <div className="flex items-center gap-2 mt-2">
+              <div className="flex items-center gap-2 mt-2 flex-wrap">
                 <Badge className="bg-yellow-400 text-yellow-900 font-bold px-2 py-0.5 text-xs sm:text-sm">5.0</Badge>
                 <div className="flex items-center gap-0.5 text-yellow-400">
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
@@ -147,10 +147,10 @@ export default function Home() {
         {selectedProduct && (
             <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-2 sm:p-4 z-50">
               <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-                <div className="flex items-center gap-2 sm:gap-6 flex-1">
+                <div className="flex items-center gap-2 sm:gap-4 flex-1">
                     <div>
                         {selectedProduct.originalPrice && (
-                            <div className="bg-red-100 text-red-600 text-[10px] sm:text-xs px-2 py-0.5 rounded-full inline-block mb-1">
+                            <div className="hidden sm:inline-block bg-red-100 text-red-600 text-[10px] sm:text-xs px-2 py-0.5 rounded-full mb-1">
                                 Save ₹{(selectedProduct.originalPrice - selectedProduct.price).toFixed(2)}
                             </div>
                         )}
@@ -169,7 +169,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="flex sm:hidden items-center gap-1">
+                  <div className="flex items-center gap-1">
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(-1)}><Minus className="h-4 w-4"/></Button>
                       <span className="font-bold text-base w-8 text-center bg-gray-100 rounded-md py-1">{quantity}</span>
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
