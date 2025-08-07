@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'LOKEE',
+  title: 'Diamond Dash',
   description: 'Game top-up platform',
 };
 

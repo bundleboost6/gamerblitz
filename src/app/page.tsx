@@ -2,21 +2,14 @@
 "use client";
 
 import { useState } from 'react';
-import { Search, Star, User, ShoppingCart, Minus, Plus, X } from 'lucide-react';
+import { Search, Star, User, ShoppingCart, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogClose,
-} from "@/components/ui/dialog"
 
 // Types
 type Product = {
@@ -46,7 +39,6 @@ const products: Product[] = [
 export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const [isOrderInfoOpen, setIsOrderInfoOpen] = useState(false);
 
   const handleProductSelect = (product: Product) => {
     setSelectedProduct(product);
@@ -57,6 +49,16 @@ export default function Home() {
     setQuantity((prev) => Math.max(1, prev + amount));
   }
 
+  const generateOrderUrl = () => {
+    if (!selectedProduct) return "";
+    const params = new URLSearchParams();
+    params.set('id', selectedProduct.id.toString());
+    params.set('name', selectedProduct.name);
+    params.set('price', selectedProduct.price.toString());
+    params.set('quantity', quantity.toString());
+    return `/order?${params.toString()}`;
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground pb-28">
       <div className="max-w-7xl mx-auto px-4">
@@ -64,7 +66,7 @@ export default function Home() {
         <header className="flex justify-between items-center py-4 sticky top-0 z-50 bg-background border-b border-border shadow-sm">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 bg-primary rounded-full"></div>
-            <h1 className="text-2xl font-bold text-foreground">LOKEE</h1>
+            <h1 className="text-2xl font-bold text-foreground">Diamond Dash</h1>
           </div>
           <div className="relative flex-1 max-w-lg hidden sm:block">
             <Input placeholder="Search" className="bg-card border-border pl-10" />
@@ -144,7 +146,6 @@ export default function Home() {
 
       {/* Sticky Bottom Bar */}
       {selectedProduct && (
-        <Dialog open={isOrderInfoOpen} onOpenChange={setIsOrderInfoOpen}>
           <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-4 z-50">
             <div className="max-w-7xl mx-auto flex items-center justify-between">
               <div className="flex items-center gap-4">
@@ -163,36 +164,14 @@ export default function Home() {
                   <Button variant="outline" size="icon">
                       <ShoppingCart/>
                   </Button>
-                  <DialogTrigger asChild>
+                  <Link href={generateOrderUrl()}>
                     <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8">
                         Top Up
                     </Button>
-                  </DialogTrigger>
+                  </Link>
               </div>
             </div>
           </div>
-          <DialogContent className="sm:max-w-[425px] p-0">
-            <DialogHeader className="p-6 pb-0">
-              <DialogTitle className="text-center text-xl font-bold relative">
-                 <DialogClose className="absolute left-0 top-1/2 -translate-y-1/2">
-                    <X className="h-5 w-5" />
-                    <span className="sr-only">Close</span>
-                  </DialogClose>
-                Order Information
-              </DialogTitle>
-            </DialogHeader>
-            <div className="p-6 space-y-4">
-              <div>
-                <label htmlFor="uid" className="text-sm font-medium text-muted-foreground">*UID</label>
-                <Input id="uid" placeholder="Please fill in the game UID" className="mt-1 border-primary focus:ring-primary" />
-                <p className="mt-2 text-sm text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
-              </div>
-              <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-lg py-6">
-                Top-up Now
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
       )}
     </main>
   );
