@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from 'react';
-import { Search, Star, User, ShoppingCart, Minus, Plus } from 'lucide-react';
+import { Search, Star, User, ShoppingCart, Minus, Plus, ChevronLeft, Zap, ShieldCheck, Headset } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -64,49 +64,56 @@ export default function Home() {
   return (
     <>
       <main className="min-h-screen bg-background text-foreground pb-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <header className="flex justify-between items-center py-4 sticky top-0 z-50 bg-background border-b border-border shadow-sm">
-            <div className="flex items-center gap-2 sm:gap-4">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-primary rounded-full"></div>
-              <h1 className="text-xl sm:text-2xl font-bold text-foreground">Diamond Dash</h1>
-            </div>
-            <div className="relative flex-1 max-w-lg hidden sm:block mx-4">
-              <Input placeholder="Search" className="bg-card border-border pl-10" />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            </div>
-            <div className="flex items-center gap-2 sm:gap-4">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground text-xs sm:text-sm">
-                <User className="mr-1 sm:mr-2 h-4 w-4" /> Guest Login
-              </Button>
-            </div>
+          <header className="flex items-center py-4 sticky top-0 z-50 bg-background border-b border-border">
+            <Button variant="ghost" size="icon">
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+            <h1 className="text-xl sm:text-2xl font-bold text-center flex-1">Top-up</h1>
+            <div className="w-10"></div> {/* Spacer */}
           </header>
+          
+          <div className="flex justify-around items-center py-3 border-b border-border text-sm text-muted-foreground">
+             <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-yellow-500"/>
+                <span>Fast</span>
+             </div>
+             <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-green-500"/>
+                <span>Safe</span>
+             </div>
+             <div className="flex items-center gap-2">
+                <Headset className="w-4 h-4 text-blue-500"/>
+                <span>24/7</span>
+             </div>
+          </div>
 
           {/* Hero Section */}
-          <section className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 sm:gap-8 items-center sm:items-start">
-            <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0">
-               <Image src="https://placehold.co/160x160.png" alt="Free Fire Max" width={160} height={160} className="rounded-lg" data-ai-hint="game character"/>
+          <section className="mt-6 sm:mt-8 flex gap-4 sm:gap-6 items-start">
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
+               <Image src="https://placehold.co/112x112.png" alt="Free Fire" width={112} height={112} className="rounded-lg border-2 border-border" data-ai-hint="game character"/>
             </div>
-            <div className="text-center sm:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold">Free Fire Max Diamonds</h2>
-              <div className="flex items-center justify-center sm:justify-start gap-2 mt-2">
-                <div className="flex items-center gap-1 text-yellow-400">
+            <div className="flex-1">
+              <h2 className="text-2xl sm:text-3xl font-bold">Free Fire</h2>
+              <p className="text-sm text-muted-foreground mt-1">100k+ Sold</p>
+              <div className="flex items-center gap-2 mt-2">
+                <Badge className="bg-yellow-400 text-yellow-900 font-bold px-2 py-0.5 text-sm">5.0</Badge>
+                <div className="flex items-center gap-0.5 text-yellow-400">
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
                 </div>
-                <span className="text-xs sm:text-sm text-muted-foreground">(1.1M+)</span>
+                <span className="text-sm text-muted-foreground">(9,643)</span>
               </div>
-               <p className="text-green-600 mt-1 text-xs sm:text-sm">9.8M+ Sold</p>
-               <div className="mt-3 sm:mt-4 flex gap-2 justify-center sm:justify-start">
-                  <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs sm:text-sm">Official Distributor</Button>
-                  <Button size="sm" variant="outline" className="text-xs sm:text-sm">Direct</Button>
-                  <Button size="sm" variant="outline" className="text-xs sm:text-sm">API</Button>
-               </div>
+            </div>
+            <div className="relative w-28 h-14 sm:w-36 sm:h-16">
+              <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box discount"/>
             </div>
           </section>
+
 
           {/* Product Grid */}
           <section className="mt-8 sm:mt-12">
@@ -181,3 +188,5 @@ export default function Home() {
     </>
   );
 }
+
+    
