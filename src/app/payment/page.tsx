@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { ChevronLeft, Minus, Plus } from 'lucide-react';
+import { ChevronLeft, Minus, Plus, Pencil } from 'lucide-react';
 import Image from 'next/image';
 
 function PaymentPageContent() {
@@ -23,10 +23,12 @@ function PaymentPageContent() {
   const paymentFee = (total - coupon) * 0.025;
   const finalAmount = total - coupon + paymentFee;
 
+  const orderPageUrl = `/order?${searchParams.toString()}`;
+
   return (
     <div className="min-h-screen bg-background text-foreground pb-28">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10">
-        <Link href={`/order?${searchParams.toString()}`} className="flex items-center gap-2">
+        <Link href={orderPageUrl} className="flex items-center gap-2">
           <ChevronLeft className="h-6 w-6" />
         </Link>
         <h1 className="text-xl font-bold text-center flex-1">Payment</h1>
@@ -40,7 +42,12 @@ function PaymentPageContent() {
               <Image src="https://placehold.co/80x80.png" alt={name} width={80} height={80} className="rounded-lg" data-ai-hint="game character" />
               <div>
                 <h2 className="font-bold text-lg">{name}</h2>
-                <p className="text-muted-foreground">UID: {uid}</p>
+                <div className="flex items-center gap-2">
+                    <p className="text-muted-foreground">UID: {uid}</p>
+                    <Link href={orderPageUrl}>
+                        <Pencil className="h-4 w-4 text-primary cursor-pointer"/>
+                    </Link>
+                </div>
               </div>
             </div>
             <div className="flex items-center gap-2">
