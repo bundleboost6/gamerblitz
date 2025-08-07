@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
-import { Search, Star, User } from 'lucide-react';
+import { Search, Star, User, ShoppingCart, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
 
 import { Button } from '@/components/ui/button';
@@ -22,21 +23,33 @@ type Product = {
 
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
-  { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 120.00 },
-  { id: 2, name: "320 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "action game", price: 250.00 },
+  { id: 1, name: "150 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
+  { id: 2, name: "320 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "action game", price: 250.00, originalPrice: 300.00 },
   { id: 3, name: "550 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "battle royale", price: 420.00 },
-  { id: 4, name: "1100 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gaming currency", price: 830.00 },
+  { id: 4, name: "1100 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gaming currency", price: 830.00, originalPrice: 900.00 },
   { id: 5, name: "2250 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "virtual items", price: 1650.00 },
-  { id: 6, name: "3500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "online game", price: 2500.00 },
+  { id: 6, name: "3500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "online game", price: 2500.00, originalPrice: 2800.00 },
   { id: 7, name: "4500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer gear", price: 3200.00 },
   { id: 8, name: "5800 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "esports prize", price: 4100.00 },
-  { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "diamond pack", price: 4600.00 },
+  { id: 9, name: "6500 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
   { id: 10, name: "7200 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "treasure chest", price: 5000.00 },
 ];
 
 export default function Home() {
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [quantity, setQuantity] = useState(1);
+
+  const handleProductSelect = (product: Product) => {
+    setSelectedProduct(product);
+    setQuantity(1);
+  };
+  
+  const handleQuantityChange = (amount: number) => {
+    setQuantity((prev) => Math.max(1, prev + amount));
+  }
+
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground pb-28">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
         <header className="flex justify-between items-center py-4 sticky top-0 z-50 bg-background border-b border-border shadow-sm">
@@ -85,7 +98,11 @@ export default function Home() {
         <section className="mt-12">
           <div className="grid grid-cols-2 gap-6">
             {products.map((product) => (
-              <Card key={product.id} className="bg-card border rounded-lg overflow-hidden group transition-transform duration-300 ease-in-out hover:-translate-y-1 shadow-sm">
+              <Card 
+                key={product.id} 
+                className={`bg-card border rounded-lg overflow-hidden group transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
+                onClick={() => handleProductSelect(product)}
+              >
                 <CardContent className="p-0">
                   <div className="relative">
                     <Image src={product.image} alt={product.name} width={300} height={200} className="w-full h-48 object-cover" data-ai-hint={product.dataAiHint} />
@@ -95,15 +112,12 @@ export default function Home() {
                     <h3 className="font-bold text-lg truncate group-hover:text-primary">{product.name}</h3>
                     <p className="text-sm text-muted-foreground">{product.seller}</p>
                     <div className="mt-4 flex justify-between items-center">
-                      <div>
+                      <div className="flex items-baseline gap-2">
                         <p className="text-xl font-bold text-primary">₹{product.price.toFixed(2)}</p>
                         {product.originalPrice && (
-                          <p className="text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                          <p className="text-sm text-red-500 line-through">₹{product.originalPrice.toFixed(2)}</p>
                         )}
                       </div>
-                      <Button variant="outline" size="sm" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                        Top Up
-                      </Button>
                     </div>
                   </div>
                 </CardContent>
@@ -118,6 +132,34 @@ export default function Home() {
             </Button>
         </div>
       </div>
+
+      {/* Sticky Bottom Bar */}
+      {selectedProduct && (
+        <div className="fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg p-4 z-50">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2">
+                <Button variant="outline" size="icon" onClick={() => handleQuantityChange(-1)}><Minus/></Button>
+                <span className="font-bold text-lg w-10 text-center">{quantity}</span>
+                <Button variant="outline" size="icon" onClick={() => handleQuantityChange(1)}><Plus/></Button>
+              </div>
+              <div>
+                <p className="font-bold text-lg">{selectedProduct.name}</p>
+                <p className="text-xl font-bold text-primary">Total: ₹{(selectedProduct.price * quantity).toFixed(2)}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+                <Button variant="outline" size="icon">
+                    <ShoppingCart/>
+                </Button>
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-8">
+                    Top Up
+                </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
