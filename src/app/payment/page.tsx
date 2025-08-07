@@ -3,9 +3,9 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 
@@ -18,6 +18,7 @@ function PaymentPageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const uid = searchParams.get('uid') || 'N/A';
   const id = searchParams.get('id');
+  const image = searchParams.get('image');
 
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
@@ -31,6 +32,7 @@ function PaymentPageContent() {
     params.set('name', name);
     params.set('price', price);
     params.set('quantity', quantity);
+    if(image) params.set('image', image);
     router.push(`/order?${params.toString()}`);
   }
 
@@ -55,15 +57,20 @@ function PaymentPageContent() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-             <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Product</span>
-                <span className="font-semibold">{name}</span>
+            <div className="flex items-start gap-4">
+                {image && <Image src={image} alt={name} width={80} height={80} className="rounded-md" />}
+                <div className="flex-1">
+                    <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Product</span>
+                        <span className="font-semibold text-right">{name}</span>
+                    </div>
+                    <div className="flex justify-between items-center mt-2">
+                        <span className="text-muted-foreground">Price</span>
+                        <span className="font-semibold">₹{price}</span>
+                    </div>
+                </div>
             </div>
-             <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Price</span>
-                <span className="font-semibold">₹{price}</span>
-            </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center border-t pt-4 mt-4">
                 <span className="text-muted-foreground">Player UID</span>
                 <span className="font-semibold">{uid}</span>
             </div>

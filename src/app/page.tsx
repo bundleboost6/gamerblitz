@@ -56,6 +56,7 @@ export default function Home() {
     params.set('name', selectedProduct.name);
     params.set('price', selectedProduct.price.toString());
     params.set('quantity', quantity.toString());
+    params.set('image', selectedProduct.image);
     return `/order?${params.toString()}`;
   }
 
