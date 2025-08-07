@@ -17,18 +17,17 @@ type Product = {
   image: string;
   price: number;
   originalPrice?: number;
+  dataAiHint?: string;
 };
 
-// Mock Data
+// Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
-  { id: 1, name: "STREET FIGHTER V", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "street fighter", price: 1804.00, originalPrice: 1999.00 },
-  { id: 2, name: "GARENA SHELLS", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "abstract fire", price: 82.83 },
-  { id: 3, name: "FREE FIRE DIAMONDS", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 82.83 },
-  { id: 4, name: "MOBILE LEGENDS", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "action game", price: 82.83 },
-  { id: 5, name: "SQUID GAME", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "squid game", price: 83.30 },
-  { id: 6, name: "ROBLOX ROBUX", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "roblox game", price: 18.00 },
-  { id: 7, name: "VALORANT POINTS", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "valorant game", price: 83.30, originalPrice: 90.00 },
-  { id: 8, name: "PUBG MOBILE UC", seller: "Top-Up", image: "https://placehold.co/300x200.png", dataAiHint: "pubg character", price: 18.00 },
+  { id: 1, name: "100 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gamer character", price: 85.00 },
+  { id: 2, name: "310 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "action game", price: 250.00 },
+  { id: 3, name: "520 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "battle royale", price: 420.00 },
+  { id: 4, name: "1060 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "gaming currency", price: 830.00 },
+  { id: 5, name: "2180 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "virtual items", price: 1650.00 },
+  { id: 6, name: "5600 Diamonds", seller: "Garena", image: "https://placehold.co/300x200.png", dataAiHint: "online game", price: 4150.00 },
 ];
 
 export default function Home() {
@@ -54,10 +53,10 @@ export default function Home() {
         {/* Hero Section */}
         <section className="mt-8 flex gap-8 items-start">
           <div className="relative w-40 h-40">
-             <Image src="https://placehold.co/160x160.png" alt="Free Fire" width={160} height={160} className="rounded-lg" data-ai-hint="game character"/>
+             <Image src="https://placehold.co/160x160.png" alt="Free Fire Max" width={160} height={160} className="rounded-lg" data-ai-hint="game character"/>
           </div>
           <div>
-            <h2 className="text-3xl font-bold">Free Fire</h2>
+            <h2 className="text-3xl font-bold">Free Fire Max Diamonds</h2>
             <div className="flex items-center gap-2 mt-2">
               <div className="flex items-center gap-1 text-yellow-400">
                 <Star className="w-5 h-5 fill-current" />
@@ -79,7 +78,7 @@ export default function Home() {
 
         {/* Product Grid */}
         <section className="mt-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {products.map((product) => (
               <Card key={product.id} className="bg-card border-none rounded-lg overflow-hidden group transition-transform duration-300 ease-in-out hover:-translate-y-1">
                 <CardContent className="p-0">
