@@ -67,7 +67,7 @@ const generateFakeReviews = (count: number): Review[] => {
     const sample = sampleReviews[i % sampleReviews.length];
     const date = new Date();
     date.setDate(date.getDate() - (i % 30));
-    date.setFullYear(2025);
+    date.setFullYear(2024); // Use a valid recent year
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
@@ -108,9 +108,9 @@ export default function ReviewsPage() {
     }
 
     if (startPage > 1) {
-        pageNumbers.push(<Button variant="ghost" size="icon" onClick={() => handlePageChange(1)} className="h-8 w-8 text-xs">1</Button>);
+        pageNumbers.push(<Button key="first" variant="ghost" size="icon" onClick={() => handlePageChange(1)} className="h-8 w-8 text-xs">1</Button>);
         if (startPage > 2) {
-            pageNumbers.push(<span className="px-2">...</span>);
+            pageNumbers.push(<span key="start-ellipsis" className="px-2">...</span>);
         }
     }
 
@@ -130,9 +130,9 @@ export default function ReviewsPage() {
     
     if (endPage < totalPages) {
          if (endPage < totalPages -1) {
-             pageNumbers.push(<span className="px-2">...</span>);
+             pageNumbers.push(<span key="end-ellipsis" className="px-2">...</span>);
          }
-        pageNumbers.push(<Button variant="ghost" size="icon" onClick={() => handlePageChange(totalPages)} className="h-8 w-8 text-xs">{totalPages}</Button>);
+        pageNumbers.push(<Button key="last" variant="ghost" size="icon" onClick={() => handlePageChange(totalPages)} className="h-8 w-8 text-xs">{totalPages}</Button>);
     }
 
 
