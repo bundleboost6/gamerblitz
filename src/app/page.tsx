@@ -91,7 +91,7 @@ export default function Home() {
             <div className="flex-1">
               <h2 className="text-xl sm:text-3xl font-bold font-headline">Free Fire</h2>
               <p className="text-sm text-muted-foreground mt-1">100k+ Sold</p>
-              <div className="flex items-center gap-2 mt-2 flex-wrap">
+              <div className="flex items-center gap-2 mt-2">
                 <Badge className="bg-yellow-400 text-yellow-900 font-bold px-2 py-0.5 text-xs sm:text-sm">5.0</Badge>
                 <div className="flex items-center gap-0.5 text-yellow-400">
                   <Star className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />
