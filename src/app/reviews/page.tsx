@@ -23,6 +23,7 @@ type Review = {
   rating: number;
   comment: string;
   helpfulCount: number;
+  color: string;
 };
 
 const sampleComments = [
@@ -40,9 +41,13 @@ const sampleComments = [
     'Bzjz'
 ];
 
+const avatarColors = [
+    'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
+];
+
 // Generate a large number of fake reviews
 const generateFakeReviews = (count: number): Review[] => {
-  const sampleReviews: Omit<Review, 'id' | 'date' | 'helpfulCount' | 'comment'>[] = [
+  const sampleReviews: Omit<Review, 'id' | 'date' | 'helpfulCount' | 'comment' | 'color'>[] = [
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'gamer avatar',
@@ -88,6 +93,7 @@ const generateFakeReviews = (count: number): Review[] => {
       helpfulCount: Math.floor(Math.random() * 2000),
       rating: randomRating,
       comment: '',
+      color: avatarColors[Math.floor(Math.random() * avatarColors.length)],
     });
   }
   return reviews;
@@ -283,8 +289,8 @@ export default function ReviewsPage() {
                         <CardContent className="p-0">
                             <div className="flex items-start gap-3">
                             <div className="relative">
-                                <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                                    <User className="h-5 w-5 text-muted-foreground" />
+                                <div className={`h-10 w-10 rounded-full ${review.color} flex items-center justify-center`}>
+                                    <User className="h-5 w-5 text-gray-600/80" />
                                 </div>
                                 <Badge className="absolute -bottom-1 -right-1 text-[10px] h-4 px-1 bg-blue-500 text-white">v{Math.floor(Math.random() * 2)+2}</Badge>
                             </div>

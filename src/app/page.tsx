@@ -37,6 +37,7 @@ type Review = {
   rating: number;
   comment: string;
   helpfulCount: number;
+  color: string;
 };
 
 
@@ -71,16 +72,19 @@ const products: Product[] = [
   { id: 12, name: "14400 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
 ];
 
-const initialReviews: Review[] = [
-  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, comment: '', helpfulCount: 1274 },
-  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, comment: '', helpfulCount: 976 },
-  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, comment: '', helpfulCount: 897 },
-  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, comment: '', helpfulCount: 750 },
-  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, comment: '', helpfulCount: 650 },
-  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, comment: '', helpfulCount: 550 },
-  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, comment: '', helpfulCount: 450 },
-  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, comment: '', helpfulCount: 350 },
-  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, comment: '', helpfulCount: 250 },
+const avatarColors = [
+    'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
+]
+const initialReviews: Omit<Review, 'comment' | 'color'>[] = [
+  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 1274 },
+  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, helpfulCount: 976 },
+  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 897 },
+  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, helpfulCount: 750 },
+  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 650 },
+  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 550 },
+  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, helpfulCount: 450 },
+  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, helpfulCount: 350 },
+  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
 ];
 
 const totalReviewsAvailable = 9647;
@@ -150,8 +154,8 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
             <Card key={review.id} className="bg-card shadow-sm border">
                 <CardContent className="p-4">
                     <div className="flex items-start gap-3">
-                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
-                            <User className="h-5 w-5 text-muted-foreground" />
+                        <div className={`h-10 w-10 rounded-full ${review.color} flex items-center justify-center`}>
+                            <User className="h-5 w-5 text-gray-600/80" />
                         </div>
                         <div className="flex-1">
                             <div className="flex justify-between items-center">
@@ -189,7 +193,7 @@ export default function Home() {
   const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
-  const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [isInviteDialogOpen, setInviteDialogOpen] = useState(false);
   const [loginId, setLoginId] = useState<string | null>(null);
@@ -212,7 +216,8 @@ export default function Home() {
     // Randomize comments on initial load
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
-      comment: sampleComments[Math.floor(Math.random() * sampleComments.length)]
+      comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
+      color: avatarColors[Math.floor(Math.random() * avatarColors.length)]
     }));
     setReviews(randomizedReviews);
   }, []);
