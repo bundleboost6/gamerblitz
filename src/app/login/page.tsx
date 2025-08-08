@@ -16,7 +16,19 @@ export default function LoginPage() {
     // In a real app, this would involve authentication logic.
     // For this prototype, we'll use localStorage.
     if (typeof window !== 'undefined') {
+        const isNewUser = !localStorage.getItem('loginId');
         localStorage.setItem('loginId', loginId);
+        // If it's a new user, automatically apply the coupon.
+        if(isNewUser) {
+            const params = new URLSearchParams();
+            params.set('coupon', 'new-user-10-off');
+            params.set('couponDiscount', '10'); // 10%
+            params.set('couponName', 'New User 10% OFF Coupon');
+            // We can't push to payment page directly, user needs to select product.
+            // So we will just store a flag that coupon is applied.
+            // For now, let's assume we want to redirect to a page with products.
+            localStorage.setItem('hasVisited', 'true'); // To prevent coupon for every login
+        }
     }
     router.push('/');
   };

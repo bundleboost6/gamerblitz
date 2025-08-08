@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useState } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,7 +10,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Check, ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
 
-const CouponCard = ({ selected, onSelect, coupon }: { selected: boolean, onSelect: () => void, coupon: any }) => {
+const CouponCard = ({ selected, onSelect, coupon, total }: { selected: boolean, onSelect: () => void, coupon: any, total: number }) => {
+    const discountAmount = total * (coupon.discountPercentage / 100);
+    const finalDiscount = Math.min(discountAmount, coupon.maxDiscount);
+    
     return (
         <Card 
             className={`relative border rounded-lg overflow-hidden cursor-pointer ${selected ? 'border-primary ring-2 ring-primary bg-primary/5' : 'border-border'}`}
@@ -45,7 +48,7 @@ const coupons = [
         minOrder: 50.00,
         name: 'New User 10% OFF Coupon',
         expiresIn: 9,
-        discountValue: 10.00, // Fixed discount for simplicity
+        discountPercentage: 10,
         image: 'https://bricktanks.co.uk/cdn/shop/articles/10-discount-code-up-running-again-791248_1296x.jpg?v=1594940971'
     }
 ]
@@ -55,6 +58,10 @@ function CouponPageContent() {
   const searchParams = useSearchParams();
   const [redeemCode, setRedeemCode] = useState('');
   const [selectedCouponId, setSelectedCouponId] = useState<string | null>(searchParams.get('coupon') || null);
+  
+  const price = parseFloat(searchParams.get('price') || '0');
+  const quantity = parseInt(searchParams.get('quantity') || '1');
+  const total = price * quantity;
 
   const handleConfirm = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -62,7 +69,7 @@ function CouponPageContent() {
 
     if (selectedCoupon) {
       params.set('coupon', selectedCoupon.id);
-      params.set('couponDiscount', selectedCoupon.discountValue.toString());
+      params.set('couponDiscount', selectedCoupon.discountPercentage.toString());
       params.set('couponName', selectedCoupon.name);
     } else {
         params.delete('coupon');
@@ -76,7 +83,8 @@ function CouponPageContent() {
     setSelectedCouponId(prevId => prevId === couponId ? null : couponId);
   }
 
-  const discountAmount = coupons.find(c => c.id === selectedCouponId)?.discountValue || 0;
+  const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
+  const discountAmount = selectedCoupon ? Math.min(total * (selectedCoupon.discountPercentage / 100), selectedCoupon.maxDiscount) : 0;
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
@@ -111,6 +119,7 @@ function CouponPageContent() {
                     coupon={coupon}
                     selected={selectedCouponId === coupon.id}
                     onSelect={() => handleSelectCoupon(coupon.id)}
+                    total={total}
                  />
             ))}
 
