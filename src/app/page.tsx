@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -334,14 +335,14 @@ export default function Home() {
                   <CardContent className="p-0">
                     <div className="relative h-20 sm:h-24">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-1.5 right-1.5 bg-primary/80 text-white text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
+                       <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-2">
-                      <h3 className="font-bold text-xs sm:text-sm truncate group-hover:text-primary">{product.name}</h3>
+                      <h3 className={`font-bold text-xs sm:text-sm truncate group-hover:text-primary ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
                       <p className="text-xs text-muted-foreground">{product.seller}</p>
                       <div className="mt-1 flex flex-col items-start">
                         <div className="flex items-baseline gap-1">
-                          <p className={`text-sm sm:text-base font-bold group-hover:text-primary ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive'}`}>₹{product.price.toFixed(2)}</p>
+                          <p className={`text-sm sm:text-base font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive group-hover:text-primary'}`}>₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
                             <p className="text-[10px] sm:text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
