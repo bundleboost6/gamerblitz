@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -46,6 +46,20 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
   const [link] = useState('https://lootbar.gg/top-up/free');
   const shareText = "Check out this awesome site!";
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      const timer = setTimeout(() => {
+        const viewport = scrollAreaRef.current?.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTo({ top: 100, behavior: 'smooth' });
+        }
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [open]);
+
 
   const copyLink = () => {
     navigator.clipboard.writeText(link);
@@ -58,7 +72,7 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
         <DialogHeader className="p-4 border-b">
           <DialogTitle className="text-center font-bold text-base">Invite Friends</DialogTitle>
         </DialogHeader>
-        <ScrollArea className="h-[450px]">
+        <ScrollArea className="h-[450px]" ref={scrollAreaRef}>
         <div className="p-4 sm:p-6 space-y-6">
             <div className="text-center">
                 <p className="text-sm font-semibold text-muted-foreground">Reward Claim Progress</p>
