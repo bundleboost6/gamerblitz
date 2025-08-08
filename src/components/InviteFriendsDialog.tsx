@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Copy, Facebook, MessageCircle, Twitter } from "lucide-react";
+import Link from 'next/link';
 
 const DiscordIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -43,6 +44,7 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
   const [link] = useState('https://lootbar.gg/top-up/free');
+  const shareText = "Check out this awesome site!";
 
   const copyLink = () => {
     navigator.clipboard.writeText(link);
@@ -87,21 +89,21 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
             <div>
                 <p className="text-sm font-semibold text-muted-foreground text-center mb-4">Share to</p>
                 <div className="flex justify-around">
-                    <div className="flex flex-col items-center gap-2 cursor-pointer">
+                    <Link href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 cursor-pointer">
                         <XIcon className="h-10 w-10"/>
                         <p className="text-xs">X</p>
-                    </div>
-                     <div className="flex flex-col items-center gap-2 cursor-pointer">
+                    </Link>
+                     <Link href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 cursor-pointer">
                         <div className="h-10 w-10 rounded-full bg-[#1877F2] flex items-center justify-center">
                             <Facebook className="text-white"/>
                         </div>
                         <p className="text-xs">Facebook</p>
-                    </div>
-                     <div className="flex flex-col items-center gap-2 cursor-pointer">
+                    </Link>
+                     <Link href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + link)}`} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 cursor-pointer">
                         <WhatsAppIcon />
                         <p className="text-xs">WhatsApp</p>
-                    </div>
-                     <div className="flex flex-col items-center gap-2 cursor-pointer">
+                    </Link>
+                     <div className="flex flex-col items-center gap-2 cursor-pointer opacity-50">
                         <DiscordIcon />
                         <p className="text-xs">Discord</p>
                     </div>
@@ -131,3 +133,5 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
     </Dialog>
   );
 };
+
+    
