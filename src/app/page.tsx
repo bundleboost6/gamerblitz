@@ -133,7 +133,7 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">How to get Free Fire UID + Character Name in the game?</h3>
-            <Image src="https://placehold.co/600x300.png" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+            <Image src="https://gamegyan.com/wp-content/uploads/2024/11/Badge-99-Free-Fire-Uid-and-gameplay-1536x806.webp" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">What is Free Fire?</h3>
@@ -322,8 +322,9 @@ export default function Home() {
           <InfoSection />
 
           <Separator className="my-6" />
-          
-          <section>
+
+           <section>
+              <h3 className="text-base font-bold font-headline mb-3">Ratings and Reviews</h3>
               <div className="flex gap-6 items-center">
                   <div className="flex flex-col items-center justify-center">
                       <p className="text-4xl font-bold">5.0</p>
@@ -337,10 +338,12 @@ export default function Home() {
                   <div className="flex-1 space-y-1">
                       {ratingsDistribution.map(item => (
                           <div key={item.stars} className="flex items-center gap-2 text-xs">
-                              <span className="text-muted-foreground w-6 text-right">{item.stars}</span>
-                              <Star className="w-3 h-3 text-yellow-400 fill-current" />
+                              <div className="flex items-center gap-0.5 w-8">
+                                <span className="text-muted-foreground">{item.stars}</span>
+                                <Star className="w-3 h-3 text-yellow-400" />
+                              </div>
                               <Progress value={item.percentage} className="h-1.5 flex-1" />
-                              <span className="w-10 text-right text-muted-foreground">{item.percentage}%</span>
+                              <span className="w-12 text-right text-muted-foreground">{item.count.toLocaleString()}</span>
                           </div>
                       ))}
                   </div>

@@ -57,6 +57,12 @@ const nextConfig: NextConfig = {
         hostname: 'res.cloudinary.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'gamegyan.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
