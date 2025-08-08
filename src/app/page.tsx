@@ -16,6 +16,7 @@ import Header from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
+import { NewUserCouponDialog } from '@/components/NewUserCouponDialog';
 
 // Types
 type Product = {
@@ -226,11 +227,12 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
 
 export default function Home() {
   const router = useRouter();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [isInviteDialogOpen, setInviteDialogOpen] = useState(false);
+  const [isNewUserCouponDialogOpen, setNewUserCouponDialogOpen] = useState(false);
   const [loginId, setLoginId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -238,6 +240,14 @@ export default function Home() {
     if (typeof window !== 'undefined') {
         const storedLoginId = localStorage.getItem('loginId');
         setLoginId(storedLoginId);
+
+        const isNewUser = !localStorage.getItem('hasVisited');
+        if (isNewUser) {
+            const timer = setTimeout(() => {
+                setNewUserCouponDialogOpen(true);
+            }, 1000); // Show popup after 1 second
+             return () => clearTimeout(timer);
+        }
     }
       
     // Randomize comments on initial load
@@ -278,6 +288,14 @@ export default function Home() {
     }
   };
 
+  const handleCollectCoupon = () => {
+    setNewUserCouponDialogOpen(false);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('hasVisited', 'true');
+    }
+    router.push('/login');
+  };
+
   const generateOrderUrl = () => {
     if (!selectedProduct) return "";
     const params = new URLSearchParams();
@@ -295,7 +313,8 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
-      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
+       <NewUserCouponDialog open={isNewUserCouponDialogOpen} onOpenChange={setNewUserCouponDialogOpen} onCollect={handleCollectCoupon}/>
+      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : ''}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
@@ -417,7 +436,7 @@ export default function Home() {
           <UserReviews reviews={displayedReviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
           {reviews.length > 4 && (
-            <div className="mt-6 text-center">
+            <div className="mt-6 text-center pb-6">
                 <Link href="/reviews">
                     <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-primary-foreground transition-colors duration-300 shadow-sm font-bold border-primary text-primary">
                         Show More Reviews
