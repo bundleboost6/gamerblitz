@@ -3,7 +3,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -300,7 +300,7 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
-      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : ''}`}>
+      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
@@ -422,10 +422,11 @@ export default function Home() {
           <UserReviews reviews={displayedReviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
           {reviews.length > 4 && (
-            <div className="mt-6 text-center pb-6">
+            <div className="mt-6 text-center">
                 <Link href="/reviews">
-                    <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-primary-foreground transition-colors duration-300 shadow-sm font-bold border-primary text-primary">
-                        Show More Reviews
+                    <Button variant="outline" className="w-full sm:w-auto hover:bg-muted transition-colors duration-300 shadow-sm font-semibold border-border text-foreground">
+                        Show more
+                        <ChevronDown className="w-4 h-4 ml-2" />
                     </Button>
                 </Link>
             </div>
