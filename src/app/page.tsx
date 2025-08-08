@@ -295,7 +295,7 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
-      <main className="min-h-screen bg-background text-foreground pb-28 pt-16 font-body">
+      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-28' : ''}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
