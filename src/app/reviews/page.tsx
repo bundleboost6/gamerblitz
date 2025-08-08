@@ -1,10 +1,11 @@
 
+
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ChevronLeft, Star, ThumbsUp, ChevronUp, Loader2 } from 'lucide-react';
+import { ChevronLeft, Star, ThumbsUp, ChevronUp, Loader2, User } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -282,7 +283,9 @@ export default function ReviewsPage() {
                         <CardContent className="p-0">
                             <div className="flex items-start gap-3">
                             <div className="relative">
-                                <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full" data-ai-hint={review.dataAiHint} />
+                                <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+                                    <User className="h-5 w-5 text-muted-foreground" />
+                                </div>
                                 <Badge className="absolute -bottom-1 -right-1 text-[10px] h-4 px-1 bg-blue-500 text-white">v{Math.floor(Math.random() * 2)+2}</Badge>
                             </div>
                             <div className="flex-1">

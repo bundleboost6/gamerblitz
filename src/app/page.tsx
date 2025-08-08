@@ -1,8 +1,9 @@
 
+
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown, Loader2 } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown, Loader2, User } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -149,7 +150,9 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
             <Card key={review.id} className="bg-card shadow-sm border">
                 <CardContent className="p-4">
                     <div className="flex items-start gap-3">
-                        <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full border" data-ai-hint={review.dataAiHint} />
+                        <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+                            <User className="h-5 w-5 text-muted-foreground" />
+                        </div>
                         <div className="flex-1">
                             <div className="flex justify-between items-center">
                                 <p className="text-sm font-bold">{review.id}</p>
