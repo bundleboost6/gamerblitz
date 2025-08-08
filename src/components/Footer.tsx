@@ -18,28 +18,28 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold font-headline text-sm">Quick Links</h4>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><Link href="/" className="text-muted-foreground hover:text-primary">Home</Link></li>
-              <li><Link href="/promotions" className="text-muted-foreground hover:text-primary">Promotions</Link></li>
-              <li><Link href="/support" className="text-muted-foreground hover:text-primary">Support</Link></li>
-              <li><Link href="/faq" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
-              <li><Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary">How to Recharge</Link></li>
+              <li><Link href="/" className="text-muted-foreground hover:text-primary hover:underline">Home</Link></li>
+              <li><Link href="/promotions" className="text-muted-foreground hover:text-primary hover:underline">Promotions</Link></li>
+              <li><Link href="/support" className="text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
+              <li><Link href="/faq" className="text-muted-foreground hover:text-primary hover:underline">FAQ</Link></li>
+              <li><Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary hover:underline">How to Recharge</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold font-headline text-sm">About</h4>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><Link href="/about-us" className="text-muted-foreground hover:text-primary">About Us</Link></li>
-              <li><Link href="/career" className="text-muted-foreground hover:text-primary">Careers</Link></li>
-              <li><Link href="/affiliate" className="text-muted-foreground hover:text-primary">Affiliate Program</Link></li>
+              <li><Link href="/about-us" className="text-muted-foreground hover:text-primary hover:underline">About Us</Link></li>
+              <li><Link href="/career" className="text-muted-foreground hover:text-primary hover:underline">Careers</Link></li>
+              <li><Link href="/affiliate" className="text-muted-foreground hover:text-primary hover:underline">Affiliate Program</Link></li>
             </ul>
           </div>
           <div>
             <h4 className="font-semibold font-headline text-sm">Legal</h4>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary">Terms of Service</Link></li>
-              <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
-              <li><Link href="/refund-policy" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
-              <li><Link href="/disclaimer" className="text-muted-foreground hover:text-primary">Disclaimer</Link></li>
+              <li><Link href="/terms-of-service" className="text-muted-foreground hover:text-primary hover:underline">Terms of Service</Link></li>
+              <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary hover:underline">Privacy Policy</Link></li>
+              <li><Link href="/refund-policy" className="text-muted-foreground hover:text-primary hover:underline">Refund Policy</Link></li>
+              <li><Link href="/disclaimer" className="text-muted-foreground hover:text-primary hover:underline">Disclaimer</Link></li>
             </ul>
           </div>
            <div>

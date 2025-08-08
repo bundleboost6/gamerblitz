@@ -3,7 +3,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -258,7 +258,7 @@ export default function Home() {
               <h2 className="text-base font-bold font-headline">Free Fire Max</h2>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
                <div className="flex items-center gap-1.5 mt-1.5">
-                <Link href="/reviews" className="flex items-center gap-1.5">
+                <Link href="/reviews" className="flex items-center gap-1.5 group">
                   <Badge className="bg-yellow-400 text-yellow-900 font-bold px-1.5 py-0.5 text-[10px]">5.0</Badge>
                   <div className="flex items-center text-yellow-400">
                     <Star className="w-3.5 h-3.5 fill-current" />
@@ -267,13 +267,13 @@ export default function Home() {
                     <Star className="w-3.5 h-3.5 fill-current" />
                     <Star className="w-3.5 h-3.5 fill-current" />
                   </div>
-                  <span className="text-xs text-muted-foreground">(9,643)</span>
+                  <span className="text-xs text-muted-foreground group-hover:underline">(9,643)</span>
                   <ChevronRight className="w-3 h-3 text-muted-foreground" />
                 </Link>
               </div>
             </div>
-            <div className="relative w-20 h-10 self-center">
-              <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box"/>
+            <div className="relative w-20 h-20 self-center flex items-center justify-center">
+              <Gift className="w-10 h-10 text-primary" data-ai-hint="gift box"/>
             </div>
           </section>
 
@@ -285,7 +285,7 @@ export default function Home() {
               {products.map((product) => (
                 <Card 
                   key={product.id} 
-                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-300 ease-in-out hover:-translate-y-1 shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
+                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-primary/50'}`}
                   onClick={() => handleProductSelect(product)}
                 >
                   <CardContent className="p-0">
@@ -314,18 +314,18 @@ export default function Home() {
           <Separator className="my-6" />
 
           <InfoSection />
-
+          
           <Separator className="my-8" />
           
            <section className="bg-card border rounded-xl p-4 sm:p-6 shadow-sm">
               <div className="flex justify-between items-center mb-4">
                 <h3 className="text-base font-bold font-headline">Ratings & Reviews</h3>
                 <Link href="/reviews">
-                    <Button variant="link" className="text-primary pr-0 text-xs">View All</Button>
+                    <Button variant="link" className="text-primary pr-0 text-xs hover:underline">View All</Button>
                 </Link>
               </div>
               <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
-                  <div className="flex flex-col items-center justify-center bg-secondary rounded-lg p-4 sm:w-48">
+                  <div className="flex flex-col items-center justify-center bg-secondary rounded-lg p-4 sm:w-48 text-center">
                       <p className="text-5xl font-bold">5.0</p>
                       <div className="flex items-center gap-1 mt-1 text-yellow-400">
                           {[...Array(5)].map((_, i) => (
@@ -341,7 +341,7 @@ export default function Home() {
                                 <span>{item.stars}</span>
                                 <Star className="w-3 h-3 text-yellow-400 fill-current" />
                               </div>
-                              <Progress value={item.percentage} className="h-2 flex-1" />
+                              <Progress value={item.percentage} className="h-2 flex-1 bg-muted" />
                               <span className="w-12 text-right text-muted-foreground">{item.count.toLocaleString()}</span>
                           </div>
                       ))}
@@ -353,7 +353,7 @@ export default function Home() {
           
           <div className="mt-6 text-center">
               <Link href="/reviews">
-                  <Button variant="outline" className="w-full sm:w-auto">Show more</Button>
+                  <Button variant="outline" className="w-full sm:w-auto hover:bg-accent hover:text-accent-foreground">Show more</Button>
               </Link>
           </div>
 
