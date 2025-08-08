@@ -16,7 +16,6 @@ import Header from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
-import { NewUserCouponDialog } from '@/components/NewUserCouponDialog';
 
 // Types
 type Product = {
@@ -232,7 +231,6 @@ export default function Home() {
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [isInviteDialogOpen, setInviteDialogOpen] = useState(false);
-  const [isNewUserCouponDialogOpen, setNewUserCouponDialogOpen] = useState(false);
   const [loginId, setLoginId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -243,10 +241,7 @@ export default function Home() {
 
         const isNewUser = !localStorage.getItem('hasVisited');
         if (isNewUser) {
-            const timer = setTimeout(() => {
-                setNewUserCouponDialogOpen(true);
-            }, 1000); // Show popup after 1 second
-             return () => clearTimeout(timer);
+            // Logic for new users can go here if needed in the future
         }
     }
       
@@ -288,14 +283,6 @@ export default function Home() {
     }
   };
 
-  const handleCollectCoupon = () => {
-    setNewUserCouponDialogOpen(false);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('hasVisited', 'true');
-    }
-    router.push('/login');
-  };
-
   const generateOrderUrl = () => {
     if (!selectedProduct) return "";
     const params = new URLSearchParams();
@@ -313,7 +300,6 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
-       <NewUserCouponDialog open={isNewUserCouponDialogOpen} onOpenChange={setNewUserCouponDialogOpen} onCollect={handleCollectCoupon}/>
       <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : ''}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
