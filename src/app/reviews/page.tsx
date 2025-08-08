@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { ChevronLeft, Star, ThumbsUp, ChevronRight } from 'lucide-react';
@@ -78,12 +78,13 @@ const generateFakeReviews = (count: number): Review[] => {
     const sample = sampleReviews[i % sampleReviews.length];
     const date = new Date();
     date.setDate(date.getDate() - (i % 30));
+    const randomRating = Math.floor(Math.random() * 3) + 3; // 3, 4, or 5 stars
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
       date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       helpfulCount: Math.floor(Math.random() * 2000),
-      rating: Math.floor(Math.random() * 2) + 4, // 4 or 5 stars
+      rating: randomRating,
       comment: '',
     });
   }
@@ -106,6 +107,7 @@ export default function ReviewsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [allReviews, setAllReviews] = useState<Review[]>([]);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
+  const [filter, setFilter] = useState('all');
 
   useEffect(() => {
     // Randomize comments on initial load
@@ -117,9 +119,16 @@ export default function ReviewsPage() {
     );
   }, []);
 
-  const totalPages = Math.ceil(allReviews.length / REVIEWS_PER_PAGE);
+  const filteredReviews = useMemo(() => {
+    if (filter === 'all') {
+      return allReviews;
+    }
+    return allReviews.filter(review => review.rating === parseInt(filter));
+  }, [allReviews, filter]);
 
-  const paginatedReviews = allReviews.slice(
+  const totalPages = Math.ceil(filteredReviews.length / REVIEWS_PER_PAGE);
+
+  const paginatedReviews = filteredReviews.slice(
     (currentPage - 1) * REVIEWS_PER_PAGE,
     currentPage * REVIEWS_PER_PAGE
   );
@@ -129,6 +138,11 @@ export default function ReviewsPage() {
       setCurrentPage(page);
     }
   };
+
+  const handleFilterChange = (value: string) => {
+    setFilter(value);
+    setCurrentPage(1); // Reset to first page when filter changes
+  }
   
   const handleHelpfulClick = (reviewId: string) => {
     if (clickedHelpful.includes(reviewId)) return;
@@ -152,6 +166,8 @@ export default function ReviewsPage() {
     if (endPage - startPage + 1 < maxPagesToShow) {
         startPage = Math.max(1, endPage - maxPagesToShow + 1);
     }
+    
+    if (totalPages <= 1) return null;
 
     if (startPage > 1) {
         pageNumbers.push(<Button key="first" variant="ghost" size="icon" onClick={() => handlePageChange(1)} className="h-8 w-8 text-xs">1</Button>);
@@ -230,7 +246,7 @@ export default function ReviewsPage() {
                             </div>
                         </div>
                         <div className="mt-4">
-                             <Select defaultValue="all">
+                             <Select value={filter} onValueChange={handleFilterChange}>
                                 <SelectTrigger className="w-[180px] h-9 text-xs">
                                     <SelectValue placeholder="All reviews" />
                                 </SelectTrigger>
@@ -269,7 +285,7 @@ export default function ReviewsPage() {
                                 </div>
                                 <p className="text-sm mt-2 flex items-center gap-2">
                                     {review.comment}
-                                    <Button variant="link" className="text-xs p-0 h-auto text-muted-foreground hover:text-primary">
+                                    <Button variant="link" className="text-xs p-0 h-auto text-muted-foreground hover:text-primary hover:underline">
                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
                                         Translate
                                     </Button>
@@ -278,7 +294,7 @@ export default function ReviewsPage() {
                                 <Button
                                   variant="outline"
                                   size="sm"
-                                  className="text-xs h-8 rounded-full bg-secondary hover:bg-muted disabled:opacity-70"
+                                  className="text-xs h-8 rounded-full bg-secondary text-muted-foreground hover:bg-muted font-normal disabled:opacity-70"
                                   onClick={() => handleHelpfulClick(review.id)}
                                   disabled={clickedHelpful.includes(review.id)}
                                 >
