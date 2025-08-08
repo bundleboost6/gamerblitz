@@ -1,9 +1,8 @@
 
-
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -72,56 +71,15 @@ const products: Product[] = [
 ];
 
 const initialReviews: Review[] = [
-  {
-    id: 'U1067483594',
-    avatar: 'https://placehold.co/40x40.png',
-    dataAiHint: 'gamer avatar',
-    date: 'Mar 20, 2025',
-    purchase: 'Purchased 625 Diamond',
-    rating: 5,
-    comment: '',
-    helpfulCount: 1274,
-  },
-  {
-    id: 'U1068297336',
-    avatar: 'https://placehold.co/40x40.png',
-    dataAiHint: 'profile picture',
-    date: 'Mar 19, 2025',
-    purchase: 'Purchased 520+52 Diamonds',
-    rating: 5,
-    comment: '',
-    helpfulCount: 976,
-  },
-  {
-    id: 'U1068413014',
-    avatar: 'https://placehold.co/40x40.png',
-    dataAiHint: 'gaming character',
-    date: 'Mar 20, 2025',
-    purchase: 'Purchased 625 Diamond',
-    rating: 5,
-    comment: '',
-    helpfulCount: 897,
-  },
-  {
-    id: 'U1068413015',
-    avatar: 'https://placehold.co/40x40.png',
-    dataAiHint: 'user icon',
-    date: 'Mar 21, 2025',
-    purchase: 'Purchased 1100 Diamond',
-    rating: 4,
-    comment: '',
-    helpfulCount: 750,
-  },
-    {
-    id: 'U1068413016',
-    avatar: 'https://placehold.co/40x40.png',
-    dataAiHint: 'user icon',
-    date: 'Mar 22, 2025',
-    purchase: 'Purchased 150 Diamond',
-    rating: 5,
-    comment: '',
-    helpfulCount: 650,
-  },
+  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, comment: '', helpfulCount: 1274 },
+  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, comment: '', helpfulCount: 976 },
+  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, comment: '', helpfulCount: 897 },
+  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, comment: '', helpfulCount: 750 },
+  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, comment: '', helpfulCount: 650 },
+  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, comment: '', helpfulCount: 550 },
+  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, comment: '', helpfulCount: 450 },
+  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, comment: '', helpfulCount: 350 },
+  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, comment: '', helpfulCount: 250 },
 ];
 
 const totalReviewsAvailable = 9647;
@@ -232,6 +190,9 @@ export default function Home() {
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [isInviteDialogOpen, setInviteDialogOpen] = useState(false);
   const [loginId, setLoginId] = useState<string | null>(null);
+  const [reviewsToShow, setReviewsToShow] = useState(4);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [allInitialReviewsShown, setAllInitialReviewsShown] = useState(false);
 
   useEffect(() => {
     // Check login status
@@ -294,7 +255,22 @@ export default function Home() {
     return `/order?${params.toString()}`;
   }
   
-  const displayedReviews = reviews.slice(0, 4);
+  const handleShowMoreReviews = () => {
+    setIsLoadingMore(true);
+    setTimeout(() => {
+        setReviewsToShow(prev => {
+            const newCount = prev + 5;
+            if (newCount >= reviews.length) {
+                setAllInitialReviewsShown(true);
+                return reviews.length;
+            }
+            return newCount;
+        });
+        setIsLoadingMore(false);
+    }, 1000);
+  };
+  
+  const displayedReviews = reviews.slice(0, reviewsToShow);
 
   return (
     <>
@@ -421,16 +397,26 @@ export default function Home() {
 
           <UserReviews reviews={displayedReviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
-          {reviews.length > 4 && (
-            <div className="mt-6 text-center">
-                <Link href="/reviews">
+         <div className="mt-6 text-center">
+            {isLoadingMore ? (
+                 <Button variant="outline" disabled className="w-full sm:w-auto hover:bg-muted transition-colors duration-300 shadow-sm font-semibold border-border text-foreground">
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Loading...
+                </Button>
+            ) : allInitialReviewsShown ? (
+                 <Link href="/reviews">
                     <Button variant="outline" className="w-full sm:w-auto hover:bg-muted transition-colors duration-300 shadow-sm font-semibold border-border text-foreground">
-                        Show more
-                        <ChevronDown className="w-4 h-4 ml-2" />
+                        View All Reviews
+                        <ChevronRight className="w-4 h-4 ml-2" />
                     </Button>
                 </Link>
-            </div>
-          )}
+            ) : (
+                <Button variant="outline" onClick={handleShowMoreReviews} className="w-full sm:w-auto hover:bg-muted transition-colors duration-300 shadow-sm font-semibold border-border text-foreground">
+                    Show more
+                    <ChevronDown className="w-4 h-4 ml-2" />
+                </Button>
+            )}
+        </div>
 
         </div>
 
@@ -479,3 +465,5 @@ export default function Home() {
     </>
   );
 }
+
+    
