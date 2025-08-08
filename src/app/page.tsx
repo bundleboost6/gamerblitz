@@ -329,7 +329,7 @@ export default function Home() {
               {products.map((product) => (
                 <Card 
                   key={product.id} 
-                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border hover:border-primary/50'}`}
+                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
                   onClick={() => handleProductSelect(product)}
                 >
                   <CardContent className="p-0">
@@ -338,11 +338,11 @@ export default function Home() {
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-2">
-                      <h3 className={`font-bold text-xs sm:text-sm truncate group-hover:text-primary ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
+                      <h3 className={`font-bold text-xs sm:text-sm truncate ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
                       <p className="text-xs text-muted-foreground">{product.seller}</p>
                       <div className="mt-1 flex flex-col items-start">
                         <div className="flex items-baseline gap-1">
-                          <p className={`text-sm sm:text-base font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive group-hover:text-primary'}`}>₹{product.price.toFixed(2)}</p>
+                          <p className={`text-sm sm:text-base font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive'}`}>₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
                             <p className="text-[10px] sm:text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
