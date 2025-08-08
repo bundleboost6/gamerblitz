@@ -30,7 +30,13 @@ export default function ProfilePage() {
 
     useEffect(() => {
         // Fetch loginId and profile from localStorage
-        const loginId = localStorage.getItem('loginId') || '';
+        const loginId = localStorage.getItem('loginId');
+        
+        if (!loginId) {
+            router.push('/login');
+            return;
+        }
+
         const storedProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
         
         let initialEmail = '';
@@ -49,7 +55,7 @@ export default function ProfilePage() {
             address: storedProfile.address || ''
         });
 
-    }, []);
+    }, [router]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { id, value } = e.target;
@@ -62,6 +68,7 @@ export default function ProfilePage() {
             title: "Success",
             description: "Your profile has been updated.",
         });
+        router.push('/account');
     };
     
     const isLoginIdField = (field: 'email' | 'phone') => {

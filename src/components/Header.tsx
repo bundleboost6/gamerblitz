@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem, LogOut, UserCircle } from 'lucide-react';
+import { User, Gem, LogOut, UserCircle, Settings } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -74,9 +74,13 @@ const Header = () => {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
-                        <DropdownMenuItem onSelect={() => router.push('/profile')} className="cursor-pointer">
+                        <DropdownMenuItem onSelect={() => router.push('/account')} className="cursor-pointer">
                             <UserCircle className="mr-2 h-4 w-4" />
-                            <span>Profile</span>
+                            <span>My Account</span>
+                        </DropdownMenuItem>
+                         <DropdownMenuItem onSelect={() => router.push('/profile')} className="cursor-pointer">
+                            <Settings className="mr-2 h-4 w-4" />
+                            <span>Edit Profile</span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
