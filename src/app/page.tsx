@@ -396,7 +396,7 @@ export default function Home() {
           {reviews.length > 4 && (
             <div className="mt-6 text-center">
                 <Link href="/reviews">
-                    <Button className="w-full sm:w-auto bg-yellow-400 text-black hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105 shadow-md font-bold">
+                    <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-primary-foreground transition-colors duration-300 shadow-sm font-bold border-primary text-primary">
                         Show More Reviews
                     </Button>
                 </Link>
