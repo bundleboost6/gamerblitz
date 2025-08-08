@@ -11,7 +11,7 @@ const Header = () => {
           <div className="flex items-center">
             <Link href="/" className="flex items-center gap-2">
                 <Gem className="h-6 w-6 text-primary" />
-                <span className="text-xl font-bold font-headline text-white">Diamond Dash</span>
+                <span className="text-lg font-bold font-headline text-white">Diamond Dash</span>
             </Link>
           </div>
           <div className="flex items-center">
