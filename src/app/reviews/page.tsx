@@ -1,15 +1,16 @@
 
 "use client";
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ChevronLeft, Star, ThumbsUp, ChevronRight, ChevronUp } from 'lucide-react';
+import { ChevronLeft, Star, ThumbsUp, ChevronUp, Loader2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 
 // Types
 type Review = {
@@ -104,8 +105,11 @@ const ratingsDistribution = [
 
 export default function ReviewsPage() {
   const router = useRouter();
-  const [currentPage, setCurrentPage] = useState(1);
   const [allReviews, setAllReviews] = useState<Review[]>([]);
+  const [displayedReviews, setDisplayedReviews] = useState<Review[]>([]);
+  const [reviewsToShow, setReviewsToShow] = useState(REVIEWS_PER_PAGE);
+  const [isLoading, setIsLoading] = useState(false);
+  
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [filter, setFilter] = useState('all');
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -119,6 +123,31 @@ export default function ReviewsPage() {
       }))
     );
   }, []);
+  
+  const filteredReviews = useMemo(() => {
+    if (filter === 'all') {
+      return allReviews;
+    }
+    return allReviews.filter(review => review.rating === parseInt(filter));
+  }, [allReviews, filter]);
+
+  useEffect(() => {
+    setDisplayedReviews(filteredReviews.slice(0, REVIEWS_PER_PAGE));
+    setReviewsToShow(REVIEWS_PER_PAGE);
+  }, [filteredReviews]);
+
+
+  const loadMoreReviews = useCallback(() => {
+    if (isLoading || displayedReviews.length >= filteredReviews.length) return;
+
+    setIsLoading(true);
+    setTimeout(() => {
+      const nextReviewsToShow = reviewsToShow + REVIEWS_PER_PAGE;
+      setDisplayedReviews(filteredReviews.slice(0, nextReviewsToShow));
+      setReviewsToShow(nextReviewsToShow);
+      setIsLoading(false);
+    }, 1000); // Simulate network delay
+  }, [isLoading, displayedReviews.length, filteredReviews, reviewsToShow]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -127,13 +156,17 @@ export default function ReviewsPage() {
       } else {
         setShowScrollTop(false);
       }
+
+      if (window.innerHeight + document.documentElement.scrollTop + 100 >= document.documentElement.offsetHeight) {
+        loadMoreReviews();
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [loadMoreReviews]);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -142,87 +175,41 @@ export default function ReviewsPage() {
     });
   };
 
-  const filteredReviews = useMemo(() => {
-    if (filter === 'all') {
-      return allReviews;
-    }
-    return allReviews.filter(review => review.rating === parseInt(filter));
-  }, [allReviews, filter]);
-
-  const totalPages = Math.ceil(filteredReviews.length / REVIEWS_PER_PAGE);
-
-  const paginatedReviews = filteredReviews.slice(
-    (currentPage - 1) * REVIEWS_PER_PAGE,
-    currentPage * REVIEWS_PER_PAGE
-  );
-
-  const handlePageChange = (page: number) => {
-    if (page >= 1 && page <= totalPages) {
-      setCurrentPage(page);
-    }
-  };
-
   const handleFilterChange = (value: string) => {
     setFilter(value);
-    setCurrentPage(1); // Reset to first page when filter changes
   }
   
   const handleHelpfulClick = (reviewId: string) => {
     if (clickedHelpful.includes(reviewId)) return;
 
-    setAllReviews(prevReviews => 
-      prevReviews.map(review => 
-        review.id === reviewId 
-          ? { ...review, helpfulCount: review.helpfulCount + 1 }
-          : review
-      )
-    );
+    const updateReviews = (reviews: Review[]) => 
+        reviews.map(review => 
+            review.id === reviewId 
+            ? { ...review, helpfulCount: review.helpfulCount + 1 }
+            : review
+        );
+
+    setAllReviews(prev => updateReviews(prev));
+    setDisplayedReviews(prev => updateReviews(prev));
+
     setClickedHelpful(prevClicked => [...prevClicked, reviewId]);
   };
 
-  const renderPageNumbers = () => {
-    const pageNumbers = [];
-    const maxPagesToShow = 5;
-    let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
-    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
-    
-    if (endPage - startPage + 1 < maxPagesToShow) {
-        startPage = Math.max(1, endPage - maxPagesToShow + 1);
-    }
-    
-    if (totalPages <= 1) return null;
-
-    if (startPage > 1) {
-        pageNumbers.push(<Button key="first" variant="ghost" size="icon" onClick={() => handlePageChange(1)} className="h-8 w-8 text-xs">1</Button>);
-        if (startPage > 2) {
-            pageNumbers.push(<span key="start-ellipsis" className="px-2">...</span>);
-        }
-    }
-
-    for (let i = startPage; i <= endPage; i++) {
-      pageNumbers.push(
-        <Button
-          key={i}
-          onClick={() => handlePageChange(i)}
-          variant={currentPage === i ? 'default' : 'ghost'}
-          size="icon"
-          className="h-8 w-8 text-xs"
-        >
-          {i}
-        </Button>
-      );
-    }
-    
-    if (endPage < totalPages) {
-         if (endPage < totalPages - 1) {
-             pageNumbers.push(<span key="end-ellipsis" className="px-2">...</span>);
-         }
-        pageNumbers.push(<Button key="last" variant="ghost" size="icon" onClick={() => handlePageChange(totalPages)} className="h-8 w-8 text-xs">{totalPages}</Button>);
-    }
-
-
-    return pageNumbers;
-  };
+  const LoadingSkeletons = () => (
+    <div className="space-y-4">
+        {[...Array(3)].map((_, i) => (
+             <div key={i} className="flex items-start gap-3">
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <div className="flex-1 space-y-2">
+                    <Skeleton className="h-4 w-24" />
+                    <Skeleton className="h-3 w-40" />
+                    <Skeleton className="h-3 w-full" />
+                    <Skeleton className="h-3 w-3/4" />
+                </div>
+            </div>
+        ))}
+    </div>
+  )
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -290,7 +277,7 @@ export default function ReviewsPage() {
 
                 <div className="p-4 sm:p-6 text-xs">
                     <div className="space-y-4">
-                    {paginatedReviews.map((review) => (
+                    {displayedReviews.map((review) => (
                         <Card key={review.id} className="bg-transparent shadow-none border-0 p-0">
                         <CardContent className="p-0">
                             <div className="flex items-start gap-3">
@@ -332,29 +319,17 @@ export default function ReviewsPage() {
                     ))}
                     </div>
 
-                    <div className="mt-8 flex justify-center items-center gap-2">
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-8 px-3 text-xs"
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage === 1}
-                    >
-                        <ChevronLeft className="h-3 w-3 mr-1" />
-                        Previous
-                    </Button>
-                    {renderPageNumbers()}
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        className="h-8 px-3 text-xs"
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                    >
-                        Next
-                        <ChevronRight className="h-3 w-3 ml-1" />
-                    </Button>
-                    </div>
+                    {isLoading && (
+                        <div className="mt-8 text-center">
+                           <LoadingSkeletons />
+                        </div>
+                    )}
+
+                    {displayedReviews.length === 0 && !isLoading && (
+                        <div className="text-center py-10 text-muted-foreground">
+                            No reviews found for this filter.
+                        </div>
+                    )}
                 </div>
             </div>
         </main>
