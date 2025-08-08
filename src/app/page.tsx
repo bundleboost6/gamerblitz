@@ -334,7 +334,7 @@ export default function Home() {
                   <CardContent className="p-0">
                     <div className="relative h-20 sm:h-24">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-1.5 right-1.5 bg-primary/20 text-primary border-primary text-[10px] font-semibold">TOP UP</Badge>
+                       <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold">TOP UP</Badge>
                     </div>
                     <div className="p-2">
                       <h3 className="font-bold text-xs sm:text-sm truncate group-hover:text-primary">{product.name}</h3>
