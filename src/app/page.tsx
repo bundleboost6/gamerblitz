@@ -361,11 +361,11 @@ export default function Home() {
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-3">
-                      <h3 className={`font-headline font-bold text-sm sm:text-base truncate ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
+                      <h3 className="font-headline font-bold text-sm sm:text-base truncate text-foreground">{product.name}</h3>
                       <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
                       <div className="mt-2 flex flex-col items-start">
                         <div className="flex items-baseline gap-1.5">
-                          <p className={`text-base sm:text-lg font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive'}`}>₹{product.price.toFixed(2)}</p>
+                          <p className="text-base sm:text-lg font-bold text-destructive">₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
                             <p className="text-xs sm:text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
