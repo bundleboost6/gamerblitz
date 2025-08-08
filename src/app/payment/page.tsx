@@ -109,7 +109,7 @@ function PaymentPageContent() {
                     <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white rounded-md border">
-                                <IndianRupee className="h-5 w-5 text-primary" />
+                                <Image src="https://st1.techlusive.in/wp-content/uploads/2023/03/UPI-Logo-2-360x240.png" alt="UPI" width={24} height={24} className="h-5 w-auto" />
                             </div>
                             <div>
                                 <p className="font-bold text-sm">UPI</p>
@@ -120,7 +120,7 @@ function PaymentPageContent() {
                     </Label>
                      <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-white rounded-md border">
+                            <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
                                 <QrCode className="h-5 w-5 text-primary" />
                             </div>
                             <div>
@@ -231,3 +231,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
