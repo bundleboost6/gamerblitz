@@ -325,7 +325,7 @@ export default function Home() {
           {/* Product Grid */}
           <section className="mt-6">
             <h3 className="text-sm font-bold font-headline mb-3">Select a top-up</h3>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {products.map((product) => (
                 <Card 
                   key={product.id} 
@@ -333,18 +333,18 @@ export default function Home() {
                   onClick={() => handleProductSelect(product)}
                 >
                   <CardContent className="p-0">
-                    <div className="relative h-20 sm:h-24">
+                    <div className="relative h-24 sm:h-28">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
-                    <div className="p-2">
-                      <h3 className={`font-bold text-xs sm:text-sm truncate ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
-                      <p className="text-xs text-muted-foreground">{product.seller}</p>
-                      <div className="mt-1 flex flex-col items-start">
-                        <div className="flex items-baseline gap-1">
-                          <p className={`text-sm sm:text-base font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive'}`}>₹{product.price.toFixed(2)}</p>
+                    <div className="p-3">
+                      <h3 className={`font-bold text-sm sm:text-base truncate ${selectedProduct?.id === product.id ? 'text-primary' : 'text-foreground'}`}>{product.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
+                      <div className="mt-2 flex flex-col items-start">
+                        <div className="flex items-baseline gap-1.5">
+                          <p className={`text-base sm:text-lg font-bold ${selectedProduct?.id === product.id ? 'text-primary' : 'text-destructive'}`}>₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
-                            <p className="text-[10px] sm:text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                            <p className="text-xs sm:text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
                           )}
                         </div>
                       </div>
