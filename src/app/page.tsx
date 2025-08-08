@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -14,6 +15,7 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
+import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
 
 // Types
 type Product = {
@@ -223,12 +225,21 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
 
 
 export default function Home() {
+  const router = useRouter();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
+  const [isInviteDialogOpen, setInviteDialogOpen] = useState(false);
+  const [loginId, setLoginId] = useState<string | null>(null);
 
   useEffect(() => {
+    // Check login status
+    if (typeof window !== 'undefined') {
+        const storedLoginId = localStorage.getItem('loginId');
+        setLoginId(storedLoginId);
+    }
+      
     // Randomize comments on initial load
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
@@ -258,6 +269,14 @@ export default function Home() {
     );
     setClickedHelpful(prevClicked => [...prevClicked, reviewId]);
   };
+  
+  const handleGiftClick = () => {
+    if (loginId) {
+      setInviteDialogOpen(true);
+    } else {
+      router.push('/login');
+    }
+  };
 
   const generateOrderUrl = () => {
     if (!selectedProduct) return "";
@@ -275,6 +294,7 @@ export default function Home() {
   return (
     <>
       <Header />
+       <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
       <main className="min-h-screen bg-background text-foreground pb-28 pt-16 font-body">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -316,7 +336,10 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="relative w-20 h-20 self-center flex items-center justify-center">
+            <div 
+                className="relative w-20 h-20 self-center flex items-center justify-center cursor-pointer"
+                onClick={handleGiftClick}
+            >
               <Gift className="w-10 h-10 text-primary" data-ai-hint="gift box"/>
             </div>
           </section>
