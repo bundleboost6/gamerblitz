@@ -51,6 +51,12 @@ const nextConfig: NextConfig = {
         hostname: 'activeplayer.io',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
