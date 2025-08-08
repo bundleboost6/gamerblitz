@@ -15,10 +15,12 @@ const Header = () => {
             </Link>
           </div>
           <div className="flex items-center">
-            <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
-              <User className="mr-1.5 h-4 w-4" />
-              Account
-            </Button>
+            <Link href="/login">
+              <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
+                <User className="mr-1.5 h-4 w-4" />
+                Account
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
