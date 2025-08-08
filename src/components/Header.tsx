@@ -1,9 +1,51 @@
 
+"use client";
+
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem } from 'lucide-react';
+import { User, Gem, LogOut } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+
 
 const Header = () => {
+    const [loginId, setLoginId] = useState<string | null>(null);
+    const router = useRouter();
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const storedLoginId = localStorage.getItem('loginId');
+            setLoginId(storedLoginId);
+        }
+    }, []);
+
+    const handleLogout = () => {
+        if (typeof window !== 'undefined') {
+            localStorage.removeItem('loginId');
+        }
+        setLoginId(null);
+        router.push('/login');
+    };
+
+    const getDisplayName = () => {
+        if (!loginId) return "Account";
+        if (loginId === "Guest") return "Guest";
+        if (loginId.includes('@')) {
+            return loginId.substring(0, 4);
+        }
+        // Check if it's a number-like string for phone
+        if (/^\d+$/.test(loginId) && loginId.length >= 4) {
+             return `...${loginId.slice(-4)}`;
+        }
+        return loginId.substring(0,4);
+    };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black backdrop-blur-sm border-b border-gray-800 font-body">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -15,12 +57,29 @@ const Header = () => {
             </Link>
           </div>
           <div className="flex items-center">
-            <Link href="/login">
-              <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
-                <User className="mr-1.5 h-4 w-4" />
-                Account
-              </Button>
-            </Link>
+             {loginId ? (
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                         <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
+                            <User className="mr-1.5 h-4 w-4" />
+                            {getDisplayName()}
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                            <LogOut className="mr-2 h-4 w-4" />
+                            <span>Log out</span>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                 </DropdownMenu>
+             ) : (
+                <Link href="/login">
+                  <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
+                    <User className="mr-1.5 h-4 w-4" />
+                    Account
+                  </Button>
+                </Link>
+             )}
           </div>
         </div>
       </div>

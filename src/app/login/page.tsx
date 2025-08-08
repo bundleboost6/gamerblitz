@@ -13,12 +13,18 @@ export default function LoginPage() {
   const [loginId, setLoginId] = useState('');
 
   const handleContinue = () => {
-    // For now, just navigates to home.
     // In a real app, this would involve authentication logic.
+    // For this prototype, we'll use localStorage.
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('loginId', loginId);
+    }
     router.push('/');
   };
 
   const handleGuestLogin = () => {
+    if (typeof window !== 'undefined') {
+        localStorage.setItem('loginId', 'Guest');
+    }
     router.push('/');
   };
 
