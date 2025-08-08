@@ -109,9 +109,9 @@ export default function LoginPage() {
         </Button>
 
         <div className="mt-8 py-4">
-            <div className="flex items-center justify-center space-x-4 text-muted-foreground">
-                <LaurelWreath className="w-8 h-8 opacity-50" />
-                <div className="flex items-center justify-around flex-1 text-center text-xs space-x-2">
+            <div className="flex items-center justify-center gap-4 text-muted-foreground">
+                <LaurelWreath className="w-8 h-8 opacity-50 flex-shrink-0" />
+                <div className="flex items-center justify-around flex-1 text-center text-xs gap-2">
                     <div className="flex-1">
                         <p className="font-bold text-sm text-foreground flex items-center justify-center gap-1"><Star className="w-4 h-4 text-green-500 fill-green-500"/> 4.9</p>
                         <p>Trustpilot 10K+ Reviews</p>
@@ -127,7 +127,7 @@ export default function LoginPage() {
                         <p>Gamers' Choice</p>
                     </div>
                 </div>
-                <LaurelWreath className="w-8 h-8 opacity-50" />
+                <LaurelWreath className="w-8 h-8 opacity-50 flex-shrink-0" />
             </div>
         </div>
 
