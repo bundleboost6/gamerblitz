@@ -162,41 +162,34 @@ const InfoSection = () => (
 
 
 const UserReviews = ({reviews}: {reviews: Review[]}) => (
-    <div className="mt-8">
-        <div className="flex justify-between items-center mb-4">
-            <h3 className="text-base font-bold font-headline">User Reviews (9,647)</h3>
-            <div className="flex items-center gap-4 text-sm">
-                <Link href="/reviews" className="text-primary p-0 h-auto font-bold text-xs hover:underline">All reviews</Link>
-                <Button variant="link" className="text-muted-foreground p-0 h-auto text-xs">Image</Button>
-            </div>
-        </div>
-        <div className="space-y-4">
-            {reviews.map((review) => (
-                <Card key={review.id} className="bg-transparent shadow-none border-b rounded-none last:border-b-0">
-                    <CardContent className="p-4 pl-0">
-                        <div className="flex items-start gap-3">
-                            <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full" data-ai-hint={review.dataAiHint} />
-                            <div className="flex-1">
-                                <p className="text-sm font-semibold">{review.id}</p>
-                                <p className="text-xs text-muted-foreground">{review.date} | {review.purchase}</p>
-                                <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+    <div className="mt-8 space-y-4">
+        {reviews.map((review) => (
+            <Card key={review.id} className="bg-card shadow-sm border">
+                <CardContent className="p-4">
+                    <div className="flex items-start gap-3">
+                        <Image src={review.avatar} alt={review.id} width={40} height={40} className="rounded-full border" data-ai-hint={review.dataAiHint} />
+                        <div className="flex-1">
+                            <div className="flex justify-between items-center">
+                                <p className="text-sm font-bold">{review.id}</p>
+                                <div className="flex items-center gap-0.5 text-yellow-400">
                                     {[...Array(5)].map((_, i) => (
-                                        <Star key={i} className={`w-3.5 h-3.5 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
+                                        <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
                                     ))}
                                 </div>
-                                <p className="text-sm mt-2">{review.comment}</p>
-                                <div className="mt-3">
-                                    <Button variant="outline" size="sm" className="text-xs h-7 rounded-full bg-secondary">
-                                        <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
-                                        Helpful ({review.helpfulCount.toLocaleString()})
-                                    </Button>
-                                </div>
+                            </div>
+                            <p className="text-xs text-muted-foreground mt-0.5">{review.date} | {review.purchase}</p>
+                            <p className="text-sm mt-3">{review.comment}</p>
+                            <div className="mt-4">
+                                <Button variant="outline" size="sm" className="text-xs h-8 rounded-full bg-secondary text-muted-foreground hover:bg-muted font-normal">
+                                    <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
+                                    Helpful ({review.helpfulCount.toLocaleString()})
+                                </Button>
                             </div>
                         </div>
-                    </CardContent>
-                </Card>
-            ))}
-        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        ))}
     </div>
 )
 
@@ -322,40 +315,45 @@ export default function Home() {
 
           <InfoSection />
 
-          <Separator className="my-6" />
-
-          <section>
-              <h3 className="text-base font-bold font-headline mb-3">Ratings and Reviews</h3>
-              <div className="flex gap-6 items-center">
-                  <div className="flex flex-col items-center justify-center">
-                      <p className="text-4xl font-bold">5.0</p>
-                      <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
+          <Separator className="my-8" />
+          
+           <section className="bg-card border rounded-xl p-4 sm:p-6 shadow-sm">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-base font-bold font-headline">Ratings & Reviews</h3>
+                <Link href="/reviews">
+                    <Button variant="link" className="text-primary pr-0 text-xs">View All</Button>
+                </Link>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
+                  <div className="flex flex-col items-center justify-center bg-secondary rounded-lg p-4 sm:w-48">
+                      <p className="text-5xl font-bold">5.0</p>
+                      <div className="flex items-center gap-1 mt-1 text-yellow-400">
                           {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-current" />
+                              <Star key={i} className="w-5 h-5 fill-current" />
                           ))}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1.5">9,647 reviews</p>
+                      <p className="text-xs text-muted-foreground mt-2">9,647 reviews</p>
                   </div>
-                  <div className="flex-1 space-y-1">
+                  <div className="flex-1 space-y-2">
                       {ratingsDistribution.map(item => (
                           <div key={item.stars} className="flex items-center gap-2 text-xs">
-                              <div className="flex items-center gap-0.5 w-8">
-                                <span className="text-muted-foreground">{item.stars}</span>
-                                <Star className="w-3 h-3 text-yellow-400" />
+                              <div className="flex items-center gap-1 w-8 text-muted-foreground">
+                                <span>{item.stars}</span>
+                                <Star className="w-3 h-3 text-yellow-400 fill-current" />
                               </div>
-                              <Progress value={item.percentage} className="h-1.5 flex-1" />
+                              <Progress value={item.percentage} className="h-2 flex-1" />
                               <span className="w-12 text-right text-muted-foreground">{item.count.toLocaleString()}</span>
                           </div>
                       ))}
                   </div>
               </div>
           </section>
-          
+
           <UserReviews reviews={reviews} />
           
           <div className="mt-6 text-center">
               <Link href="/reviews">
-                  <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
+                  <Button variant="outline" className="w-full sm:w-auto">Show more</Button>
               </Link>
           </div>
 
