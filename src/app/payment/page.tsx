@@ -43,7 +43,7 @@ function PaymentPageContent() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
@@ -55,7 +55,7 @@ function PaymentPageContent() {
             <CardHeader className="p-4">
                 <div className="flex justify-between items-center">
                 <CardTitle className="text-base font-headline">Player Information</CardTitle>
-                <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8">
+                <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8 hover:bg-primary/10">
                     <Pencil className="h-3 w-3" /> Edit
                 </Button>
                 </div>
@@ -83,7 +83,7 @@ function PaymentPageContent() {
             </CardHeader>
             <CardContent className="p-4 pt-0">
                 <RadioGroup defaultValue="upi" value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
-                    <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
+                    <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white rounded-md border">
                                 <IndianRupee className="h-5 w-5 text-primary" />
@@ -95,7 +95,7 @@ function PaymentPageContent() {
                         </div>
                         <RadioGroupItem value="upi" id="upi" />
                     </Label>
-                     <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
+                     <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white rounded-md border">
                                 <QrCode className="h-5 w-5 text-primary" />
@@ -151,16 +151,13 @@ function PaymentPageContent() {
                         <p className="text-muted-foreground text-sm">Total</p>
                         <Sheet>
                             <SheetTrigger asChild>
-                                <Button variant="link" className="p-0 h-auto text-primary text-sm">Details <ChevronRight className="h-3.5 w-3.5" /></Button>
+                                <Button variant="link" className="p-0 h-auto text-primary text-sm hover:underline">Details <ChevronRight className="h-3.5 w-3.5" /></Button>
                             </SheetTrigger>
                             <SheetContent side="bottom" className="rounded-t-lg max-w-2xl mx-auto font-body p-4">
                                 <SheetHeader className="text-left">
                                     <SheetTitle>
                                         <div className="flex justify-between items-center text-base">
                                             Price Details
-                                            <SheetClose>
-                                                <X className="h-4 w-4" />
-                                            </SheetClose>
                                         </div>
                                     </SheetTitle>
                                 </SheetHeader>
