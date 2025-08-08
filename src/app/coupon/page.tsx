@@ -46,7 +46,7 @@ const coupons = [
         name: 'New User 10% OFF Coupon',
         expiresIn: 9,
         discountValue: 10.00, // Fixed discount for simplicity
-        image: 'https://placehold.co/100x100/FFC107/FFFFFF.png'
+        image: 'https://bricktanks.co.uk/cdn/shop/articles/10-discount-code-up-running-again-791248_1296x.jpg?v=1594940971'
     }
 ]
 

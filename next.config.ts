@@ -63,6 +63,12 @@ const nextConfig: NextConfig = {
         hostname: 'gamegyan.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'bricktanks.co.uk',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
