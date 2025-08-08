@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Copy, Facebook, MessageCircle, Twitter } from "lucide-react";
 import Link from 'next/link';
+import { ScrollArea } from './ui/scroll-area';
 
 const DiscordIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,6 +58,7 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
         <DialogHeader className="p-4 border-b">
           <DialogTitle className="text-center font-bold text-base">Invite Friends</DialogTitle>
         </DialogHeader>
+        <ScrollArea className="h-[450px]">
         <div className="p-4 sm:p-6 space-y-6">
             <div className="text-center">
                 <p className="text-sm font-semibold text-muted-foreground">Reward Claim Progress</p>
@@ -128,10 +130,19 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
                     </label>
                 </div>
             </div>
+
+            <div className="space-y-2 text-xs text-muted-foreground">
+                <h4 className="font-bold text-sm text-foreground">Rules:</h4>
+                <ol className="list-decimal list-inside space-y-2">
+                    <li>After successfully inviting a friend to register on Diamond Dash, both the inviter and the newly registered user can receive a 10% OFF Free Fire top-up coupon, with a maximum discount of ₹100.</li>
+                    <li>For each new user invited to register, the inviter can receive a 10% OFF Free Fire top-up coupon, for up to 3 times.</li>
+                    <li>The new user invited needs to be a new Diamond Dash user and that new user's Free Fire ID has not yet been recharged at Diamond Dash.</li>
+                </ol>
+            </div>
         </div>
+        </ScrollArea>
       </DialogContent>
     </Dialog>
   );
 };
-
     
