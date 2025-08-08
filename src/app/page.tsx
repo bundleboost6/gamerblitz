@@ -109,6 +109,16 @@ const initialReviews: Review[] = [
     comment: '',
     helpfulCount: 750,
   },
+    {
+    id: 'U1068413016',
+    avatar: 'https://placehold.co/40x40.png',
+    dataAiHint: 'user icon',
+    date: 'Mar 22, 2025',
+    purchase: 'Purchased 150 Diamond',
+    rating: 5,
+    comment: '',
+    helpfulCount: 650,
+  },
 ];
 
 const totalReviewsAvailable = 9647;
@@ -258,6 +268,8 @@ export default function Home() {
     params.set('image', selectedProduct.image);
     return `/order?${params.toString()}`;
   }
+  
+  const displayedReviews = reviews.slice(0, 4);
 
   return (
     <>
@@ -380,12 +392,12 @@ export default function Home() {
               </div>
           </section>
 
-          <UserReviews reviews={reviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
+          <UserReviews reviews={displayedReviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
-          {reviews.length < totalReviewsAvailable && (
+          {reviews.length > 4 && (
             <div className="mt-6 text-center">
                 <Link href="/reviews">
-                    <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-primary-foreground border-primary text-primary transition-all duration-300 transform hover:scale-105">
+                    <Button className="w-full sm:w-auto bg-yellow-400 text-black hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105 shadow-md font-bold">
                         Show More Reviews
                     </Button>
                 </Link>
@@ -439,5 +451,3 @@ export default function Home() {
     </>
   );
 }
-
-    
