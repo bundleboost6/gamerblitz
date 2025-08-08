@@ -4,7 +4,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { ChevronLeft, Star, ThumbsUp, ChevronRight } from 'lucide-react';
+import { ChevronLeft, Star, ThumbsUp, ChevronRight, ChevronUp } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -108,6 +108,7 @@ export default function ReviewsPage() {
   const [allReviews, setAllReviews] = useState<Review[]>([]);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
   const [filter, setFilter] = useState('all');
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     // Randomize comments on initial load
@@ -118,6 +119,28 @@ export default function ReviewsPage() {
       }))
     );
   }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  };
 
   const filteredReviews = useMemo(() => {
     if (filter === 'all') {
@@ -335,6 +358,15 @@ export default function ReviewsPage() {
                 </div>
             </div>
         </main>
+        {showScrollTop && (
+            <Button
+                onClick={scrollToTop}
+                className="fixed bottom-10 right-4 sm:right-6 h-12 w-12 rounded-full shadow-lg z-50"
+                size="icon"
+            >
+                <ChevronUp className="h-6 w-6" />
+            </Button>
+        )}
     </div>
   );
 }
