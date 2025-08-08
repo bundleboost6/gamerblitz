@@ -5,8 +5,29 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gem, Mail, Phone, User } from 'lucide-react';
+import { Gem, Mail, Phone, User, Star } from 'lucide-react';
 import Link from 'next/link';
+
+const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" {...props}>
+        <path d="M50 90 C20 70, 20 30, 50 10" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <path d="M50 90 C80 70, 80 30, 50 10" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" transform="scale(-1, 1) translate(-100, 0)" />
+        <g stroke="currentColor" strokeWidth="4" strokeLinecap="round">
+            <line x1="50" y1="30" x2="35" y2="20" />
+            <line x1="50" y1="40" x2="35" y2="30" />
+            <line x1="50" y1="50" x2="35" y2="40" />
+            <line x1="50" y1="60" x2="35" y2="50" />
+            <line x1="50" y1="70" x2="35" y2="60" />
+            <line x1="50" y1="80" x2="35" y2="70" />
+            <line x1="50" y1="30" x2="65" y2="20" transform="scale(-1, 1) translate(-100, 0)" />
+            <line x1="50" y1="40" x2="65" y2="30" transform="scale(-1, 1) translate(-100, 0)" />
+            <line x1="50" y1="50" x2="65" y2="40" transform="scale(-1, 1) translate(-100, 0)" />
+            <line x1="50" y1="60" x2="65" y2="50" transform="scale(-1, 1) translate(-100, 0)" />
+            <line x1="50" y1="70" x2="65" y2="60" transform="scale(-1, 1) translate(-100, 0)" />
+            <line x1="50" y1="80" x2="65" y2="70" transform="scale(-1, 1) translate(-100, 0)" />
+        </g>
+    </svg>
+)
 
 export default function LoginPage() {
   const router = useRouter();
@@ -26,7 +47,6 @@ export default function LoginPage() {
             params.set('couponName', 'New User 10% OFF Coupon');
             // We can't push to payment page directly, user needs to select product.
             // So we will just store a flag that coupon is applied.
-            // For now, let's assume we want to redirect to a page with products.
             localStorage.setItem('hasVisited', 'true'); // To prevent coupon for every login
         }
     }
@@ -87,6 +107,30 @@ export default function LoginPage() {
             <User className="mr-2 h-4 w-4" />
             Continue as Guest
         </Button>
+
+        <div className="mt-8 py-4">
+            <div className="flex items-center justify-center space-x-4 text-muted-foreground">
+                <LaurelWreath className="w-8 h-8 opacity-50" />
+                <div className="flex items-center justify-around flex-1 text-center text-xs space-x-2">
+                    <div className="flex-1">
+                        <p className="font-bold text-sm text-foreground flex items-center justify-center gap-1"><Star className="w-4 h-4 text-green-500 fill-green-500"/> 4.9</p>
+                        <p>Trustpilot 10K+ Reviews</p>
+                    </div>
+                    <div className="h-8 w-px bg-border"></div>
+                    <div className="flex-1">
+                        <p className="font-bold text-sm text-foreground">25%</p>
+                        <p>Up to 25% OFF</p>
+                    </div>
+                    <div className="h-8 w-px bg-border"></div>
+                     <div className="flex-1">
+                        <p className="font-bold text-sm text-foreground">3M+</p>
+                        <p>Gamers' Choice</p>
+                    </div>
+                </div>
+                <LaurelWreath className="w-8 h-8 opacity-50" />
+            </div>
+        </div>
+
       </div>
       <footer className="absolute bottom-4 text-xs text-muted-foreground text-center">
         By continuing, you agree to our <br />
