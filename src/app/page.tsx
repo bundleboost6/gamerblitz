@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -100,7 +99,19 @@ const initialReviews: Review[] = [
     comment: '',
     helpfulCount: 897,
   },
+  {
+    id: 'U1068413015',
+    avatar: 'https://placehold.co/40x40.png',
+    dataAiHint: 'user icon',
+    date: 'Mar 21, 2025',
+    purchase: 'Purchased 1100 Diamond',
+    rating: 4,
+    comment: '',
+    helpfulCount: 750,
+  },
 ];
+
+const totalReviewsAvailable = 9647;
 
 const ratingsDistribution = [
     { stars: 5, percentage: 95, count: 9165 },
@@ -371,11 +382,15 @@ export default function Home() {
 
           <UserReviews reviews={reviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
-          <div className="mt-6 text-center">
-              <Link href="/reviews">
-                  <Button variant="outline" className="w-full sm:w-auto hover:bg-accent hover:text-accent-foreground">Show more</Button>
-              </Link>
-          </div>
+          {reviews.length < totalReviewsAvailable && (
+            <div className="mt-6 text-center">
+                <Link href="/reviews">
+                    <Button variant="outline" className="w-full sm:w-auto hover:bg-primary hover:text-primary-foreground border-primary text-primary transition-all duration-300 transform hover:scale-105">
+                        Show More Reviews
+                    </Button>
+                </Link>
+            </div>
+          )}
 
         </div>
 
@@ -424,3 +439,5 @@ export default function Home() {
     </>
   );
 }
+
+    
