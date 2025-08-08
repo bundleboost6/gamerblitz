@@ -161,7 +161,7 @@ const InfoSection = () => (
 );
 
 
-const UserReviews = ({reviews}: {reviews: Review[]}) => (
+const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review[], onHelpfulClick: (reviewId: string) => void, clickedHelpful: string[]}) => (
     <div className="mt-8 space-y-4">
         {reviews.map((review) => (
             <Card key={review.id} className="bg-card shadow-sm border">
@@ -180,7 +180,13 @@ const UserReviews = ({reviews}: {reviews: Review[]}) => (
                             <p className="text-xs text-muted-foreground mt-0.5">{review.date} | {review.purchase}</p>
                             <p className="text-sm mt-3">{review.comment}</p>
                             <div className="mt-4">
-                                <Button variant="outline" size="sm" className="text-xs h-8 rounded-full bg-secondary text-muted-foreground hover:bg-muted font-normal">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-xs h-8 rounded-full bg-secondary text-muted-foreground hover:bg-muted font-normal disabled:opacity-70"
+                                  onClick={() => onHelpfulClick(review.id)}
+                                  disabled={clickedHelpful.includes(review.id)}
+                                >
                                     <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
                                     Helpful ({review.helpfulCount.toLocaleString()})
                                 </Button>
@@ -198,6 +204,7 @@ export default function Home() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>(initialReviews);
+  const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
 
   useEffect(() => {
     // Randomize comments on initial load
@@ -216,6 +223,19 @@ export default function Home() {
   const handleQuantityChange = (amount: number) => {
     setQuantity((prev) => Math.max(1, prev + amount));
   }
+  
+  const handleHelpfulClick = (reviewId: string) => {
+    if (clickedHelpful.includes(reviewId)) return;
+
+    setReviews(prevReviews => 
+      prevReviews.map(review => 
+        review.id === reviewId 
+          ? { ...review, helpfulCount: review.helpfulCount + 1 }
+          : review
+      )
+    );
+    setClickedHelpful(prevClicked => [...prevClicked, reviewId]);
+  };
 
   const generateOrderUrl = () => {
     if (!selectedProduct) return "";
@@ -349,7 +369,7 @@ export default function Home() {
               </div>
           </section>
 
-          <UserReviews reviews={reviews} />
+          <UserReviews reviews={reviews} onHelpfulClick={handleHelpfulClick} clickedHelpful={clickedHelpful} />
           
           <div className="mt-6 text-center">
               <Link href="/reviews">

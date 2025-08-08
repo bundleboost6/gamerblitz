@@ -105,6 +105,7 @@ export default function ReviewsPage() {
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const [allReviews, setAllReviews] = useState<Review[]>([]);
+  const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
 
   useEffect(() => {
     // Randomize comments on initial load
@@ -127,6 +128,19 @@ export default function ReviewsPage() {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
     }
+  };
+  
+  const handleHelpfulClick = (reviewId: string) => {
+    if (clickedHelpful.includes(reviewId)) return;
+
+    setAllReviews(prevReviews => 
+      prevReviews.map(review => 
+        review.id === reviewId 
+          ? { ...review, helpfulCount: review.helpfulCount + 1 }
+          : review
+      )
+    );
+    setClickedHelpful(prevClicked => [...prevClicked, reviewId]);
   };
 
   const renderPageNumbers = () => {
@@ -174,7 +188,7 @@ export default function ReviewsPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
         <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
-            <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+            <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
                 <ChevronLeft className="h-5 w-5" />
             </Button>
             <h1 className="text-lg font-bold text-center flex-1 font-headline">Reviews</h1>
@@ -261,9 +275,15 @@ export default function ReviewsPage() {
                                     </Button>
                                 </p>
                                 <div className="mt-3">
-                                <Button variant="outline" size="sm" className="text-xs h-8 rounded-full bg-secondary hover:bg-muted">
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  className="text-xs h-8 rounded-full bg-secondary hover:bg-muted disabled:opacity-70"
+                                  onClick={() => handleHelpfulClick(review.id)}
+                                  disabled={clickedHelpful.includes(review.id)}
+                                >
                                     <ThumbsUp className="w-3.5 h-3.5 mr-1.5" />
-                                    Helpful
+                                    Helpful ({review.helpfulCount.toLocaleString()})
                                 </Button>
                                 </div>
                             </div>
@@ -302,5 +322,3 @@ export default function ReviewsPage() {
     </div>
   );
 }
-
-    
