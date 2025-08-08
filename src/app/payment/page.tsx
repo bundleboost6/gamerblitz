@@ -1,12 +1,12 @@
 
 "use client";
 
-import { Suspense, useState } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft, QrCode } from 'lucide-react';
+import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -23,21 +23,25 @@ function PaymentPageContent() {
   const uid = searchParams.get('uid') || 'N/A';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
+  const couponName = searchParams.get('couponName');
+  const couponDiscount = parseFloat(searchParams.get('couponDiscount') || '0');
 
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
-  const couponDiscount = 0.00;
   const finalTotal = (total + platformFee - couponDiscount);
 
 
   const handleEditUid = () => {
-    const params = new URLSearchParams();
-    if (id) params.set('id', id);
-    params.set('name', name);
-    params.set('price', price);
-    params.set('quantity', quantity);
-    if(image) params.set('image', image);
+    const params = new URLSearchParams(searchParams);
+    params.delete('coupon');
+    params.delete('couponDiscount');
+    params.delete('couponName');
     router.push(`/order?${params.toString()}`);
+  }
+  
+  const handleCouponClick = () => {
+    const params = new URLSearchParams(searchParams);
+    router.push(`/coupon?${params.toString()}`);
   }
 
   return (
@@ -74,6 +78,25 @@ function PaymentPageContent() {
                     <span className="text-muted-foreground">Player UID</span>
                     <span className="font-semibold">{uid}</span>
                 </div>
+            </CardContent>
+        </Card>
+
+        <Card className="shadow-sm">
+            <CardContent className="p-4">
+                <button onClick={handleCouponClick} className="w-full flex justify-between items-center group">
+                    <div className="flex items-center gap-3">
+                        <Tag className="h-5 w-5 text-primary" />
+                        <span className="text-sm font-semibold">Coupon</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        {couponName ? (
+                            <span className="text-sm text-red-500 font-semibold">{couponName}</span>
+                        ) : (
+                             <span className="text-sm text-muted-foreground">Select Coupon</span>
+                        )}
+                        <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
+                    </div>
+                </button>
             </CardContent>
         </Card>
 
@@ -208,5 +231,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
