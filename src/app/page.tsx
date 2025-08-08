@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -279,7 +280,7 @@ export default function Home() {
               </div>
             </div>
             <div className="relative w-20 h-10 self-center">
-              <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box discount"/>
+              <Image src="https://placehold.co/144x64.png" alt="Discount" layout="fill" objectFit="contain" data-ai-hint="gift box"/>
             </div>
           </section>
 
@@ -323,7 +324,7 @@ export default function Home() {
 
           <Separator className="my-6" />
 
-           <section>
+          <section>
               <h3 className="text-base font-bold font-headline mb-3">Ratings and Reviews</h3>
               <div className="flex gap-6 items-center">
                   <div className="flex flex-col items-center justify-center">
@@ -357,6 +358,7 @@ export default function Home() {
                   <Button variant="outline" className="w-full sm:w-auto text-xs">Show more</Button>
               </Link>
           </div>
+
         </div>
 
         {/* Sticky Bottom Bar */}
