@@ -5,12 +5,13 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem, LogOut } from 'lucide-react';
+import { User, Gem, LogOut, UserCircle } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
 
 
@@ -28,6 +29,7 @@ const Header = () => {
     const handleLogout = () => {
         if (typeof window !== 'undefined') {
             localStorage.removeItem('loginId');
+            localStorage.removeItem('userProfile');
         }
         setLoginId(null);
         router.push('/login');
@@ -36,14 +38,20 @@ const Header = () => {
     const getDisplayName = () => {
         if (!loginId) return "Account";
         if (loginId === "Guest") return "Guest";
+
+        if (typeof window !== 'undefined') {
+            const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            if (userProfile.name) return userProfile.name;
+        }
+
         if (loginId.includes('@')) {
-            return loginId.substring(0, 4);
+            return loginId.split('@')[0];
         }
         // Check if it's a number-like string for phone
         if (/^\d+$/.test(loginId) && loginId.length >= 4) {
              return `...${loginId.slice(-4)}`;
         }
-        return loginId.substring(0,4);
+        return loginId.substring(0,8);
     };
 
   return (
@@ -66,6 +74,11 @@ const Header = () => {
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
+                        <DropdownMenuItem onSelect={() => router.push('/profile')} className="cursor-pointer">
+                            <UserCircle className="mr-2 h-4 w-4" />
+                            <span>Profile</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
                             <LogOut className="mr-2 h-4 w-4" />
                             <span>Log out</span>
