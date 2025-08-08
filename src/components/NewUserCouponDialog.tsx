@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import Image from 'next/image';
@@ -71,6 +72,7 @@ export const NewUserCouponDialog = ({ open, onOpenChange, onCollect }: { open: b
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm font-body p-0 bg-transparent border-none shadow-none">
+        <DialogTitle className="sr-only">New User Coupon</DialogTitle>
         <div className="relative bg-yellow-400 rounded-2xl p-1 overflow-hidden">
             <div className="bg-white rounded-xl">
                  <div className="p-4 relative">
