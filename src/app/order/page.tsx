@@ -94,7 +94,7 @@ function OrderPageContent() {
         return;
     }
     setIsLoading(true);
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams(searchParams.toString());
     params.set('uid', uid);
     if(image) params.set('image', image);
     
@@ -128,13 +128,13 @@ function OrderPageContent() {
                  {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
                 <div>
                     <h2 className="font-bold text-base font-headline">{name}</h2>
-                    <div className="flex justify-between items-center mt-2 text-sm text-muted-foreground">
-                         {totalDiamonds && (
+                    {totalDiamonds && (
+                        <div className="mt-2 text-sm text-muted-foreground">
                            <div className="flex items-center gap-1.5 text-destructive font-headline">
                                 <span>{totalDiamonds} total diamonds</span>
                             </div>
-                        )}
-                    </div>
+                        </div>
+                    )}
                 </div>
             </div>
              <div className="flex justify-between items-center mt-4 pt-4 border-t">
