@@ -30,25 +30,32 @@ function OrderPageContent() {
     }
   }, []);
   
-  useEffect(() => {
+  const handleVerify = () => {
+    if (!uid) {
+        toast({
+            title: "Error",
+            description: "Please enter your Player ID.",
+            variant: "destructive",
+        })
+        return;
+    }
+    setIsVerifying(true);
     setIsFirstTimeUser(false);
     setIsUidVerified(false);
-    if (uid.length > 4) { // Simple validation to trigger verification
-        setIsVerifying(true);
-        const timer = setTimeout(() => {
-            // This is a mock verification. In a real app, you'd make an API call.
-            // We'll randomly determine if it's a "first time user" for this demo.
-            const firstTime = Math.random() > 0.5;
-            setIsFirstTimeUser(firstTime);
-            setIsUidVerified(true);
-            setIsVerifying(false);
-        }, 1500);
 
-        return () => clearTimeout(timer); // Cleanup timer on new input
-    } else {
+    const timer = setTimeout(() => {
+        const firstTime = Math.random() > 0.5;
+        setIsFirstTimeUser(firstTime);
+        setIsUidVerified(true);
         setIsVerifying(false);
-    }
-  }, [uid])
+        toast({
+            title: "Success",
+            description: "Player ID verified successfully.",
+        });
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -81,7 +88,7 @@ function OrderPageContent() {
     if (!isUidVerified) {
         toast({
             title: "Verification Needed",
-            description: "Please wait for Player ID verification to complete.",
+            description: "Please verify your Player ID before proceeding.",
             variant: "destructive",
         });
         return;
@@ -103,6 +110,12 @@ function OrderPageContent() {
   const handleFormSubmit = (e: React.FormEvent) => {
       e.preventDefault();
       handleTopUp();
+  }
+  
+  const handleUidChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setUid(e.target.value);
+      setIsUidVerified(false);
+      setIsFirstTimeUser(false);
   }
 
   return (
@@ -142,24 +155,31 @@ function OrderPageContent() {
 
         <form onSubmit={handleFormSubmit}>
           <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player ID</label>
-          <div className="relative mt-1">
-            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input 
-              id="uid" 
-              name="uid"
-              placeholder="Please enter your Player ID" 
-              className="border-primary focus:ring-primary text-sm pl-10 pr-10"
-              value={uid}
-              onChange={(e) => setUid(e.target.value)}
-              required
-              />
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4">
+          <div className="flex items-center gap-2 mt-1">
+            <div className="relative flex-grow">
+                <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  id="uid" 
+                  name="uid"
+                  placeholder="Please enter your Player ID" 
+                  className="border-primary focus:ring-primary text-sm pl-10"
+                  value={uid}
+                  onChange={handleUidChange}
+                  required
+                />
+            </div>
+            <Button type="button" onClick={handleVerify} disabled={isVerifying || !uid} className="w-28">
                 {isVerifying ? (
-                    <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                 ) : isUidVerified ? (
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
-                ) : null}
-              </div>
+                    <>
+                        <CheckCircle2 className="h-4 w-4 mr-2"/>
+                        Verified
+                    </>
+                ) : (
+                    "Verify"
+                )}
+            </Button>
           </div>
           {isUidVerified && isFirstTimeUser && (
               <div className="mt-2 text-xs text-green-700 bg-green-100 dark:bg-green-900/20 dark:text-green-400 p-2 rounded-md flex items-center gap-2">
@@ -180,7 +200,7 @@ function OrderPageContent() {
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying}>
-                {(isLoading || isVerifying) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {(isLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
         </div>
