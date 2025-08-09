@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft, User, Loader2, Gem } from 'lucide-react';
+import { ChevronLeft, User, Loader2, Gem, Gift, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 
@@ -17,17 +17,38 @@ function OrderPageContent() {
   const [uid, setUid] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [autoCoupon, setAutoCoupon] = useState<string | null>(null);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isFirstTimeUser, setIsFirstTimeUser] = useState(false);
+  const [isUidVerified, setIsUidVerified] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
         const coupon = localStorage.getItem('coupon');
         if (coupon) {
             setAutoCoupon(coupon);
-            // Optionally remove it after applying
-            // localStorage.removeItem('coupon'); 
         }
     }
   }, []);
+  
+  useEffect(() => {
+    setIsFirstTimeUser(false);
+    setIsUidVerified(false);
+    if (uid.length > 4) { // Simple validation to trigger verification
+        setIsVerifying(true);
+        const timer = setTimeout(() => {
+            // This is a mock verification. In a real app, you'd make an API call.
+            // We'll randomly determine if it's a "first time user" for this demo.
+            const firstTime = Math.random() > 0.5;
+            setIsFirstTimeUser(firstTime);
+            setIsUidVerified(true);
+            setIsVerifying(false);
+        }, 1500);
+
+        return () => clearTimeout(timer); // Cleanup timer on new input
+    } else {
+        setIsVerifying(false);
+    }
+  }, [uid])
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -55,6 +76,14 @@ function OrderPageContent() {
             description: "Please enter your Player ID.",
             variant: "destructive",
         })
+        return;
+    }
+    if (!isUidVerified) {
+        toast({
+            title: "Verification Needed",
+            description: "Please wait for Player ID verification to complete.",
+            variant: "destructive",
+        });
         return;
     }
     setIsLoading(true);
@@ -119,13 +148,29 @@ function OrderPageContent() {
               id="uid" 
               name="uid"
               placeholder="Please enter your Player ID" 
-              className="border-primary focus:ring-primary text-sm pl-10"
+              className="border-primary focus:ring-primary text-sm pl-10 pr-10"
               value={uid}
               onChange={(e) => setUid(e.target.value)}
               required
               />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4">
+                {isVerifying ? (
+                    <Loader2 className="h-4 w-4 text-muted-foreground animate-spin" />
+                ) : isUidVerified ? (
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                ) : null}
+              </div>
           </div>
-          <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-400 p-2 rounded-md">Profile will be verified at Top-up Now</p>
+          {isUidVerified && isFirstTimeUser && (
+              <div className="mt-2 text-xs text-green-700 bg-green-100 dark:bg-green-900/20 dark:text-green-400 p-2 rounded-md flex items-center gap-2">
+                <Gift className="h-4 w-4 flex-shrink-0" />
+                <span>Congratulations! As a first-time user, you get double diamonds on this order!</span>
+              </div>
+          )}
+          {isUidVerified && !isFirstTimeUser && (
+              <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-400 p-2 rounded-md">Profile verified. Welcome back!</p>
+          )}
+
         </form>
       </main>
 
@@ -134,8 +179,8 @@ function OrderPageContent() {
             <div>
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying}>
+                {(isLoading || isVerifying) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
         </div>
