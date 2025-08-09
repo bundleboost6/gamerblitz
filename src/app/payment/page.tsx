@@ -60,12 +60,7 @@ function PaymentPageContent() {
       <main className="p-4 space-y-4 pb-28 max-w-2xl mx-auto">
         <Card className="shadow-sm">
             <CardHeader className="p-4">
-                <div className="flex justify-between items-center">
                 <CardTitle className="text-base font-headline">Player Information</CardTitle>
-                <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8 hover:bg-primary/10">
-                    <Pencil className="h-3 w-3" /> Edit
-                </Button>
-                </div>
             </CardHeader>
             <CardContent className="p-4 pt-0 space-y-3 text-sm">
                 <div className="flex items-center gap-4">
@@ -78,8 +73,13 @@ function PaymentPageContent() {
                     </div>
                 </div>
                 <div className="flex justify-between items-center border-t pt-3 mt-3">
-                    <span className="text-muted-foreground">Player UID</span>
-                    <span className="font-semibold">{uid}</span>
+                    <div className="space-y-1">
+                        <span className="text-muted-foreground">Player ID</span>
+                        <p className="font-semibold">{uid}</p>
+                    </div>
+                    <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8 hover:bg-primary/10">
+                        <Pencil className="h-3 w-3" /> Edit
+                    </Button>
                 </div>
             </CardContent>
         </Card>
