@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import Link from 'next/link';
 import { ChevronLeft, User } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Image from 'next/image';
 
 function OrderPageContent() {
   const router = useRouter();
@@ -40,24 +41,32 @@ function OrderPageContent() {
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
-        <Link href="/" className="flex items-center gap-2">
-          <ChevronLeft className="h-5 w-5" />
-        </Link>
+        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+            <ChevronLeft className="h-5 w-5" />
+        </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Order Information</h1>
-        <div className="w-5"></div> {/* Spacer */}
+        <div className="w-8"></div> {/* Spacer */}
       </header>
 
-      <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto">
+      <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto pb-28">
         <div className="p-4 border rounded-lg bg-card shadow-sm">
-          <h2 className="font-bold text-base font-headline">{name}</h2>
-          <div className="flex justify-between items-center mt-2">
-            <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
-            <span className="font-bold text-red-600 text-base">₹{total}</span>
-          </div>
+            <div className='flex items-center gap-4'>
+                 {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
+                <div>
+                    <h2 className="font-bold text-base font-headline">{name}</h2>
+                    <div className="flex justify-between items-center mt-2">
+                        <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
+                    </div>
+                </div>
+            </div>
+             <div className="flex justify-between items-center mt-4 pt-4 border-t">
+                <span className="text-sm font-medium">Total</span>
+                <span className="font-bold text-red-600 text-lg">₹{total}</span>
+            </div>
         </div>
 
         <div>
-          <label htmlFor="uid" className="text-sm font-medium">Enter Player UID</label>
+          <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player UID</label>
           <div className="relative mt-1">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
@@ -71,11 +80,20 @@ function OrderPageContent() {
           </div>
           <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </div>
-
-        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-base py-5 font-bold font-headline" onClick={handleTopUp}>
-          Top-up Now
-        </Button>
       </main>
+
+      <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2.5 sm:p-4 z-50">
+        <div className="max-w-2xl mx-auto flex items-center justify-between">
+            <div>
+                 <p className="text-sm text-muted-foreground">Total Amount</p>
+                 <p className="font-bold text-xl text-red-600">₹{total}</p>
+            </div>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground text-base py-3 px-8 font-bold font-headline" onClick={handleTopUp}>
+                Top-up Now
+            </Button>
+        </div>
+      </div>
+
     </div>
   );
 }

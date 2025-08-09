@@ -55,11 +55,11 @@ const Header = () => {
     };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black backdrop-blur-sm border-b border-gray-800 font-body">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border font-body">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-2 text-white hover:text-primary transition-colors">
+            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-6 w-6 text-primary" />
                 <span className="text-lg font-bold font-headline">Diamond Dash</span>
             </Link>
@@ -68,7 +68,7 @@ const Header = () => {
              {loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                         <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
+                         <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                             <User className="mr-1.5 h-4 w-4" />
                             {getDisplayName()}
                         </Button>
@@ -83,7 +83,7 @@ const Header = () => {
                             <span>Edit Profile</span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                        <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">
                             <LogOut className="mr-2 h-4 w-4" />
                             <span>Log out</span>
                         </DropdownMenuItem>
@@ -91,7 +91,7 @@ const Header = () => {
                  </DropdownMenu>
              ) : (
                 <Link href="/login">
-                  <Button variant="ghost" size="sm" className="text-white hover:bg-gray-800 hover:text-primary">
+                  <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                     <User className="mr-1.5 h-4 w-4" />
                     Account
                   </Button>
