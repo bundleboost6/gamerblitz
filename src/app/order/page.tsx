@@ -52,14 +52,15 @@ function OrderPageContent() {
           <h2 className="font-bold text-base font-headline">{name}</h2>
           <div className="flex justify-between items-center mt-2">
             <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
-            <span className="font-bold text-destructive text-base">₹{total}</span>
+            <span className="font-bold text-red-600 text-base">₹{total}</span>
           </div>
         </div>
 
         <div>
-          <label htmlFor="uid" className="text-xs font-medium text-muted-foreground">*UID</label>
+          <label htmlFor="uid" className="text-sm font-medium">Enter Player UID</label>
           <Input 
             id="uid" 
+            name="uid"
             placeholder="Please fill in the game UID" 
             className="mt-1 border-primary focus:ring-primary text-sm"
             value={uid}
