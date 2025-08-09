@@ -13,9 +13,9 @@ export default function Career() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-grow bg-background text-foreground pt-14 font-body">
+      <main className="flex-grow bg-background text-foreground font-body">
         <div className="max-w-4xl mx-auto">
-          <header className="flex items-center p-4 border-b border-border sticky top-14 bg-background z-10 h-14">
+          <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
                 <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
                     <ChevronLeft className="h-5 w-5" />
                 </Button>

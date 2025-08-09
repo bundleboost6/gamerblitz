@@ -66,7 +66,6 @@ const sampleComments = [
 
 const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/https%3A%2F%2Fimages.prismic.io%2Frivalryglhf%2FZo0YzB5LeNNTw7xf_FreeFireDiamonds.jpg%3Fauto%3Dformat%2Ccompress?width=900";
 
-// Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
     { id: 1, name: "100 Diamond + 100 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00 },
     { id: 2, name: "310 Diamond + 310 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00 },
@@ -362,7 +361,7 @@ export default function Home() {
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
        <SecurityGuaranteeSheet open={isSecuritySheetOpen} onOpenChange={setSecuritySheetOpen} />
-      <main className={`min-h-screen bg-background text-foreground pt-14 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
+      <main className={`min-h-screen bg-background text-foreground font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           
           <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
@@ -525,7 +524,6 @@ export default function Home() {
 
         </div>
 
-        {/* Sticky Bottom Bar */}
         {selectedProduct && (
             <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t border-border shadow-lg p-2 z-50">
               <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
@@ -569,18 +567,3 @@ export default function Home() {
     </>
   );
 }
-
-    
-
-    
-
-
-
-
-
-
-
-
-
-
-

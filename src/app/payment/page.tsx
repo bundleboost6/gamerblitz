@@ -55,27 +55,23 @@ function PaymentPageContent() {
           return;
       }
       setIsPaying(true);
-      // Here you would proceed with the payment logic.
-      // For now, we can just show a success toast.
       setTimeout(() => {
         toast({
             title: "Payment Processing",
             description: "Your payment is being processed.",
         });
-        // On success, you might redirect to a success page
-        // For now, just stop loading
         setIsPaying(false);
       }, 2000);
   }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
-      <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
+      <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
         <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
-        <div className="w-8"></div> {/* Spacer to balance the header */}
+        <div className="w-8"></div> 
       </header>
 
       <main className="p-4 sm:p-6 space-y-4 pb-28 max-w-2xl mx-auto">
