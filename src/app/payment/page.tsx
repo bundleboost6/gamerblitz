@@ -34,6 +34,7 @@ function PaymentPageContent() {
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
   
+  // Apply coupon discount as a percentage, not a fixed amount
   const couponDiscount = total * (couponDiscountPercentage / 100);
 
   const finalTotal = (total + platformFee - couponDiscount);
@@ -64,6 +65,9 @@ function PaymentPageContent() {
   const handleSaveUid = () => {
     setUid(tempUid);
     setIsEditingUid(false);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('uid', tempUid);
+    router.replace(`/payment?${params.toString()}`, {scroll: false});
   }
 
   return (
@@ -101,14 +105,14 @@ function PaymentPageContent() {
                                     value={tempUid}
                                     onChange={(e) => setTempUid(e.target.value)}
                                     placeholder="Please enter your Player ID"
-                                    className="h-8 text-right border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                                    className="h-8 text-right border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-0"
                                     autoFocus
                                 />
                             ) : (
                                 <div className="flex items-center gap-2">
                                     {uid ? (
                                         <>
-                                            <span className="font-semibold">{uid}</span>
+                                            <span className="font-semibold text-foreground">{uid}</span>
                                             <ShieldCheck className="h-4 w-4 text-blue-500" />
                                         </>
                                     ) : (
@@ -159,8 +163,8 @@ function PaymentPageContent() {
                 <RadioGroup defaultValue="upi" value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
                     <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-white rounded-md border">
-                                <Image src="https://st1.techlusive.in/wp-content/uploads/2023/03/UPI-Logo-2-360x240.png" alt="UPI" width={24} height={24} className="h-5 w-auto" />
+                            <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
+                                <span className="text-xs font-bold text-black">UPI</span>
                             </div>
                             <div>
                                 <p className="font-bold text-sm">UPI</p>
@@ -282,5 +286,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
