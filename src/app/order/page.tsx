@@ -130,7 +130,7 @@ function OrderPageContent() {
                     <h2 className="font-bold text-base font-headline">{name}</h2>
                     {totalDiamonds && (
                         <div className="mt-2">
-                           <div className="flex items-center gap-1.5 text-lg font-bold text-destructive font-headline">
+                           <div className="flex items-center gap-1.5 text-base font-bold text-destructive font-headline">
                                 <span>{totalDiamonds} total diamonds</span>
                             </div>
                         </div>
