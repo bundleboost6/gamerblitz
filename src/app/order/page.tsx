@@ -44,7 +44,9 @@ function OrderPageContent() {
     setIsUidVerified(false);
 
     const timer = setTimeout(() => {
-        const firstTime = Math.random() > 0.5;
+        // For demonstration, we'll always consider the user a first-timer.
+        // In a real app, you would check this against your backend.
+        const firstTime = true; 
         setIsFirstTimeUser(firstTime);
         setIsUidVerified(true);
         setIsVerifying(false);
