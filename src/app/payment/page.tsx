@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -20,6 +20,8 @@ function PaymentPageContent() {
   const { toast } = useToast();
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
+  const [isEditingUid, setIsEditingUid] = useState(false);
+  const [tempUid, setTempUid] = useState(uid);
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -59,6 +61,11 @@ function PaymentPageContent() {
       })
   }
 
+  const handleSaveUid = () => {
+    setUid(tempUid);
+    setIsEditingUid(false);
+  }
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
@@ -85,14 +92,33 @@ function PaymentPageContent() {
                     </div>
                 </div>
                 <div className="border-t pt-3 mt-3">
-                    <Label htmlFor="uid" className="text-xs text-muted-foreground">Player ID</Label>
-                    <Input 
-                        id="uid"
-                        value={uid}
-                        onChange={(e) => setUid(e.target.value)}
-                        placeholder="Please enter your Player ID"
-                        className="mt-1"
-                    />
+                    <div className="flex justify-between items-center mb-1">
+                        <Label htmlFor="uid" className="text-xs text-muted-foreground">Player ID</Label>
+                        {!isEditingUid ? (
+                             <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-7 w-7 text-primary hover:text-primary hover:bg-primary/10">
+                                <Edit className="h-4 w-4" />
+                            </Button>
+                        ) : (
+                             <Button variant="ghost" size="icon" onClick={handleSaveUid} className="h-7 w-7 text-green-600 hover:text-green-600 hover:bg-green-600/10">
+                                <Save className="h-4 w-4" />
+                            </Button>
+                        )}
+                    </div>
+
+                    {isEditingUid ? (
+                        <Input 
+                            id="uid"
+                            value={tempUid}
+                            onChange={(e) => setTempUid(e.target.value)}
+                            placeholder="Please enter your Player ID"
+                            className="mt-1"
+                            autoFocus
+                        />
+                    ) : (
+                        <div className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-background/50">
+                            {uid || <span className="text-muted-foreground">Not set</span>}
+                        </div>
+                    )}
                 </div>
             </CardContent>
         </Card>
