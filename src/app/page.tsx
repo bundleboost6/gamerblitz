@@ -403,12 +403,12 @@ export default function Home() {
           </section>
 
           <section className="my-4">
-              <div className="flex items-center justify-between p-3 rounded-lg bg-teal-50 dark:bg-teal-900/50 cursor-pointer">
-                  <div className="flex items-center gap-3">
-                      <ShieldCheck className="h-6 w-6 text-teal-600 dark:text-teal-400" />
-                      <span className="text-sm font-semibold text-teal-800 dark:text-teal-200">Diamond Dash Security Guarantee</span>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-teal-50 dark:bg-teal-900/50 cursor-pointer">
+                  <div className="flex items-center gap-2">
+                      <ShieldCheck className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                      <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">Diamond Dash Security Guarantee</span>
                   </div>
-                  <ChevronRight className="h-5 w-5 text-teal-600 dark:text-teal-400" />
+                  <ChevronRight className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               </div>
           </section>
 
@@ -556,6 +556,7 @@ export default function Home() {
     
 
     
+
 
 
 
