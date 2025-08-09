@@ -6,9 +6,15 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft, User, Loader2, Gem, Gift, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, User, Loader2, Gift, CheckCircle2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+
+const GBLogo = () => (
+    <div className="h-4 w-4 flex items-center justify-center rounded-sm bg-primary text-primary-foreground">
+        <span className="font-bold text-xs tracking-tighter">GB</span>
+    </div>
+)
 
 function OrderPageContent() {
   const router = useRouter();
@@ -123,7 +129,7 @@ function OrderPageContent() {
                     <div className="flex justify-between items-center mt-2 text-sm text-muted-foreground">
                          {totalDiamonds && (
                            <div className="flex items-center gap-1.5">
-                                <Gem className="h-4 w-4 text-blue-400"/>
+                                <GBLogo />
                                 <span>{totalDiamonds} total diamonds</span>
                             </div>
                         )}

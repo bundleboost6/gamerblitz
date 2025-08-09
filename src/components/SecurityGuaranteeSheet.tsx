@@ -3,7 +3,7 @@
 
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Gem, ShieldCheck, X } from "lucide-react";
+import { CheckCircle2, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { DialogTitle } from "@radix-ui/react-dialog";
 
@@ -19,6 +19,12 @@ const SecurityGuaranteeItem = ({ title, children }: { title: string, children: R
     </div>
 );
 
+const GBLogo = () => (
+    <div className="h-8 w-8 flex items-center justify-center rounded-lg bg-white text-teal-500">
+        <span className="font-bold text-base tracking-tighter">GB</span>
+    </div>
+)
+
 
 export const SecurityGuaranteeSheet = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
     return (
@@ -31,7 +37,7 @@ export const SecurityGuaranteeSheet = ({ open, onOpenChange }: { open: boolean, 
                             <ShieldCheck className="w-full h-full" />
                         </div>
                         <div className="relative z-10 flex items-center gap-3">
-                            <Gem className="h-8 w-8" />
+                            <GBLogo />
                             <div>
                                 <h3 className="text-xl font-bold font-headline">GameBlitz</h3>
                                 <p className="text-base font-semibold">Secure Your Data and Transactions</p>

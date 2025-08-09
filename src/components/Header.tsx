@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem, LogOut, UserCircle, Settings, Menu, ChevronDown, Globe } from 'lucide-react';
+import { User, LogOut, UserCircle, Settings, Menu, ChevronDown, Globe } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +23,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Badge } from './ui/badge';
+
+const GBLogo = () => (
+    <div className="h-7 w-7 flex items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <span className="font-bold text-sm tracking-tighter">GB</span>
+    </div>
+)
 
 
 const Header = () => {
@@ -71,10 +77,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-14">
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-                <Gem className="h-6 w-6 text-primary" />
+                <GBLogo />
                 <div className="relative">
                     <span className="text-lg font-bold font-headline">GameBlitz</span>
-                    <Badge className="absolute -top-1.5 -right-9 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
+                    <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                 </div>
             </Link>
           </div>
@@ -140,10 +146,10 @@ const Header = () => {
                     <SheetHeader>
                         <SheetTitle>
                              <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-                                <Gem className="h-6 w-6 text-primary" />
+                                <GBLogo />
                                 <div className="relative">
                                     <span className="text-lg font-bold font-headline">GameBlitz</span>
-                                    <Badge className="absolute -top-1.5 -right-9 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
+                                    <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                                 </div>
                             </Link>
                         </SheetTitle>

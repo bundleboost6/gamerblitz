@@ -5,8 +5,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gem, Mail, Phone, User, Star, Loader2, X } from 'lucide-react';
+import { Mail, Phone, User, Star, Loader2, X } from 'lucide-react';
 import Link from 'next/link';
+
+const GBLogo = () => (
+    <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <span className="font-bold text-lg tracking-tighter">GB</span>
+    </div>
+)
 
 const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" {...props}>
@@ -91,7 +97,7 @@ export default function LoginPage() {
       </Button>
         <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-                <Gem className="h-8 w-8 text-primary" />
+                <GBLogo />
             </Link>
             <h1 className="text-2xl font-bold font-headline mt-4">Welcome to GameBlitz</h1>
             <p className="text-sm text-muted-foreground mt-1">Sign in to continue</p>
