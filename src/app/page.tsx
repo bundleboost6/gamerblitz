@@ -67,18 +67,12 @@ const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/htt
 
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
-  { id: 1, name: "150 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 120.00, originalPrice: 150.00 },
-  { id: 2, name: "320 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 250.00, originalPrice: 300.00 },
-  { id: 3, name: "550 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 420.00 },
-  { id: 4, name: "1100 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 830.00, originalPrice: 900.00 },
-  { id: 5, name: "2250 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1650.00 },
-  { id: 6, name: "3500 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 2500.00, originalPrice: 2800.00 },
-  { id: 7, name: "4500 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "gamer gear", price: 3200.00 },
-  { id: 8, name: "5800 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "esports prize", price: 4100.00 },
-  { id: 9, name: "6500 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "diamond pack", price: 4600.00, originalPrice: 5000.00 },
-  { id: 10, name: "7200 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "treasure chest", price: 5000.00 },
-  { id: 11, name: "10000 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "premium currency", price: 10000.00 },
-  { id: 12, name: "14400 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "legendary loot", price: 10000.00, originalPrice: 12000.00 },
+    { id: 1, name: "100 + 100 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00 },
+    { id: 2, name: "310 + 310 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00 },
+    { id: 3, name: "520 + 520 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00 },
+    { id: 4, name: "1060 + 1060 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00 },
+    { id: 5, name: "2180 + 2180 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
+    { id: 6, name: "5600 + 5600 Diamonds", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
 ];
 
 const avatarColors = [
@@ -547,3 +541,4 @@ export default function Home() {
     
 
     
+
