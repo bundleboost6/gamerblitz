@@ -87,6 +87,8 @@ const Footer = () => {
               <li><Link href="/support" className="text-muted-foreground hover:text-primary hover:underline">Support</Link></li>
               <li><Link href="/faq" className="text-muted-foreground hover:text-primary hover:underline">FAQ</Link></li>
               <li><Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary hover:underline">How to Recharge</Link></li>
+              <li><Link href="/contact-us" className="text-muted-foreground hover:text-primary hover:underline">Contact Us</Link></li>
+              <li><Link href="/login" className="text-muted-foreground hover:text-primary hover:underline">Login/Register</Link></li>
             </ul>
           </div>
           <div>
