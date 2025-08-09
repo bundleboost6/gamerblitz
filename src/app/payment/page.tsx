@@ -133,21 +133,22 @@ function PaymentPageContent() {
                         <Label htmlFor="uid" className="text-xs text-muted-foreground flex-shrink-0">Player ID</Label>
                         <div className="flex items-center gap-2">
                             {isEditingUid ? (
-                                <div className="relative">
+                                <div className="relative flex items-center gap-2">
                                 <Input 
                                     id="uid"
                                     value={tempUid}
                                     onChange={(e) => setTempUid(e.target.value)}
                                     onKeyDown={handleUidKeyDown}
                                     placeholder="Please enter your Player ID"
-                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 pr-8 bg-transparent"
+                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 pr-2 bg-transparent"
                                     autoFocus
                                     disabled={saveState !== 'idle'}
                                 />
-                                <div className="absolute right-0 top-1/2 -translate-y-1/2">
+                                <Button variant="ghost" size="icon" onClick={handleUidVerification} className="h-8 w-8" disabled={saveState !== 'idle'}>
+                                     {saveState === 'idle' && <Save className="h-4 w-4" />}
                                      {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
                                      {saveState === 'verified' && <Check className="h-4 w-4 text-green-500" />}
-                                </div>
+                                </Button>
                                 </div>
                             ) : (
                                 <div className="flex items-center gap-2">
