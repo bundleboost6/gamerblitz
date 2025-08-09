@@ -41,17 +41,11 @@ export default function LoginPage() {
     // For this prototype, we'll use localStorage.
     setTimeout(() => {
         if (typeof window !== 'undefined') {
-            const isNewUser = !localStorage.getItem('loginId');
+            const isNewUser = !localStorage.getItem('hasVisited');
             localStorage.setItem('loginId', loginId);
-            // If it's a new user, automatically apply the coupon.
             if(isNewUser) {
-                const params = new URLSearchParams();
-                params.set('coupon', 'new-user-10-off');
-                params.set('couponDiscount', '10'); // 10%
-                params.set('couponName', 'New User 10% OFF Coupon');
-                // We can't push to payment page directly, user needs to select product.
-                // So we will just store a flag that coupon is applied.
-                localStorage.setItem('hasVisited', 'true'); // To prevent coupon for every login
+                localStorage.setItem('hasVisited', 'true');
+                localStorage.setItem('coupon', 'new-user-10-off');
             }
         }
         router.push('/');
@@ -63,7 +57,12 @@ export default function LoginPage() {
     setIsGuestLoading(true);
     setTimeout(() => {
         if (typeof window !== 'undefined') {
+            const isNewUser = !localStorage.getItem('hasVisited');
             localStorage.setItem('loginId', 'Guest');
+             if(isNewUser) {
+                localStorage.setItem('hasVisited', 'true');
+                localStorage.setItem('coupon', 'new-user-10-off');
+            }
         }
         router.push('/');
         setIsGuestLoading(false);

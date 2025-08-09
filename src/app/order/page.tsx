@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useState } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +16,18 @@ function OrderPageContent() {
   const { toast } = useToast();
   const [uid, setUid] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [autoCoupon, setAutoCoupon] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+        const coupon = localStorage.getItem('coupon');
+        if (coupon) {
+            setAutoCoupon(coupon);
+            // Optionally remove it after applying
+            // localStorage.removeItem('coupon'); 
+        }
+    }
+  }, []);
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -37,6 +49,13 @@ function OrderPageContent() {
     const params = new URLSearchParams(searchParams);
     params.set('uid', uid);
     if(image) params.set('image', image);
+    
+    if (autoCoupon === 'new-user-10-off') {
+        params.set('coupon', 'new-user-10-off');
+        params.set('couponDiscount', '10');
+        params.set('couponName', 'New User 10% OFF Coupon');
+    }
+
     router.push(`/payment?${params.toString()}`);
   }
 
