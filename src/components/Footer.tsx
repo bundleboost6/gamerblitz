@@ -121,10 +121,10 @@ const Footer = () => {
           <div className="col-span-2 md:col-span-1">
             <h4 className="font-semibold font-headline text-sm">Newsletter</h4>
             <p className="text-xs text-muted-foreground mt-3">Subscribe for updates and exclusive offers.</p>
-            <div className="flex mt-2">
-              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs rounded-r-none focus-visible:ring-0 focus-visible:ring-offset-0" />
-              <Button size="sm" className="text-xs rounded-l-none">Subscribe</Button>
-            </div>
+            <form className="flex mt-2" onSubmit={(e) => { e.preventDefault(); /* Handle submission */ }}>
+              <Input placeholder="Enter your email" className="flex-1 h-9 text-xs rounded-r-none focus-visible:ring-0 focus-visible:ring-offset-0" type="email" required />
+              <Button type="submit" size="sm" className="text-xs rounded-l-none">Subscribe</Button>
+            </form>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border text-center text-xs text-muted-foreground">

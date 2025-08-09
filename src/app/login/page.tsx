@@ -52,6 +52,13 @@ export default function LoginPage() {
         setIsLoading(false);
     }, 1000);
   };
+  
+  const handleFormSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      if(loginId && !isLoading) {
+          handleContinue();
+      }
+  }
 
   const handleGuestLogin = () => {
     setIsGuestLoading(true);
@@ -85,25 +92,28 @@ export default function LoginPage() {
             <p className="text-sm text-muted-foreground mt-1">Sign in to continue</p>
         </div>
         
-        <div className="space-y-4">
-            <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    {isEmail ? <Mail className="h-4 w-4 text-muted-foreground" /> : <Phone className="h-4 w-4 text-muted-foreground" />}
+        <form onSubmit={handleFormSubmit}>
+            <div className="space-y-4">
+                <div className="relative">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        {isEmail ? <Mail className="h-4 w-4 text-muted-foreground" /> : <Phone className="h-4 w-4 text-muted-foreground" />}
+                    </div>
+                    <Input
+                        type="text"
+                        placeholder="Enter email or phone number"
+                        className="pl-10 text-sm"
+                        value={loginId}
+                        onChange={(e) => setLoginId(e.target.value)}
+                        required
+                    />
                 </div>
-                <Input
-                    type="text"
-                    placeholder="Enter email or phone number"
-                    className="pl-10 text-sm"
-                    value={loginId}
-                    onChange={(e) => setLoginId(e.target.value)}
-                />
-            </div>
 
-            <Button className="w-full font-bold" onClick={handleContinue} disabled={!loginId || isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Continue
-            </Button>
-        </div>
+                <Button type="submit" className="w-full font-bold" disabled={!loginId || isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Continue
+                </Button>
+            </div>
+        </form>
 
         <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">

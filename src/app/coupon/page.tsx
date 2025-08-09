@@ -101,6 +101,11 @@ function CouponPageContent() {
           setIsRedeeming(false);
       }, 1500);
   }
+  
+  const handleRedeemSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleRedeem();
+  }
 
   const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
   const discountAmount = selectedCoupon ? Math.min(total * (selectedCoupon.discountPercentage / 100), selectedCoupon.maxDiscount) : 0;
@@ -122,18 +127,18 @@ function CouponPageContent() {
             <TabsTrigger value="invalid" disabled>Invalid (0)</TabsTrigger>
           </TabsList>
           <TabsContent value="valid" className="mt-4 space-y-4">
-            <div className="flex gap-2">
+            <form onSubmit={handleRedeemSubmit} className="flex gap-2">
                 <Input 
                     placeholder="Please enter the redeem code."
                     value={redeemCode}
                     onChange={(e) => setRedeemCode(e.target.value)}
                     className="text-sm"
                 />
-                <Button onClick={handleRedeem} disabled={isRedeeming}>
+                <Button type="submit" disabled={isRedeeming}>
                     {isRedeeming && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Redeem
                 </Button>
-            </div>
+            </form>
             
             {coupons.map(coupon => (
                  <CouponCard 

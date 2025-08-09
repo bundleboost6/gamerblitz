@@ -58,6 +58,11 @@ function OrderPageContent() {
 
     router.push(`/payment?${params.toString()}`);
   }
+  
+  const handleFormSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleTopUp();
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
@@ -86,7 +91,7 @@ function OrderPageContent() {
             </div>
         </div>
 
-        <div>
+        <form onSubmit={handleFormSubmit}>
           <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player UID</label>
           <div className="relative mt-1">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -97,10 +102,11 @@ function OrderPageContent() {
               className="border-primary focus:ring-primary text-sm pl-10"
               value={uid}
               onChange={(e) => setUid(e.target.value)}
+              required
               />
           </div>
           <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
-        </div>
+        </form>
       </main>
 
       <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
