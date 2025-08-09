@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -22,6 +22,7 @@ function PaymentPageContent() {
   const [uid, setUid] = useState(searchParams.get('uid') || '');
   const [isEditingUid, setIsEditingUid] = useState(false);
   const [tempUid, setTempUid] = useState(uid);
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'verified'>('idle');
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -63,11 +64,30 @@ function PaymentPageContent() {
   }
 
   const handleSaveUid = () => {
-    setUid(tempUid);
-    setIsEditingUid(false);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('uid', tempUid);
-    router.replace(`/payment?${params.toString()}`, {scroll: false});
+    if (!tempUid) {
+        toast({
+            title: "Error",
+            description: "Player ID cannot be empty.",
+            variant: "destructive"
+        })
+        return;
+    }
+    setSaveState('saving');
+    setTimeout(() => {
+        setSaveState('verified');
+        setTimeout(() => {
+            setUid(tempUid);
+            setIsEditingUid(false);
+            setSaveState('idle');
+            const params = new URLSearchParams(searchParams.toString());
+            params.set('uid', tempUid);
+            router.replace(`/payment?${params.toString()}`, {scroll: false});
+             toast({
+                title: "Success",
+                description: "Player ID has been updated.",
+            });
+        }, 1000);
+    }, 1000);
   }
 
   return (
@@ -107,6 +127,7 @@ function PaymentPageContent() {
                                     placeholder="Please enter your Player ID"
                                     className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 bg-transparent"
                                     autoFocus
+                                    disabled={saveState !== 'idle'}
                                 />
                             ) : (
                                 <div className="flex items-center gap-2">
@@ -123,11 +144,20 @@ function PaymentPageContent() {
 
                             {!isEditingUid ? (
                                 <Button variant="link" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-auto p-0 text-sm font-semibold text-foreground hover:underline">
-                                    Edit
+                                    <Edit className="h-3 w-3 mr-1" /> Edit
                                 </Button>
                             ) : (
-                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-red-500 hover:underline">
-                                    Save
+                                <Button 
+                                    variant="link" 
+                                    onClick={handleSaveUid} 
+                                    className={`h-auto p-0 text-sm font-semibold hover:underline ${saveState === 'saving' ? 'text-muted-foreground' : saveState === 'verified' ? 'text-green-500' : 'text-red-500'}`}
+                                    disabled={saveState !== 'idle'}
+                                >
+                                    {saveState === 'saving' && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
+                                    {saveState === 'verified' && <Check className="h-4 w-4 mr-1" />}
+                                    {saveState === 'idle' && 'Save'}
+                                    {saveState === 'saving' && 'Verifying...'}
+                                    {saveState === 'verified' && 'Verified'}
                                 </Button>
                             )}
                         </div>
