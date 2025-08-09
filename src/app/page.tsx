@@ -17,6 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { SecurityGuaranteeSheet } from '@/components/SecurityGuaranteeSheet';
 
 // Types
 type Product = {
@@ -263,6 +264,7 @@ export default function Home() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [allInitialReviewsShown, setAllInitialReviewsShown] = useState(false);
   const [isTopUpLoading, setIsTopUpLoading] = useState(false);
+  const [isSecuritySheetOpen, setSecuritySheetOpen] = useState(false);
 
   useEffect(() => {
     // Check login status
@@ -353,6 +355,7 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
+       <SecurityGuaranteeSheet open={isSecuritySheetOpen} onOpenChange={setSecuritySheetOpen} />
       <main className={`min-h-screen bg-background text-foreground pt-14 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           
@@ -403,7 +406,10 @@ export default function Home() {
           </section>
 
           <section className="my-4">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-teal-50 dark:bg-teal-900/50 cursor-pointer">
+              <div 
+                className="flex items-center justify-between p-2 rounded-lg bg-teal-50 dark:bg-teal-900/50 cursor-pointer"
+                onClick={() => setSecuritySheetOpen(true)}
+               >
                   <div className="flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-teal-600 dark:text-teal-400" />
                       <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">Diamond Dash Security Guarantee</span>
@@ -556,6 +562,7 @@ export default function Home() {
     
 
     
+
 
 
 
