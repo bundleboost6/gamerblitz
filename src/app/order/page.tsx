@@ -16,19 +16,9 @@ function OrderPageContent() {
   const { toast } = useToast();
   const [uid, setUid] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [autoCoupon, setAutoCoupon] = useState<string | null>(null);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isFirstTimeUser, setIsFirstTimeUser] = useState(false);
   const [isUidVerified, setIsUidVerified] = useState(false);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-        const coupon = localStorage.getItem('coupon');
-        if (coupon) {
-            setAutoCoupon(coupon);
-        }
-    }
-  }, []);
   
   const handleVerify = () => {
     if (!uid) {
@@ -100,12 +90,6 @@ function OrderPageContent() {
     params.set('uid', uid);
     if(image) params.set('image', image);
     
-    if (autoCoupon === 'new-user-10-off') {
-        params.set('coupon', 'new-user-10-off');
-        params.set('couponDiscount', '10');
-        params.set('couponName', 'New User 10% OFF Coupon');
-    }
-
     router.push(`/payment?${params.toString()}`);
   }
   
