@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check, Gem } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -20,9 +20,6 @@ function PaymentPageContent() {
   const { toast } = useToast();
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
-  const [isEditingUid, setIsEditingUid] = useState(false);
-  const [tempUid, setTempUid] = useState(uid);
-  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'verified'>('idle');
   const [isPaying, setIsPaying] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
@@ -71,39 +68,6 @@ function PaymentPageContent() {
       }, 2000);
   }
 
-  const handleUidVerification = () => {
-    if (!tempUid) {
-        toast({
-            title: "Error",
-            description: "Player ID cannot be empty.",
-            variant: "destructive"
-        })
-        return;
-    }
-    setSaveState('saving');
-    setTimeout(() => {
-        setSaveState('verified');
-        setTimeout(() => {
-            setUid(tempUid);
-            setIsEditingUid(false);
-            setSaveState('idle');
-            const params = new URLSearchParams(searchParams.toString());
-            params.set('uid', tempUid);
-            router.replace(`/payment?${params.toString()}`, {scroll: false});
-             toast({
-                title: "Success",
-                description: "Player ID has been updated.",
-            });
-        }, 1000);
-    }, 1000);
-  }
-
-  const handleUidKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter') {
-          handleUidVerification();
-      }
-  }
-
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
@@ -141,42 +105,16 @@ function PaymentPageContent() {
                     <div className="flex justify-between items-center h-8">
                         <Label htmlFor="uid" className="text-muted-foreground flex-shrink-0">Player ID</Label>
                         <div className="flex items-center gap-2">
-                            {isEditingUid ? (
-                                <div className="relative flex items-center gap-2">
-                                <Input 
-                                    id="uid"
-                                    value={tempUid}
-                                    onChange={(e) => setTempUid(e.target.value)}
-                                    onKeyDown={handleUidKeyDown}
-                                    placeholder="Please enter your Player ID"
-                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 pr-2 bg-transparent"
-                                    autoFocus
-                                    disabled={saveState !== 'idle'}
-                                />
-                                <Button variant="ghost" size="icon" onClick={handleUidVerification} className="h-8 w-8 hover:bg-transparent" disabled={saveState !== 'idle'}>
-                                     {saveState === 'idle' && <Check className="h-4 w-4 text-green-500 hover:text-green-500" />}
-                                     {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
-                                     {saveState === 'verified' && <Check className="h-4 w-4 text-green-500 font-bold" strokeWidth={3} />}
-                                </Button>
-                                </div>
-                            ) : (
-                                <div className="flex items-center gap-2">
-                                    {uid ? (
-                                        <>
-                                            <span className="font-semibold font-headline text-destructive">{uid}</span>
-                                            <ShieldCheck className="h-4 w-4 text-blue-500" />
-                                        </>
-                                    ) : (
-                                        <span className="text-muted-foreground">Not set</span>
-                                    )}
-                                </div>
-                            )}
-
-                            {!isEditingUid && (
-                                <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-8 w-8 hover:bg-transparent">
-                                    <Edit className="h-4 w-4" />
-                                </Button>
-                            )}
+                             <div className="flex items-center gap-2">
+                                {uid ? (
+                                    <>
+                                        <span className="font-semibold font-headline text-destructive">{uid}</span>
+                                        <ShieldCheck className="h-4 w-4 text-blue-500" />
+                                    </>
+                                ) : (
+                                    <span className="text-muted-foreground">Not set</span>
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -302,5 +240,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
