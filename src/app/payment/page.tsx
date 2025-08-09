@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -115,8 +115,15 @@ function PaymentPageContent() {
                             autoFocus
                         />
                     ) : (
-                        <div className="w-full text-sm min-h-[40px] py-2">
-                            {uid || <span className="text-muted-foreground">Not set</span>}
+                        <div className="w-full text-sm min-h-[40px] py-2 flex items-center gap-2">
+                            {uid ? (
+                                <>
+                                    <span>{uid}</span>
+                                    <ShieldCheck className="h-4 w-4 text-blue-500" />
+                                </>
+                            ) : (
+                                <span className="text-muted-foreground">Not set</span>
+                            )}
                         </div>
                     )}
                 </div>
