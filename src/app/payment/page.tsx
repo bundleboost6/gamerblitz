@@ -30,16 +30,11 @@ function PaymentPageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
-  const couponName = searchParams.get('couponName');
-  const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
-
+  
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
   
-  // Apply coupon discount as a percentage, not a fixed amount
-  const couponDiscount = total * (couponDiscountPercentage / 100);
-
-  const finalTotal = (total + platformFee - couponDiscount);
+  const finalTotal = (total + platformFee);
   
   const getTotalDiamonds = (productName: string) => {
     const parts = productName.split(' ');
@@ -52,12 +47,6 @@ function PaymentPageContent() {
   }
 
   const totalDiamonds = getTotalDiamonds(name);
-
-  const handleCouponClick = () => {
-    const params = new URLSearchParams(searchParams);
-    if(uid) params.set('uid', uid);
-    router.push(`/coupon?${params.toString()}`);
-  }
   
   const handlePayNow = () => {
       if (!uid) {
@@ -195,25 +184,6 @@ function PaymentPageContent() {
         </Card>
 
         <Card className="shadow-sm">
-            <CardContent className="p-4">
-                <button onClick={handleCouponClick} className="w-full flex justify-between items-center group">
-                    <div className="flex items-center gap-3">
-                        <Tag className="h-5 w-5 text-primary" />
-                        <span className="text-sm font-semibold">Coupon</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        {couponName ? (
-                            <span className="text-sm text-red-500 font-semibold">{couponName}</span>
-                        ) : (
-                             <span className="text-sm text-muted-foreground">Select Coupon</span>
-                        )}
-                        <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:translate-x-1 transition-transform" />
-                    </div>
-                </button>
-            </CardContent>
-        </Card>
-
-        <Card className="shadow-sm">
             <CardHeader className="p-4">
                 <CardTitle className="text-base font-headline">Payment Method</CardTitle>
             </CardHeader>
@@ -264,10 +234,6 @@ function PaymentPageContent() {
                     <span className="font-headline">₹{total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                     <span className="text-muted-foreground">Coupon</span>
-                    <span className="text-red-500 font-headline">-₹{couponDiscount.toFixed(2)}</span>
-                </div>
-                <div className="flex justify-between">
                      <span className="text-muted-foreground">Platform Fee</span>
                     <span className="font-headline">+₹{platformFee.toFixed(2)}</span>
                 </div>
@@ -306,10 +272,6 @@ function PaymentPageContent() {
                                 <p className="text-muted-foreground">Price</p>
                                 <p className="font-headline">₹{total.toFixed(2)}</p>
                             </div>
-                            <div className="flex justify-between items-center">
-                                 <p className="text-muted-foreground">Coupon</p>
-                                <p className="text-red-500 font-headline">-₹{couponDiscount.toFixed(2)}</p>
-                            </div>
                             <div className="flex justify-between items-center border-b pb-3">
                                  <p className="text-muted-foreground">Platform Fee</p>
                                 <p className="font-headline">+₹{platformFee.toFixed(2)}</p>
@@ -340,5 +302,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
