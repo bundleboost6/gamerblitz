@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { Suspense, useState, useEffect } from 'react';
@@ -140,7 +139,7 @@ function PaymentPageContent() {
                      {totalDiamonds && (
                         <div className="flex justify-between items-center">
                             <span className="text-muted-foreground">Total Diamonds</span>
-                            <span className="font-semibold text-right">{totalDiamonds}</span>
+                            <span className="font-semibold text-right">{totalDiamonds} Diamonds</span>
                         </div>
                     )}
                      <div className="flex justify-between items-center">
