@@ -50,9 +50,9 @@ export default function FAQ() {
                   </AccordionContent>
                 </AccordionItem>
                  <AccordionItem value="item-4">
-                  <AccordionTrigger className="font-bold text-base text-left">What should I do if I entered the wrong Player UID?</AccordionTrigger>
+                  <AccordionTrigger className="font-bold text-base text-left">What should I do if I entered the wrong Player ID?</AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
-                    Please double-check your Player UID before completing the payment. We are not responsible for top-ups sent to an incorrect UID. If you need help, please contact our support team immediately.
+                    Please double-check your Player ID before completing the payment. We are not responsible for top-ups sent to an incorrect ID. If you need help, please contact our support team immediately.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

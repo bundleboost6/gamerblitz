@@ -40,7 +40,7 @@ function OrderPageContent() {
     if (!uid) {
         toast({
             title: "Error",
-            description: "Please enter your Player UID.",
+            description: "Please enter your Player ID.",
             variant: "destructive",
         })
         return;
@@ -92,13 +92,13 @@ function OrderPageContent() {
         </div>
 
         <form onSubmit={handleFormSubmit}>
-          <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player UID</label>
+          <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player ID</label>
           <div className="relative mt-1">
             <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input 
               id="uid" 
               name="uid"
-              placeholder="Please fill in the game UID" 
+              placeholder="Please enter your Player ID" 
               className="border-primary focus:ring-primary text-sm pl-10"
               value={uid}
               onChange={(e) => setUid(e.target.value)}

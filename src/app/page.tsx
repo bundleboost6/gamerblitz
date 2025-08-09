@@ -118,7 +118,7 @@ const InfoSection = () => (
     <div className="mt-8 space-y-6 text-xs text-muted-foreground">
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">Free Fire Diamond Top-up Guidance</h3>
-            <p>Please make sure to fill in the correct Player UID. We are not responsible for any wrong top-up due to incorrect ID provided.</p>
+            <p>Please make sure to fill in the correct Player ID. We are not responsible for any wrong top-up due to incorrect ID provided.</p>
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-1">Applicable Platform</h3>
@@ -130,14 +130,14 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-1">Required Information</h3>
-            <p className="text-destructive">Player UID</p>
+            <p className="text-destructive">Player ID</p>
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-1">Free Fire Recharge Result</h3>
             <p>After the recharge is successful, you can log in to the game to check the diamond balance.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">How to get Free Fire UID + Character Name in the game?</h3>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to get Free Fire Player ID + Character Name in the game?</h3>
             <Image src="https://gamegyan.com/wp-content/uploads/2024/11/Badge-99-Free-Fire-Uid-and-gameplay-1536x806.webp" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
@@ -156,7 +156,7 @@ const InfoSection = () => (
             <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on Diamond Dash?</h3>
             <ol className="list-decimal list-inside space-y-1 pl-4">
                 <li>Select the amount of diamonds you want to purchase.</li>
-                <li>Enter your Player UID.</li>
+                <li>Enter your Player ID.</li>
                 <li>Proceed to payment and select your preferred payment method.</li>
                 <li>Once the payment is complete, the diamonds will be added to your account instantly.</li>
             </ol>
@@ -412,7 +412,7 @@ export default function Home() {
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-3">
-                      <h3 className="font-headline font-bold text-sm sm:text-base text-foreground">{product.name}</h3>
+                      <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
                       <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
                       <div className="mt-2 flex flex-col items-start">
                         <div className="flex items-baseline gap-1.5">
@@ -541,6 +541,7 @@ export default function Home() {
     
 
     
+
 
 
 

@@ -32,7 +32,7 @@ export default function RefundPolicy() {
               <p>In the rare event of a technical error resulting in a failed transaction or if the top-up was not credited to your account due to a fault on our end, we will investigate the matter. If the error is confirmed, we will process the top-up manually to your game account. A refund will only be considered if we are unable to deliver the product.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">3. Incorrect Information</h2>
-              <p>We are not responsible for any loss or damage resulting from incorrect information provided by you (e.g., wrong Player UID). Please double-check all information before confirming your purchase. No refunds will be issued for purchases made with incorrect details.</p>
+              <p>We are not responsible for any loss or damage resulting from incorrect information provided by you (e.g., wrong Player ID). Please double-check all information before confirming your purchase. No refunds will be issued for purchases made with incorrect details.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">4. Contact Us</h2>
               <p>If you have any questions about our Refund Policy, please contact us at <a href="mailto:support@diamonddash.com" className="text-primary hover:underline">support@diamonddash.com</a>. We will be happy to assist you and clarify any concerns you may have.</p>
