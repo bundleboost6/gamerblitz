@@ -90,7 +90,7 @@ function OrderPageContent() {
                  <p className="text-sm text-muted-foreground">Total Amount</p>
                  <p className="font-bold text-xl text-red-600">₹{total}</p>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground text-base py-3 px-8 font-bold font-headline" onClick={handleTopUp} disabled={isLoading}>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>

@@ -307,7 +307,7 @@ function PaymentPageContent() {
                     <p className="text-xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
                 </div>
             </div>
-            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold" disabled={isPaying}>
+            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
                 {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Pay Now
             </Button>

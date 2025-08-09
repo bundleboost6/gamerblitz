@@ -159,7 +159,7 @@ function CouponPageContent() {
                 <span className="text-sm">Discount Amount</span>
                 <p className="font-bold text-lg text-orange-500">₹{discountAmount.toFixed(2)}</p>
             </div>
-            <Button onClick={handleConfirm} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base px-8 py-5">
+            <Button onClick={handleConfirm} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8">
                 Confirm
             </Button>
         </div>

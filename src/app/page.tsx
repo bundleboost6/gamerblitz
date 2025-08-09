@@ -460,7 +460,7 @@ export default function Home() {
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                   </div>
                   <Link href={generateOrderUrl()}>
-                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm px-4 h-9 sm:h-10 sm:px-6">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8">
                         Top-up Now
                     </Button>
                   </Link>
