@@ -77,7 +77,7 @@ function PaymentPageContent() {
                         <span className="text-muted-foreground">Player ID</span>
                         <p className="font-semibold">{uid}</p>
                     </div>
-                    <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-primary text-xs h-8 hover:bg-primary/10">
+                    <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-destructive text-xs h-8 hover:bg-destructive/10">
                         <Pencil className="h-3 w-3" /> Edit
                     </Button>
                 </div>
