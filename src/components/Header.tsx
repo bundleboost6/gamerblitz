@@ -74,10 +74,10 @@ const Header = () => {
                 <span className="text-lg font-bold font-headline">Diamond Dash</span>
             </Link>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2">
              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                     <Button variant="ghost" size="sm" className="hidden md:inline-flex text-foreground hover:bg-accent hover:text-accent-foreground">
+                     <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                         <Globe className="mr-1.5 h-4 w-4" />
                         {currency}
                         <ChevronDown className="ml-1 h-4 w-4" />
@@ -95,7 +95,7 @@ const Header = () => {
              {loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                         <Button variant="ghost" size="sm" className="hidden md:inline-flex text-foreground hover:bg-accent hover:text-accent-foreground">
+                         <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                             <User className="mr-1.5 h-4 w-4" />
                             {getDisplayName()}
                         </Button>
@@ -117,16 +117,18 @@ const Header = () => {
                     </DropdownMenuContent>
                  </DropdownMenu>
              ) : (
-                <Link href="/login" className="hidden md:inline-flex">
+                <Link href="/login">
                   <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                     <User className="mr-1.5 h-4 w-4" />
                     Account
                   </Button>
                 </Link>
              )}
+          </div>
+          <div className="flex items-center gap-2 md:hidden">
              <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className="md:hidden">
+                    <Button variant="ghost" size="icon">
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
