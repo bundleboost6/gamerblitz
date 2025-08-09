@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 // Types
 type Review = {
   id: string;
+  name: string;
   avatar: string;
   dataAiHint?: string;
   date: string;
@@ -45,9 +46,13 @@ const avatarColors = [
     'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
 ];
 
+const indianNames = [
+    'Aarav Sharma', 'Priya Patel', 'Rohan Kumar', 'Ananya Singh', 'Vikram Reddy', 'Isha Gupta', 'Aditya Joshi', 'Neha Chauhan', 'Karan Mehra', 'Sonia Verma', 'Rajesh Singh', 'Pooja Sharma'
+];
+
 // Generate a large number of fake reviews
 const generateFakeReviews = (count: number): Review[] => {
-  const sampleReviews: Omit<Review, 'id' | 'date' | 'helpfulCount' | 'comment' | 'color'>[] = [
+  const sampleReviews: Omit<Review, 'id' | 'name' | 'date' | 'helpfulCount' | 'comment' | 'color'>[] = [
     {
       avatar: 'https://placehold.co/40x40.png',
       dataAiHint: 'gamer avatar',
@@ -89,6 +94,7 @@ const generateFakeReviews = (count: number): Review[] => {
     reviews.push({
       ...sample,
       id: `U1068${(Math.random() * 10000000).toFixed(0)}${i}`,
+      name: indianNames[i % indianNames.length],
       date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
       helpfulCount: Math.floor(Math.random() * 2000),
       rating: randomRating,
@@ -295,7 +301,7 @@ export default function ReviewsPage() {
                                 <Badge className="absolute -bottom-1 -right-1 text-[10px] h-4 px-1 bg-blue-500 text-white">v{Math.floor(Math.random() * 2)+2}</Badge>
                             </div>
                             <div className="flex-1">
-                                <p className="text-sm font-semibold">{review.id}</p>
+                                <p className="text-sm font-semibold">{review.name}</p>
                                 <p className="text-xs text-muted-foreground">{review.date} | {review.purchase}</p>
                                 <div className="flex items-center gap-0.5 mt-1 text-yellow-400">
                                 {[...Array(5)].map((_, i) => (
