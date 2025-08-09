@@ -97,7 +97,7 @@ function OrderPageContent() {
                          {totalDiamonds && (
                            <div className="flex items-center gap-1.5">
                                 <Gem className="h-4 w-4 text-blue-400"/>
-                                <span>Total: {totalDiamonds}</span>
+                                <span>{totalDiamonds} Diamonds</span>
                             </div>
                         )}
                     </div>
