@@ -140,7 +140,7 @@ function OrderPageContent() {
         </div>
 
         <form onSubmit={handleFormSubmit}>
-          <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player ID</label>
+          <label htmlFor="uid" className="text-sm font-medium text-destructive">Enter Player ID *</label>
           <div className="flex items-center gap-2 mt-1">
             <div className="relative flex-grow">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
