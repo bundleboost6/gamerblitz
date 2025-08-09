@@ -72,7 +72,7 @@ function OrderPageContent() {
           <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </div>
 
-        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-base py-5 font-bold" onClick={handleTopUp}>
+        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-base py-5 font-bold font-headline" onClick={handleTopUp}>
           Top-up Now
         </Button>
       </main>
