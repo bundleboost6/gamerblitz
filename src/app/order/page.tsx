@@ -84,13 +84,12 @@ function OrderPageContent() {
         </div>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2.5 sm:p-4 z-50">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
+      <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
+        <div className="max-w-4xl mx-auto flex items-center justify-between">
             <div>
-                 <p className="text-sm text-muted-foreground">Total Amount</p>
-                 <p className="font-bold text-xl text-red-600">₹{total}</p>
+                 <p className="text-base sm:text-lg font-bold text-destructive">₹{total}</p>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading}>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>

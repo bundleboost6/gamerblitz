@@ -258,56 +258,51 @@ function PaymentPageContent() {
         </Card>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-2.5 sm:p-4 z-50">
+      <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
-            <div className="flex items-center gap-3">
-                <div>
-                     <div className="flex items-center gap-1">
-                        <p className="text-muted-foreground text-sm">Total</p>
-                        <Sheet>
-                            <SheetTrigger asChild>
-                                <Button variant="link" className="p-0 h-auto text-primary text-sm hover:underline">Details <ChevronRight className="h-3.5 w-3.5" /></Button>
-                            </SheetTrigger>
-                            <SheetContent side="bottom" className="rounded-t-lg max-w-2xl mx-auto font-body p-4">
-                                <SheetHeader className="text-left">
-                                    <SheetTitle>
-                                        <div className="flex justify-between items-center text-base">
-                                            Price Details
-                                        </div>
-                                    </SheetTitle>
-                                </SheetHeader>
-                                <div className="mt-4 space-y-3 text-sm">
-                                    <div className="flex justify-between items-center border-b pb-3">
-                                        <div>
-                                            <p className="text-muted-foreground">Product</p>
-                                            <p className="font-semibold">{name}</p>
-                                        </div>
-                                        <p>x{quantity}</p>
-                                    </div>
-                                    <div className="flex justify-between items-center">
-                                        <p className="text-muted-foreground">Price</p>
-                                        <p>₹{total.toFixed(2)}</p>
-                                    </div>
-                                    <div className="flex justify-between items-center">
-                                         <p className="text-muted-foreground">Coupon</p>
-                                        <p className="text-red-500">-₹{couponDiscount.toFixed(2)}</p>
-                                    </div>
-                                    <div className="flex justify-between items-center border-b pb-3">
-                                         <p className="text-muted-foreground">Platform Fee</p>
-                                        <p>+₹{platformFee.toFixed(2)}</p>
-                                    </div>
-                                    <div className="flex justify-between items-center font-bold text-base">
-                                        <p>Total Amount</p>
-                                        <p className="text-red-600">₹{finalTotal.toFixed(2)}</p>
-                                    </div>
+            <div className="flex items-baseline gap-2">
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="link" className="p-0 h-auto text-muted-foreground text-sm hover:underline">Details <ChevronRight className="h-3.5 w-3.5" /></Button>
+                    </SheetTrigger>
+                    <SheetContent side="bottom" className="rounded-t-lg max-w-2xl mx-auto font-body p-4">
+                        <SheetHeader className="text-left">
+                            <SheetTitle>
+                                <div className="flex justify-between items-center text-base">
+                                    Price Details
                                 </div>
-                            </SheetContent>
-                        </Sheet>
-                    </div>
-                    <p className="text-xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
-                </div>
+                            </SheetTitle>
+                        </SheetHeader>
+                        <div className="mt-4 space-y-3 text-sm">
+                            <div className="flex justify-between items-center border-b pb-3">
+                                <div>
+                                    <p className="text-muted-foreground">Product</p>
+                                    <p className="font-semibold">{name}</p>
+                                </div>
+                                <p>x{quantity}</p>
+                            </div>
+                            <div className="flex justify-between items-center">
+                                <p className="text-muted-foreground">Price</p>
+                                <p>₹{total.toFixed(2)}</p>
+                            </div>
+                            <div className="flex justify-between items-center">
+                                 <p className="text-muted-foreground">Coupon</p>
+                                <p className="text-red-500">-₹{couponDiscount.toFixed(2)}</p>
+                            </div>
+                            <div className="flex justify-between items-center border-b pb-3">
+                                 <p className="text-muted-foreground">Platform Fee</p>
+                                <p>+₹{platformFee.toFixed(2)}</p>
+                            </div>
+                            <div className="flex justify-between items-center font-bold text-base">
+                                <p>Total Amount</p>
+                                <p className="text-red-600">₹{finalTotal.toFixed(2)}</p>
+                            </div>
+                        </div>
+                    </SheetContent>
+                </Sheet>
+                 <p className="text-base sm:text-lg font-bold text-destructive">₹{finalTotal.toFixed(2)}</p>
             </div>
-            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
+            <Button onClick={handlePayNow} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
                 {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Pay Now
             </Button>
