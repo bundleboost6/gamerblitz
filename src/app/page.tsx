@@ -262,6 +262,7 @@ export default function Home() {
   const [reviewsToShow, setReviewsToShow] = useState(4);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [allInitialReviewsShown, setAllInitialReviewsShown] = useState(false);
+  const [isTopUpLoading, setIsTopUpLoading] = useState(false);
 
   useEffect(() => {
     // Check login status
@@ -312,6 +313,12 @@ export default function Home() {
     } else {
       router.push('/login');
     }
+  };
+  
+  const handleTopUpClick = () => {
+    if (!selectedProduct) return;
+    setIsTopUpLoading(true);
+    router.push(generateOrderUrl());
   };
 
   const generateOrderUrl = () => {
@@ -523,11 +530,10 @@ export default function Home() {
                       <span className="font-bold text-sm w-8 text-center bg-gray-100 dark:bg-gray-800 rounded-md py-1">{quantity}</span>
                       <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => handleQuantityChange(1)}><Plus className="h-4 w-4"/></Button>
                   </div>
-                  <Link href={generateOrderUrl()}>
-                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8">
-                        Top-up Now
-                    </Button>
-                  </Link>
+                   <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUpClick} disabled={isTopUpLoading}>
+                      {isTopUpLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                      Top-up Now
+                  </Button>
                 </div>
               </div>
             </div>
@@ -541,6 +547,7 @@ export default function Home() {
     
 
     
+
 
 
 
