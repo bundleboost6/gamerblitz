@@ -187,10 +187,7 @@ function OrderPageContent() {
                 <span>Congratulations! As a first-time user, you get double diamonds on this order!</span>
               </div>
           )}
-          {isUidVerified && !isFirstTimeUser && (
-              <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-400 p-2 rounded-md">Profile verified. Welcome back!</p>
-          )}
-
+          
         </form>
       </main>
 
