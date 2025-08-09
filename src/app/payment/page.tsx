@@ -6,21 +6,24 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Pencil, IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
 
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { toast } = useToast();
   const [paymentMethod, setPaymentMethod] = useState('upi');
+  const [uid, setUid] = useState(searchParams.get('uid') || '');
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
-  const uid = searchParams.get('uid') || 'N/A';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
   const couponName = searchParams.get('couponName');
@@ -33,18 +36,27 @@ function PaymentPageContent() {
 
   const finalTotal = (total + platformFee - couponDiscount);
 
-
-  const handleEditUid = () => {
-    const params = new URLSearchParams(searchParams);
-    params.delete('coupon');
-    params.delete('couponDiscount');
-    params.delete('couponName');
-    router.push(`/order?${params.toString()}`);
-  }
-  
   const handleCouponClick = () => {
     const params = new URLSearchParams(searchParams);
+    if(uid) params.set('uid', uid);
     router.push(`/coupon?${params.toString()}`);
+  }
+  
+  const handlePayNow = () => {
+      if (!uid) {
+          toast({
+              title: "Error",
+              description: "Please enter your Player ID.",
+              variant: "destructive",
+          })
+          return;
+      }
+      // Here you would proceed with the payment logic.
+      // For now, we can just show a success toast.
+      toast({
+          title: "Payment Processing",
+          description: "Your payment is being processed.",
+      })
   }
 
   return (
@@ -72,14 +84,15 @@ function PaymentPageContent() {
                         <span className="font-semibold text-right">₹{parseFloat(price).toFixed(2)}</span>
                     </div>
                 </div>
-                <div className="flex justify-between items-center border-t pt-3 mt-3">
-                    <div className="space-y-1">
-                        <span className="text-muted-foreground">Player ID</span>
-                        <p className="font-semibold">{uid}</p>
-                    </div>
-                    <Button variant="ghost" size="sm" onClick={handleEditUid} className="flex items-center gap-1 text-destructive text-xs h-8 hover:bg-destructive/10">
-                        <Pencil className="h-3 w-3" /> Edit
-                    </Button>
+                <div className="border-t pt-3 mt-3">
+                    <Label htmlFor="uid" className="text-xs text-muted-foreground">Player ID</Label>
+                    <Input 
+                        id="uid"
+                        value={uid}
+                        onChange={(e) => setUid(e.target.value)}
+                        placeholder="Please enter your Player ID"
+                        className="mt-1"
+                    />
                 </div>
             </CardContent>
         </Card>
@@ -218,7 +231,7 @@ function PaymentPageContent() {
                     <p className="text-xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
                 </div>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold">
+            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold">
                 Pay Now
             </Button>
         </div>
@@ -234,3 +247,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
