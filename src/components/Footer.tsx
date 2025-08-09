@@ -1,7 +1,21 @@
 
+"use client";
+
+import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "@/components/ui/dropdown-menu"
+import { Globe, ChevronDown } from 'lucide-react';
+
 
 const FacebookIcon = () => (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -69,6 +83,8 @@ const YoutubeIcon = () => (
 
 
 const Footer = () => {
+  const [currency, setCurrency] = useState('INR');
+  
   return (
     <footer className="bg-card text-card-foreground border-t border-border font-body">
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
@@ -116,6 +132,24 @@ const Footer = () => {
                 <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><TwitterIcon /></Link>
                 <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><SendIcon /></Link>
                 <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><YoutubeIcon /></Link>
+            </div>
+             <div className="mt-4">
+                 <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                         <Button variant="outline" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground text-xs w-full justify-start">
+                            <Globe className="mr-1.5 h-3.5 w-3.5" />
+                            {currency}
+                            <ChevronDown className="ml-auto h-4 w-4" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuRadioGroup value={currency} onValueChange={setCurrency}>
+                            <DropdownMenuRadioItem value="INR">INR (₹)</DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="USD">USD ($)</DropdownMenuRadioItem>
+                            <DropdownMenuRadioItem value="EUR">EUR (€)</DropdownMenuRadioItem>
+                        </DropdownMenuRadioGroup>
+                    </DropdownMenuContent>
+                 </DropdownMenu>
             </div>
           </div>
           <div className="col-span-2 md:col-span-1">
