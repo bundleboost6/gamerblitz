@@ -85,8 +85,8 @@ export default function LoginPage() {
             GameBliz
         </span>
       </div>
-      <div className="relative z-10 w-full max-w-sm">
-      <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-[-3rem] right-0 h-12 w-12">
+      <div className="relative z-10 w-full max-w-sm p-4">
+      <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-0 right-0 h-12 w-12">
         <X className="h-7 w-7" />
       </Button>
         <div className="flex flex-col items-center text-center mb-8">
