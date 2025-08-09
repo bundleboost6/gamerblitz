@@ -66,43 +66,16 @@ const Header = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           <div className="flex items-center gap-2">
-            <div className="md:hidden">
-                <Sheet>
-                    <SheetTrigger asChild>
-                        <Button variant="ghost" size="icon">
-                            <Menu className="h-6 w-6" />
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent side="left" className="w-[280px]">
-                        <SheetHeader>
-                            <SheetTitle>
-                                <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
-                                    <Gem className="h-6 w-6 text-primary" />
-                                    <span className="text-lg font-bold font-headline">Diamond Dash</span>
-                                </Link>
-                            </SheetTitle>
-                        </SheetHeader>
-                        <nav className="mt-8 flex flex-col space-y-2">
-                             <Link href="/" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Home</Link>
-                            <Link href="/promotions" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Promotions</Link>
-                            <Link href="/support" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Support</Link>
-                            <Link href="/faq" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">FAQ</Link>
-                            <Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">How to Recharge</Link>
-                            <Link href="/contact-us" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Contact Us</Link>
-                        </nav>
-                    </SheetContent>
-                </Sheet>
-            </div>
-             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-6 w-6 text-primary" />
-                <span className="hidden md:inline-block text-lg font-bold font-headline">Diamond Dash</span>
+                <span className="text-lg font-bold font-headline">Diamond Dash</span>
             </Link>
           </div>
           <div className="flex items-center">
              {loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                         <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                         <Button variant="ghost" size="sm" className="hidden md:inline-flex text-foreground hover:bg-accent hover:text-accent-foreground">
                             <User className="mr-1.5 h-4 w-4" />
                             {getDisplayName()}
                         </Button>
@@ -124,13 +97,48 @@ const Header = () => {
                     </DropdownMenuContent>
                  </DropdownMenu>
              ) : (
-                <Link href="/login">
+                <Link href="/login" className="hidden md:inline-flex">
                   <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
                     <User className="mr-1.5 h-4 w-4" />
                     Account
                   </Button>
                 </Link>
              )}
+             <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="md:hidden">
+                        <Menu className="h-6 w-6" />
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="w-[280px]">
+                    <SheetHeader>
+                        <SheetTitle>
+                            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+                                <Gem className="h-6 w-6 text-primary" />
+                                <span className="text-lg font-bold font-headline">Diamond Dash</span>
+                            </Link>
+                        </SheetTitle>
+                    </SheetHeader>
+                    <nav className="mt-8 flex flex-col space-y-2">
+                        {loginId ? (
+                            <>
+                                <Link href="/account" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">My Account</Link>
+                                <Link href="/profile" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Edit Profile</Link>
+                                <button onClick={handleLogout} className="text-left text-destructive p-2 rounded-md transition-colors hover:underline">Log out</button>
+                            </>
+                        ) : (
+                             <Link href="/login" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Login/Register</Link>
+                        )}
+                        <hr className="my-2" />
+                        <Link href="/" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Home</Link>
+                        <Link href="/promotions" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Promotions</Link>
+                        <Link href="/support" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Support</Link>
+                        <Link href="/faq" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">FAQ</Link>
+                        <Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">How to Recharge</Link>
+                        <Link href="/contact-us" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Contact Us</Link>
+                    </nav>
+                </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
