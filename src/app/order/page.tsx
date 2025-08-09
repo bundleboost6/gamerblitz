@@ -58,7 +58,7 @@ function OrderPageContent() {
   }
 
   const name = searchParams.get('name') || 'Product';
-  const price = searchp.get('price') || '0';
+  const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
   const image = searchParams.get('image');
 

@@ -32,7 +32,7 @@ function PaymentPageContent() {
   const [isPaying, setIsPaying] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
-  const price = searchp.get('price') || '0';
+  const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
