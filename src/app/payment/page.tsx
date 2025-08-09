@@ -139,7 +139,7 @@ function PaymentPageContent() {
                     </div>
                      {totalDiamonds && (
                         <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground flex items-center gap-1.5"><Gem className="h-4 w-4 text-blue-400"/> Total Diamonds</span>
+                            <span className="text-muted-foreground">Total Diamonds</span>
                             <span className="font-semibold text-right">{totalDiamonds}</span>
                         </div>
                     )}
@@ -341,3 +341,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
