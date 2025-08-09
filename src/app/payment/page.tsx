@@ -95,7 +95,7 @@ function PaymentPageContent() {
                     <div className="flex justify-between items-center mb-1">
                         <Label htmlFor="uid" className="text-xs text-muted-foreground">Player ID</Label>
                         {!isEditingUid ? (
-                             <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-7 w-7 text-primary hover:text-primary hover:bg-primary/10">
+                             <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-7 w-7 text-foreground hover:text-foreground hover:bg-accent">
                                 <Edit className="h-4 w-4" />
                             </Button>
                         ) : (
