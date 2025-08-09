@@ -155,16 +155,15 @@ function PaymentPageContent() {
                                 </Button>
                             ) : (
                                 <Button 
-                                    variant="link" 
+                                    variant="ghost" 
+                                    size="icon"
                                     onClick={handleSaveUid} 
-                                    className={`h-auto p-0 text-sm font-semibold hover:underline ${saveState === 'saving' ? 'text-muted-foreground' : saveState === 'verified' ? 'text-green-500' : 'text-red-500'}`}
+                                    className={`h-8 w-8 ${saveState === 'saving' ? 'text-muted-foreground' : saveState === 'verified' ? 'text-green-500' : 'text-red-500'}`}
                                     disabled={saveState !== 'idle'}
                                 >
-                                    {saveState === 'saving' && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
-                                    {saveState === 'verified' && <Check className="h-4 w-4 mr-1" />}
-                                    {saveState === 'idle' && 'Save'}
-                                    {saveState === 'saving' && 'Verifying...'}
-                                    {saveState === 'verified' && 'Verified'}
+                                    {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin" />}
+                                    {saveState === 'verified' && <Check className="h-4 w-4" />}
+                                    {saveState === 'idle' && <Save className="h-4 w-4" />}
                                 </Button>
                             )}
                         </div>
