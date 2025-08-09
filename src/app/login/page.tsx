@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gem, Mail, Phone, User, Star, Loader2 } from 'lucide-react';
+import { Gem, Mail, Phone, User, Star, Loader2, X } from 'lucide-react';
 import Link from 'next/link';
 
 const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
@@ -73,6 +73,9 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body">
+       <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-4 right-4 h-10 w-10">
+        <X className="h-6 w-6" />
+      </Button>
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
