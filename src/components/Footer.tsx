@@ -2,7 +2,71 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Facebook, Instagram, Twitter, Youtube, Send } from 'lucide-react';
+
+const FacebookIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="social-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{stopColor: 'hsl(var(--primary))'}} />
+                <stop offset="100%" style={{stopColor: 'hsl(var(--destructive))'}} />
+            </linearGradient>
+        </defs>
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+);
+
+const InstagramIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="social-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{stopColor: 'hsl(var(--primary))'}} />
+                <stop offset="100%" style={{stopColor: 'hsl(var(--destructive))'}} />
+            </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="url(#social-gradient)" strokeWidth="2" fill="none" />
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+);
+
+const TwitterIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="social-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{stopColor: 'hsl(var(--primary))'}} />
+                <stop offset="100%" style={{stopColor: 'hsl(var(--destructive))'}} />
+            </linearGradient>
+        </defs>
+        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+);
+
+const SendIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="social-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{stopColor: 'hsl(var(--primary))'}} />
+                <stop offset="100%" style={{stopColor: 'hsl(var(--destructive))'}} />
+            </linearGradient>
+        </defs>
+        <line x1="22" y1="2" x2="11" y2="13" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+);
+
+const YoutubeIcon = () => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="social-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style={{stopColor: 'hsl(var(--primary))'}} />
+                <stop offset="100%" style={{stopColor: 'hsl(var(--destructive))'}} />
+            </linearGradient>
+        </defs>
+        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 11.75a29 29 0 0 0-.46-5.33z" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" stroke="url(#social-gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+);
+
 
 const Footer = () => {
   return (
@@ -45,11 +109,11 @@ const Footer = () => {
            <div>
             <h4 className="font-semibold font-headline text-sm">Follow Us</h4>
             <div className="flex items-center space-x-3 mt-3">
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Facebook className="h-5 w-5" /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Instagram className="h-5 w-5" /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Twitter className="h-5 w-5" /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Send className="h-5 w-5" /></Link>
-                <Link href="#" className="text-muted-foreground hover:text-primary"><Youtube className="h-5 w-5" /></Link>
+                <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><FacebookIcon /></Link>
+                <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><InstagramIcon /></Link>
+                <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><TwitterIcon /></Link>
+                <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><SendIcon /></Link>
+                <Link href="#" className="text-muted-foreground hover:opacity-80 transition-opacity"><YoutubeIcon /></Link>
             </div>
           </div>
           <div className="col-span-2 md:col-span-1">
