@@ -112,7 +112,7 @@ function PaymentPageContent() {
                                 <div className="flex items-center gap-2">
                                     {uid ? (
                                         <>
-                                            <span className="font-semibold text-foreground font-headline">{uid}</span>
+                                            <span className="font-semibold font-headline bg-gradient-to-r from-yellow-400 to-red-500 bg-clip-text text-transparent">{uid}</span>
                                             <ShieldCheck className="h-4 w-4 text-blue-500" />
                                         </>
                                     ) : (
@@ -126,7 +126,7 @@ function PaymentPageContent() {
                                     Edit
                                 </Button>
                             ) : (
-                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-destructive hover:underline">
+                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-red-500 hover:underline">
                                     Save
                                 </Button>
                             )}
@@ -286,5 +286,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
