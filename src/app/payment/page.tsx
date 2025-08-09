@@ -32,7 +32,7 @@ function PaymentPageContent() {
   const [isPaying, setIsPaying] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
-  const price = searchParams.get('price') || '0';
+  const price = searchp.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
@@ -98,7 +98,6 @@ function PaymentPageContent() {
                         <div className="flex justify-between items-center">
                             <span className="text-muted-foreground">Total Diamonds</span>
                             <span className="font-semibold text-right flex items-center gap-1.5">
-                                <DiamondIcon className="h-4 w-4" />
                                 {totalDiamonds} Diamonds
                             </span>
                         </div>

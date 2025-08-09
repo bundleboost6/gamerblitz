@@ -58,7 +58,7 @@ function OrderPageContent() {
   }
 
   const name = searchParams.get('name') || 'Product';
-  const price = searchParams.get('price') || '0';
+  const price = searchp.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
   const image = searchParams.get('image');
 
@@ -130,8 +130,7 @@ function OrderPageContent() {
                     <h2 className="font-bold text-base font-headline">{name}</h2>
                     <div className="flex justify-between items-center mt-2 text-sm text-muted-foreground">
                          {totalDiamonds && (
-                           <div className="flex items-center gap-1.5 text-red-600 font-bold font-headline">
-                                <DiamondIcon className="h-4 w-4" />
+                           <div className="flex items-center gap-1.5 text-destructive font-headline">
                                 <span>{totalDiamonds} total diamonds</span>
                             </div>
                         )}
