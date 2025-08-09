@@ -6,15 +6,16 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft, User } from 'lucide-react';
+import { ChevronLeft, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 
 function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { toast } = useToast();
+  const { toast } = use-toast();
   const [uid, setUid] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -32,6 +33,7 @@ function OrderPageContent() {
         })
         return;
     }
+    setIsLoading(true);
     const params = new URLSearchParams(searchParams);
     params.set('uid', uid);
     if(image) params.set('image', image);
@@ -88,7 +90,8 @@ function OrderPageContent() {
                  <p className="text-sm text-muted-foreground">Total Amount</p>
                  <p className="font-bold text-xl text-red-600">₹{total}</p>
             </div>
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground text-base py-3 px-8 font-bold font-headline" onClick={handleTopUp}>
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground text-base py-3 px-8 font-bold font-headline" onClick={handleTopUp} disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
         </div>
