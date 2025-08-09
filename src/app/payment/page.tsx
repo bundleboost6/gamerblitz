@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { Suspense, useState, useEffect } from 'react';
@@ -113,7 +114,7 @@ function PaymentPageContent() {
         <div className="w-8"></div> {/* Spacer to balance the header */}
       </header>
 
-      <main className="p-4 space-y-4 pb-28 max-w-2xl mx-auto">
+      <main className="p-4 sm:p-6 space-y-4 pb-28 max-w-2xl mx-auto">
         <Card className="shadow-sm">
             <CardHeader className="p-4">
                 <CardTitle className="text-base font-headline">Player Information</CardTitle>
@@ -320,3 +321,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    

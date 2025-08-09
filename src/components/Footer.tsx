@@ -87,7 +87,7 @@ const Footer = () => {
   
   return (
     <footer className="bg-card text-card-foreground border-t border-border font-body">
-      <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           <div className="col-span-2 md:col-span-1">
             <h3 className="text-base font-bold font-headline">Diamond Dash</h3>
@@ -170,3 +170,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+    

@@ -284,8 +284,8 @@ export default function Home() {
     <>
       <Header />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
-      <main className={`min-h-screen bg-background text-foreground pt-16 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <main className={`min-h-screen bg-background text-foreground pt-14 font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           
           <div className="flex justify-around items-center py-2 border-b border-border text-muted-foreground">
              <div className="flex items-center gap-1.5">
@@ -473,5 +473,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
