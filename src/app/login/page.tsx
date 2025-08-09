@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Gem, Mail, Phone, User, Star } from 'lucide-react';
+import { Gem, Mail, Phone, User, Star, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
 const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
@@ -32,32 +32,42 @@ const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
   const router = useRouter();
   const [loginId, setLoginId] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isGuestLoading, setIsGuestLoading] = useState(false);
 
   const handleContinue = () => {
+    setIsLoading(true);
     // In a real app, this would involve authentication logic.
     // For this prototype, we'll use localStorage.
-    if (typeof window !== 'undefined') {
-        const isNewUser = !localStorage.getItem('loginId');
-        localStorage.setItem('loginId', loginId);
-        // If it's a new user, automatically apply the coupon.
-        if(isNewUser) {
-            const params = new URLSearchParams();
-            params.set('coupon', 'new-user-10-off');
-            params.set('couponDiscount', '10'); // 10%
-            params.set('couponName', 'New User 10% OFF Coupon');
-            // We can't push to payment page directly, user needs to select product.
-            // So we will just store a flag that coupon is applied.
-            localStorage.setItem('hasVisited', 'true'); // To prevent coupon for every login
+    setTimeout(() => {
+        if (typeof window !== 'undefined') {
+            const isNewUser = !localStorage.getItem('loginId');
+            localStorage.setItem('loginId', loginId);
+            // If it's a new user, automatically apply the coupon.
+            if(isNewUser) {
+                const params = new URLSearchParams();
+                params.set('coupon', 'new-user-10-off');
+                params.set('couponDiscount', '10'); // 10%
+                params.set('couponName', 'New User 10% OFF Coupon');
+                // We can't push to payment page directly, user needs to select product.
+                // So we will just store a flag that coupon is applied.
+                localStorage.setItem('hasVisited', 'true'); // To prevent coupon for every login
+            }
         }
-    }
-    router.push('/');
+        router.push('/');
+        setIsLoading(false);
+    }, 1000);
   };
 
   const handleGuestLogin = () => {
-    if (typeof window !== 'undefined') {
-        localStorage.setItem('loginId', 'Guest');
-    }
-    router.push('/');
+    setIsGuestLoading(true);
+    setTimeout(() => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('loginId', 'Guest');
+        }
+        router.push('/');
+        setIsGuestLoading(false);
+    }, 1000);
   };
 
   const isEmail = loginId.includes('@');
@@ -87,7 +97,8 @@ export default function LoginPage() {
                 />
             </div>
 
-            <Button className="w-full font-bold" onClick={handleContinue} disabled={!loginId}>
+            <Button className="w-full font-bold" onClick={handleContinue} disabled={!loginId || isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Continue
             </Button>
         </div>
@@ -103,8 +114,12 @@ export default function LoginPage() {
             </div>
         </div>
 
-        <Button variant="outline" className="w-full" onClick={handleGuestLogin}>
-            <User className="mr-2 h-4 w-4" />
+        <Button variant="outline" className="w-full" onClick={handleGuestLogin} disabled={isGuestLoading}>
+            {isGuestLoading ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+                <User className="mr-2 h-4 w-4" />
+            )}
             Continue as Guest
         </Button>
 

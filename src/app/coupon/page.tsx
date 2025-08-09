@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Check, ChevronLeft } from 'lucide-react';
+import { Check, ChevronLeft, Loader2 } from 'lucide-react';
 import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
 
 const CouponCard = ({ selected, onSelect, coupon, total }: { selected: boolean, onSelect: () => void, coupon: any, total: number }) => {
     const discountAmount = total * (coupon.discountPercentage / 100);
@@ -55,9 +56,11 @@ const coupons = [
 
 function CouponPageContent() {
   const router = useRouter();
+  const { toast } = useToast();
   const searchParams = useSearchParams();
   const [redeemCode, setRedeemCode] = useState('');
   const [selectedCouponId, setSelectedCouponId] = useState<string | null>(searchParams.get('coupon') || null);
+  const [isRedeeming, setIsRedeeming] = useState(false);
   
   const price = parseFloat(searchParams.get('price') || '0');
   const quantity = parseInt(searchParams.get('quantity') || '1');
@@ -81,6 +84,26 @@ function CouponPageContent() {
 
   const handleSelectCoupon = (couponId: string) => {
     setSelectedCouponId(prevId => prevId === couponId ? null : couponId);
+  }
+
+  const handleRedeem = () => {
+      if (!redeemCode) {
+          toast({
+              title: "Error",
+              description: "Please enter a redeem code.",
+              variant: "destructive"
+          });
+          return;
+      }
+      setIsRedeeming(true);
+      setTimeout(() => {
+          toast({
+              title: "Invalid Code",
+              description: "The redeem code you entered is invalid.",
+              variant: "destructive"
+          });
+          setIsRedeeming(false);
+      }, 1500);
   }
 
   const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
@@ -110,7 +133,10 @@ function CouponPageContent() {
                     onChange={(e) => setRedeemCode(e.target.value)}
                     className="text-sm"
                 />
-                <Button>Redeem</Button>
+                <Button onClick={handleRedeem} disabled={isRedeeming}>
+                    {isRedeeming && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Redeem
+                </Button>
             </div>
             
             {coupons.map(coupon => (

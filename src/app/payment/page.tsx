@@ -23,6 +23,7 @@ function PaymentPageContent() {
   const [isEditingUid, setIsEditingUid] = useState(false);
   const [tempUid, setTempUid] = useState(uid);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'verified'>('idle');
+  const [isPaying, setIsPaying] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -55,12 +56,18 @@ function PaymentPageContent() {
           })
           return;
       }
+      setIsPaying(true);
       // Here you would proceed with the payment logic.
       // For now, we can just show a success toast.
-      toast({
-          title: "Payment Processing",
-          description: "Your payment is being processed.",
-      })
+      setTimeout(() => {
+        toast({
+            title: "Payment Processing",
+            description: "Your payment is being processed.",
+        });
+        // On success, you might redirect to a success page
+        // For now, just stop loading
+        setIsPaying(false);
+      }, 2000);
   }
 
   const handleSaveUid = () => {
@@ -300,7 +307,8 @@ function PaymentPageContent() {
                     <p className="text-xl font-bold text-red-600">₹{finalTotal.toFixed(2)}</p>
                 </div>
             </div>
-            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold">
+            <Button onClick={handlePayNow} className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-sm font-bold" disabled={isPaying}>
+                {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Pay Now
             </Button>
         </div>

@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { ChevronLeft, User, Mail, Phone, Home as HomeIcon } from 'lucide-react';
+import { ChevronLeft, User, Mail, Phone, Home as HomeIcon, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type UserProfile = {
@@ -27,6 +27,7 @@ export default function ProfilePage() {
         phone: '',
         address: ''
     });
+    const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         // Fetch loginId and profile from localStorage
@@ -63,12 +64,16 @@ export default function ProfilePage() {
     };
 
     const handleSave = () => {
-        localStorage.setItem('userProfile', JSON.stringify(profile));
-        toast({
-            title: "Success",
-            description: "Your profile has been updated.",
-        });
-        router.push('/account');
+        setIsLoading(true);
+        setTimeout(() => {
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+            toast({
+                title: "Success",
+                description: "Your profile has been updated.",
+            });
+            router.push('/account');
+            setIsLoading(false);
+        }, 1000);
     };
     
     const isLoginIdField = (field: 'email' | 'phone') => {
@@ -125,7 +130,10 @@ export default function ProfilePage() {
                     </CardContent>
                 </Card>
 
-                <Button onClick={handleSave} className="w-full font-bold">Save Changes</Button>
+                <Button onClick={handleSave} className="w-full font-bold" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Save Changes
+                </Button>
             </main>
         </div>
     );
