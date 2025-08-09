@@ -63,7 +63,7 @@ function OrderPageContent() {
             </div>
              <div className="flex justify-between items-center mt-4 pt-4 border-t">
                 <span className="text-sm font-medium">Total</span>
-                <span className="font-bold text-red-600 text-lg">₹{total}</span>
+                <span className="font-bold text-red-600 text-lg font-headline">₹{total}</span>
             </div>
         </div>
 
@@ -87,7 +87,7 @@ function OrderPageContent() {
       <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
             <div>
-                 <p className="text-base sm:text-lg font-bold text-destructive">₹{total}</p>
+                 <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
             <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

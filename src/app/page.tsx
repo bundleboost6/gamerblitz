@@ -354,9 +354,9 @@ export default function Home() {
                       <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
                       <div className="mt-2 flex flex-col items-start">
                         <div className="flex items-baseline gap-1.5">
-                          <p className="text-base sm:text-lg font-bold text-destructive">₹{product.price.toFixed(2)}</p>
+                          <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
                           {product.originalPrice && (
-                            <p className="text-xs sm:text-sm text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                            <p className="text-xs sm:text-sm text-muted-foreground line-through font-headline">₹{product.originalPrice.toFixed(2)}</p>
                           )}
                         </div>
                       </div>
@@ -380,7 +380,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col sm:flex-row gap-6 sm:items-center">
                   <div className="flex flex-col items-center justify-center bg-secondary rounded-lg p-4 sm:w-48 text-center">
-                      <p className="text-5xl font-bold">5.0</p>
+                      <p className="text-5xl font-bold font-headline">5.0</p>
                       <div className="flex items-center gap-1 mt-1 text-yellow-400">
                           {[...Array(5)].map((_, i) => (
                               <Star key={i} className="w-5 h-5 fill-current" />
@@ -439,7 +439,7 @@ export default function Home() {
                                 Savings ₹{((selectedProduct.originalPrice - selectedProduct.price) * quantity).toFixed(2)}
                             </div>
                         )}
-                        <p className="text-base sm:text-lg font-bold text-destructive">
+                        <p className="text-base sm:text-lg font-bold text-destructive font-headline">
                             ₹{(selectedProduct.price * quantity).toFixed(2)}
                         </p>
                     </div>

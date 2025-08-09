@@ -119,7 +119,7 @@ function PaymentPageContent() {
                         <span className="text-muted-foreground">Product</span>
                         <span className="font-semibold text-right">{name}</span>
                         <span className="text-muted-foreground">Price</span>
-                        <span className="font-semibold text-right">₹{parseFloat(price).toFixed(2)}</span>
+                        <span className="font-semibold text-right font-headline">₹{parseFloat(price).toFixed(2)}</span>
                     </div>
                 </div>
                 <div className="border-t pt-3 mt-3">
@@ -240,19 +240,19 @@ function PaymentPageContent() {
             <CardContent className="p-4 pt-0 space-y-2 text-sm">
                 <div className="flex justify-between">
                     <span className="text-muted-foreground">Price</span>
-                    <span>₹{total.toFixed(2)}</span>
+                    <span className="font-headline">₹{total.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                      <span className="text-muted-foreground">Coupon</span>
-                    <span className="text-red-500">-₹{couponDiscount.toFixed(2)}</span>
+                    <span className="text-red-500 font-headline">-₹{couponDiscount.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                      <span className="text-muted-foreground">Platform Fee</span>
-                    <span>+₹{platformFee.toFixed(2)}</span>
+                    <span className="font-headline">+₹{platformFee.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-base border-t pt-2 mt-2">
                     <span>Total Amount</span>
-                    <span className="text-red-600">₹{finalTotal.toFixed(2)}</span>
+                    <span className="text-red-600 font-headline">₹{finalTotal.toFixed(2)}</span>
                 </div>
             </CardContent>
         </Card>
@@ -283,24 +283,24 @@ function PaymentPageContent() {
                             </div>
                             <div className="flex justify-between items-center">
                                 <p className="text-muted-foreground">Price</p>
-                                <p>₹{total.toFixed(2)}</p>
+                                <p className="font-headline">₹{total.toFixed(2)}</p>
                             </div>
                             <div className="flex justify-between items-center">
                                  <p className="text-muted-foreground">Coupon</p>
-                                <p className="text-red-500">-₹{couponDiscount.toFixed(2)}</p>
+                                <p className="text-red-500 font-headline">-₹{couponDiscount.toFixed(2)}</p>
                             </div>
                             <div className="flex justify-between items-center border-b pb-3">
                                  <p className="text-muted-foreground">Platform Fee</p>
-                                <p>+₹{platformFee.toFixed(2)}</p>
+                                <p className="font-headline">+₹{platformFee.toFixed(2)}</p>
                             </div>
                             <div className="flex justify-between items-center font-bold text-base">
                                 <p>Total Amount</p>
-                                <p className="text-red-600">₹{finalTotal.toFixed(2)}</p>
+                                <p className="text-red-600 font-headline">₹{finalTotal.toFixed(2)}</p>
                             </div>
                         </div>
                     </SheetContent>
                 </Sheet>
-                 <p className="text-base sm:text-lg font-bold text-destructive">₹{finalTotal.toFixed(2)}</p>
+                 <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{finalTotal.toFixed(2)}</p>
             </div>
             <Button onClick={handlePayNow} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
                 {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
