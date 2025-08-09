@@ -52,7 +52,7 @@ function OrderPageContent() {
           <h2 className="font-bold text-base font-headline">{name}</h2>
           <div className="flex justify-between items-center mt-2">
             <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
-            <span className="font-bold text-primary text-base">₹{total}</span>
+            <span className="font-bold text-destructive text-base">₹{total}</span>
           </div>
         </div>
 
