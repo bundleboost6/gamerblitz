@@ -150,8 +150,8 @@ function PaymentPageContent() {
                             )}
 
                             {!isEditingUid ? (
-                                <Button variant="link" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-auto p-0 text-sm font-semibold text-foreground hover:underline">
-                                    <Edit className="h-3 w-3 mr-1" /> Edit
+                                <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-8 w-8 text-foreground hover:bg-accent">
+                                    <Edit className="h-4 w-4" />
                                 </Button>
                             ) : (
                                 <Button 
