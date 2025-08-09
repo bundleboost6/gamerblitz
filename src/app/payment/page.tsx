@@ -70,7 +70,7 @@ function PaymentPageContent() {
       }, 2000);
   }
 
-  const handleSaveUid = () => {
+  const handleUidVerification = () => {
     if (!tempUid) {
         toast({
             title: "Error",
@@ -95,6 +95,12 @@ function PaymentPageContent() {
             });
         }, 1000);
     }, 1000);
+  }
+
+  const handleUidKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === 'Enter') {
+          handleUidVerification();
+      }
   }
 
   return (
@@ -127,15 +133,22 @@ function PaymentPageContent() {
                         <Label htmlFor="uid" className="text-xs text-muted-foreground flex-shrink-0">Player ID</Label>
                         <div className="flex items-center gap-2">
                             {isEditingUid ? (
+                                <div className="relative">
                                 <Input 
                                     id="uid"
                                     value={tempUid}
                                     onChange={(e) => setTempUid(e.target.value)}
+                                    onKeyDown={handleUidKeyDown}
                                     placeholder="Please enter your Player ID"
-                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 bg-transparent"
+                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 pr-8 bg-transparent"
                                     autoFocus
                                     disabled={saveState !== 'idle'}
                                 />
+                                <div className="absolute right-0 top-1/2 -translate-y-1/2">
+                                     {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
+                                     {saveState === 'verified' && <Check className="h-4 w-4 text-green-500" />}
+                                </div>
+                                </div>
                             ) : (
                                 <div className="flex items-center gap-2">
                                     {uid ? (
@@ -149,21 +162,9 @@ function PaymentPageContent() {
                                 </div>
                             )}
 
-                            {!isEditingUid ? (
+                            {!isEditingUid && (
                                 <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-8 w-8 text-foreground hover:bg-accent">
                                     <Edit className="h-4 w-4" />
-                                </Button>
-                            ) : (
-                                <Button 
-                                    variant="ghost" 
-                                    size="icon"
-                                    onClick={handleSaveUid} 
-                                    className={`h-8 w-8 ${saveState === 'saving' ? 'text-muted-foreground' : saveState === 'verified' ? 'text-green-500' : 'text-red-500'}`}
-                                    disabled={saveState !== 'idle'}
-                                >
-                                    {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin" />}
-                                    {saveState === 'verified' && <Check className="h-4 w-4" />}
-                                    {saveState === 'idle' && <Save className="h-4 w-4" />}
                                 </Button>
                             )}
                         </div>
