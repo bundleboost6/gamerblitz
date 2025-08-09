@@ -144,8 +144,8 @@ function PaymentPageContent() {
                                     autoFocus
                                     disabled={saveState !== 'idle'}
                                 />
-                                <Button variant="ghost" size="icon" onClick={handleUidVerification} className="h-8 w-8" disabled={saveState !== 'idle'}>
-                                     {saveState === 'idle' && <Check className="h-4 w-4" />}
+                                <Button variant="ghost" size="icon" onClick={handleUidVerification} className="h-8 w-8 hover:bg-transparent" disabled={saveState !== 'idle'}>
+                                     {saveState === 'idle' && <Check className="h-4 w-4 text-green-500 hover:text-green-500" />}
                                      {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
                                      {saveState === 'verified' && <Check className="h-4 w-4 text-green-500 font-bold" strokeWidth={3} />}
                                 </Button>
@@ -164,7 +164,7 @@ function PaymentPageContent() {
                             )}
 
                             {!isEditingUid && (
-                                <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-8 w-8 text-foreground hover:bg-accent">
+                                <Button variant="ghost" size="icon" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-8 w-8 text-red-500 hover:bg-transparent hover:text-red-500">
                                     <Edit className="h-4 w-4" />
                                 </Button>
                             )}
