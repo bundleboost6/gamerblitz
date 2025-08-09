@@ -112,7 +112,7 @@ function PaymentPageContent() {
                                 <div className="flex items-center gap-2">
                                     {uid ? (
                                         <>
-                                            <span className="font-semibold text-foreground">{uid}</span>
+                                            <span className="font-semibold text-foreground font-headline">{uid}</span>
                                             <ShieldCheck className="h-4 w-4 text-blue-500" />
                                         </>
                                     ) : (
