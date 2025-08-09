@@ -5,13 +5,15 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem, LogOut, UserCircle, Settings, Menu } from 'lucide-react';
+import { User, Gem, LogOut, UserCircle, Settings, Menu, ChevronDown, Globe } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
 } from "@/components/ui/dropdown-menu"
 import {
   Sheet,
@@ -24,6 +26,7 @@ import {
 
 const Header = () => {
     const [loginId, setLoginId] = useState<string | null>(null);
+    const [currency, setCurrency] = useState('INR');
     const router = useRouter();
 
     useEffect(() => {
@@ -71,7 +74,24 @@ const Header = () => {
                 <span className="text-lg font-bold font-headline">Diamond Dash</span>
             </Link>
           </div>
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
+             <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                     <Button variant="ghost" size="sm" className="hidden md:inline-flex text-foreground hover:bg-accent hover:text-accent-foreground">
+                        <Globe className="mr-1.5 h-4 w-4" />
+                        {currency}
+                        <ChevronDown className="ml-1 h-4 w-4" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                    <DropdownMenuRadioGroup value={currency} onValueChange={setCurrency}>
+                        <DropdownMenuRadioItem value="INR">INR (₹)</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="USD">USD ($)</DropdownMenuRadioItem>
+                        <DropdownMenuRadioItem value="EUR">EUR (€)</DropdownMenuRadioItem>
+                    </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+             </DropdownMenu>
+
              {loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -130,6 +150,21 @@ const Header = () => {
                              <Link href="/login" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Login/Register</Link>
                         )}
                         <hr className="my-2" />
+                         <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" className="justify-start p-2 text-muted-foreground hover:text-primary hover:underline">
+                                    <Globe className="mr-2 h-4 w-4" />
+                                    <span>{currency}</span>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                                <DropdownMenuRadioGroup value={currency} onValueChange={setCurrency}>
+                                    <DropdownMenuRadioItem value="INR">INR (₹)</DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="USD">USD ($)</DropdownMenuRadioItem>
+                                    <DropdownMenuRadioItem value="EUR">EUR (€)</DropdownMenuRadioItem>
+                                </DropdownMenuRadioGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                         <Link href="/" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Home</Link>
                         <Link href="/promotions" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Promotions</Link>
                         <Link href="/support" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Support</Link>
