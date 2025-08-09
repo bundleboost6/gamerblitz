@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { User, Gem, LogOut, UserCircle, Settings } from 'lucide-react';
+import { User, Gem, LogOut, UserCircle, Settings, Menu } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +13,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 
 
 const Header = () => {
@@ -58,10 +65,37 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border font-body">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
-          <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+          <div className="flex items-center gap-2">
+            <div className="md:hidden">
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                            <Menu className="h-6 w-6" />
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="left" className="w-[280px]">
+                        <SheetHeader>
+                            <SheetTitle>
+                                <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+                                    <Gem className="h-6 w-6 text-primary" />
+                                    <span className="text-lg font-bold font-headline">Diamond Dash</span>
+                                </Link>
+                            </SheetTitle>
+                        </SheetHeader>
+                        <nav className="mt-8 flex flex-col space-y-2">
+                             <Link href="/" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Home</Link>
+                            <Link href="/promotions" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Promotions</Link>
+                            <Link href="/support" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Support</Link>
+                            <Link href="/faq" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">FAQ</Link>
+                            <Link href="/how-to-recharge" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">How to Recharge</Link>
+                            <Link href="/contact-us" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Contact Us</Link>
+                        </nav>
+                    </SheetContent>
+                </Sheet>
+            </div>
+             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-6 w-6 text-primary" />
-                <span className="text-lg font-bold font-headline">Diamond Dash</span>
+                <span className="hidden md:inline-block text-lg font-bold font-headline">Diamond Dash</span>
             </Link>
           </div>
           <div className="flex items-center">
