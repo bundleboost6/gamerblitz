@@ -79,11 +79,16 @@ export default function LoginPage() {
   const isEmail = loginId.includes('@');
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body">
-       <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-4 right-4 h-10 w-10">
-        <X className="h-6 w-6" />
+    <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body relative overflow-hidden">
+      <div className="absolute inset-0 z-0 flex items-center justify-center">
+        <span className="text-9xl font-extrabold text-gray-500/10 dark:text-gray-500/5 -rotate-45 select-none whitespace-nowrap font-headline">
+            GameBliz
+        </span>
+      </div>
+      <div className="relative z-10 w-full max-w-sm">
+      <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-[-3rem] right-0 h-12 w-12">
+        <X className="h-7 w-7" />
       </Button>
-      <div className="w-full max-w-sm">
         <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-8 w-8 text-primary" />
@@ -159,7 +164,7 @@ export default function LoginPage() {
         </div>
 
       </div>
-      <footer className="absolute bottom-4 text-xs text-muted-foreground text-center">
+      <footer className="absolute bottom-4 text-xs text-muted-foreground text-center z-10">
         By continuing, you agree to our cookie policy, <br />
         <Link href="/terms-of-service" className="underline hover:text-primary">Terms of Service</Link> & <Link href="/privacy-policy" className="underline hover:text-primary">Privacy Policy</Link>
       </footer>
