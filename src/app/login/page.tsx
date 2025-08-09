@@ -160,7 +160,7 @@ export default function LoginPage() {
 
       </div>
       <footer className="absolute bottom-4 text-xs text-muted-foreground text-center">
-        By continuing, you agree to our <br />
+        By continuing, you agree to our cookie policy, <br />
         <Link href="/terms-of-service" className="underline hover:text-primary">Terms of Service</Link> & <Link href="/privacy-policy" className="underline hover:text-primary">Privacy Policy</Link>
       </footer>
     </div>
