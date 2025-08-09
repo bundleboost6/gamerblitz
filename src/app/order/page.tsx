@@ -13,7 +13,7 @@ import Image from 'next/image';
 function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { toast } = use-toast();
+  const { toast } = useToast();
   const [uid, setUid] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
