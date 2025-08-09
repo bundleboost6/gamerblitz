@@ -92,40 +92,42 @@ function PaymentPageContent() {
                     </div>
                 </div>
                 <div className="border-t pt-3 mt-3">
-                    <div className="flex justify-between items-center mb-1">
-                        <Label htmlFor="uid" className="text-xs text-muted-foreground">Player ID</Label>
-                        {!isEditingUid ? (
-                             <Button variant="link" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-auto p-0 text-sm font-semibold text-foreground hover:underline">
-                                Edit
-                            </Button>
-                        ) : (
-                             <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-primary hover:underline">
-                                Save
-                            </Button>
-                        )}
-                    </div>
-
-                    {isEditingUid ? (
-                        <Input 
-                            id="uid"
-                            value={tempUid}
-                            onChange={(e) => setTempUid(e.target.value)}
-                            placeholder="Please enter your Player ID"
-                            className="mt-1"
-                            autoFocus
-                        />
-                    ) : (
-                        <div className="w-full text-sm min-h-[40px] py-2 flex items-center gap-2">
-                            {uid ? (
-                                <>
-                                    <span>{uid}</span>
-                                    <ShieldCheck className="h-4 w-4 text-blue-500" />
-                                </>
+                    <div className="flex justify-between items-center">
+                        <Label htmlFor="uid" className="text-xs text-muted-foreground flex-shrink-0">Player ID</Label>
+                        <div className="flex items-center gap-2 flex-1 justify-end">
+                            {isEditingUid ? (
+                                <Input 
+                                    id="uid"
+                                    value={tempUid}
+                                    onChange={(e) => setTempUid(e.target.value)}
+                                    placeholder="Please enter your Player ID"
+                                    className="h-8 text-right border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                                    autoFocus
+                                />
                             ) : (
-                                <span className="text-muted-foreground">Not set</span>
+                                <div className="flex items-center gap-2">
+                                    {uid ? (
+                                        <>
+                                            <span className="font-semibold">{uid}</span>
+                                            <ShieldCheck className="h-4 w-4 text-blue-500" />
+                                        </>
+                                    ) : (
+                                        <span className="text-muted-foreground">Not set</span>
+                                    )}
+                                </div>
+                            )}
+
+                            {!isEditingUid ? (
+                                <Button variant="link" onClick={() => { setIsEditingUid(true); setTempUid(uid); }} className="h-auto p-0 text-sm font-semibold text-foreground hover:underline">
+                                    Edit
+                                </Button>
+                            ) : (
+                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-primary hover:underline">
+                                    Save
+                                </Button>
                             )}
                         </div>
-                    )}
+                    </div>
                 </div>
             </CardContent>
         </Card>
