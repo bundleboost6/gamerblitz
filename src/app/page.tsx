@@ -265,6 +265,7 @@ export default function Home() {
   const [allInitialReviewsShown, setAllInitialReviewsShown] = useState(false);
   const [isTopUpLoading, setIsTopUpLoading] = useState(false);
   const [isSecuritySheetOpen, setSecuritySheetOpen] = useState(false);
+  const [loadingProductId, setLoadingProductId] = useState<number | null>(null);
 
   useEffect(() => {
     // Check login status
@@ -288,8 +289,13 @@ export default function Home() {
   }, []);
 
   const handleProductSelect = (product: Product) => {
-    setSelectedProduct(product);
-    setQuantity(1);
+    if (loadingProductId !== null) return;
+    setLoadingProductId(product.id);
+    setTimeout(() => {
+        setSelectedProduct(product);
+        setQuantity(1);
+        setLoadingProductId(null);
+    }, 300);
   };
   
   const handleQuantityChange = (amount: number) => {
@@ -428,7 +434,12 @@ export default function Home() {
                   className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
                   onClick={() => handleProductSelect(product)}
                 >
-                  <CardContent className="p-0">
+                  <CardContent className="p-0 relative">
+                    {loadingProductId === product.id && (
+                        <div className="absolute inset-0 bg-white/50 dark:bg-black/50 flex items-center justify-center z-20">
+                            <Loader2 className="w-8 h-8 text-yellow-500 animate-spin" />
+                        </div>
+                    )}
                     <div className="relative h-24 sm:h-28">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
@@ -562,6 +573,7 @@ export default function Home() {
     
 
     
+
 
 
 
