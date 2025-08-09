@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, User } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function OrderPageContent() {
@@ -58,14 +58,17 @@ function OrderPageContent() {
 
         <div>
           <label htmlFor="uid" className="text-sm font-medium">Enter Player UID</label>
-          <Input 
-            id="uid" 
-            name="uid"
-            placeholder="Please fill in the game UID" 
-            className="mt-1 border-primary focus:ring-primary text-sm"
-            value={uid}
-            onChange={(e) => setUid(e.target.value)}
-            />
+          <div className="relative mt-1">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input 
+              id="uid" 
+              name="uid"
+              placeholder="Please fill in the game UID" 
+              className="border-primary focus:ring-primary text-sm pl-10"
+              value={uid}
+              onChange={(e) => setUid(e.target.value)}
+              />
+          </div>
           <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </div>
 
