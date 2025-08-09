@@ -23,7 +23,7 @@ export default function Promotions() {
                 <div className="w-8"></div>
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
-              <p>Check back here for the latest promotions and special offers on Diamond Dash!</p>
+              <p>Check back here for the latest promotions and special offers on GameBlitz!</p>
               <p>Currently, there are no active promotions. Please subscribe to our newsletter to be notified of future deals.</p>
           </div>
         </div>

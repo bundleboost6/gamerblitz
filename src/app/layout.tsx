@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Diamond Dash',
-  description: 'Game top-up platform',
+  title: 'GameBlitz',
+  description: 'Your one-stop shop for game top-ups',
 };
 
 export default function RootLayout({

@@ -82,7 +82,7 @@ export default function LoginPage() {
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body relative overflow-hidden">
       <div className="absolute inset-0 z-0 flex items-center justify-center">
         <span className="text-9xl font-extrabold text-gray-500/10 dark:text-gray-500/5 -rotate-45 select-none whitespace-nowrap font-headline">
-            GameBliz
+            GameBlitz
         </span>
       </div>
       <div className="relative z-10 w-full max-w-sm p-4">
@@ -93,7 +93,7 @@ export default function LoginPage() {
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-8 w-8 text-primary" />
             </Link>
-            <h1 className="text-2xl font-bold font-headline mt-4">Welcome to Diamond Dash</h1>
+            <h1 className="text-2xl font-bold font-headline mt-4">Welcome to GameBlitz</h1>
             <p className="text-sm text-muted-foreground mt-1">Sign in to continue</p>
         </div>
         

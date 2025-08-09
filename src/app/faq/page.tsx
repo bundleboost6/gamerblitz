@@ -44,7 +44,7 @@ export default function FAQ() {
                   </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-3">
-                  <AccordionTrigger className="font-bold text-base text-left">Is it safe to top-up on Diamond Dash?</AccordionTrigger>
+                  <AccordionTrigger className="font-bold text-base text-left">Is it safe to top-up on GameBlitz?</AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
                     Yes, your security is our top priority. We use industry-standard encryption and secure payment gateways to protect your information.
                   </AccordionContent>

@@ -24,7 +24,7 @@ export default function Career() {
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
               <p>We are always looking for talented individuals to join our team. If you are passionate about gaming and technology, we would love to hear from you.</p>
-              <p>Please send your resume and a cover letter to <a href="mailto:careers@diamonddash.com" className="text-primary hover:underline">careers@diamonddash.com</a>. We are currently looking for roles in marketing, customer support, and software development.</p>
+              <p>Please send your resume and a cover letter to <a href="mailto:careers@gameblitz.store" className="text-primary hover:underline">careers@gameblitz.store</a>. We are currently looking for roles in marketing, customer support, and software development.</p>
           </div>
         </div>
       </main>

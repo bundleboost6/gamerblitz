@@ -23,7 +23,7 @@ export default function Affiliate() {
                 <div className="w-8"></div>
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
-              <p>Join the Diamond Dash affiliate program and earn commissions by promoting our services. Our program is free to join, easy to sign up, and requires no technical knowledge.</p>
+              <p>Join the GameBlitz affiliate program and earn commissions by promoting our services. Our program is free to join, easy to sign up, and requires no technical knowledge.</p>
               <h2 className="text-base font-bold text-foreground font-headline pt-2">How It Works</h2>
               <p>When you join our affiliate program, you will be supplied with a range of banners and textual links that you place within your site. When a user clicks on one of your links, they will be brought to our website and their activity will be tracked by our affiliate software. You will earn a commission based on their purchase.</p>
           </div>

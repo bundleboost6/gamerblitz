@@ -68,12 +68,12 @@ const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/htt
 
 // Mock Data for Free Fire Max Diamonds
 const products: Product[] = [
-    { id: 1, name: "100 Diamond + 100 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00 },
-    { id: 2, name: "310 Diamond + 310 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00 },
-    { id: 3, name: "520 Diamond + 520 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00 },
-    { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00 },
-    { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
-    { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
+    { id: 1, name: "100 Diamond + 100 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00 },
+    { id: 2, name: "310 Diamond + 310 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00 },
+    { id: 3, name: "520 Diamond + 520 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00 },
+    { id: 4, name: "1060 Diamond + 1060 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00 },
+    { id: 5, name: "2180 Diamond + 2180 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
+    { id: 6, name: "5600 Diamond + 5600 Bonus (New User)", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
 ];
 
 const avatarColors = [
@@ -154,7 +154,7 @@ const InfoSection = () => (
             <p>Topping up Free Fire Diamonds allows you to access exclusive content, special characters, and unique weapon skins that are not available for free. It gives you a competitive edge and a more personalized gameplay experience.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on Diamond Dash?</h3>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on GameBlitz?</h3>
             <ol className="list-decimal list-inside space-y-1 pl-4">
                 <li>Select the amount of diamonds you want to purchase.</li>
                 <li>Enter your Player ID.</li>
@@ -418,7 +418,7 @@ export default function Home() {
                >
                   <div className="flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-teal-600 dark:text-teal-400" />
-                      <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">Diamond Dash Security Guarantee</span>
+                      <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">GameBlitz Security Guarantee</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               </div>
@@ -573,6 +573,7 @@ export default function Home() {
     
 
     
+
 
 
 

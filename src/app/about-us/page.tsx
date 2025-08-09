@@ -23,7 +23,7 @@ export default function AboutUs() {
                 <div className="w-8"></div>
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
-              <p>Diamond Dash is your one-stop shop for game top-ups. We provide a fast, secure, and reliable service for all your gaming needs.</p>
+              <p>GameBlitz is your one-stop shop for game top-ups. We provide a fast, secure, and reliable service for all your gaming needs.</p>
               <p>Our mission is to make it easy and affordable for gamers to get the most out of their favorite games. We are passionate about gaming and committed to providing the best possible experience for our customers.</p>
           </div>
         </div>

@@ -71,7 +71,7 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-6 w-6 text-primary" />
-                <span className="text-lg font-bold font-headline">Diamond Dash</span>
+                <span className="text-lg font-bold font-headline">GameBlitz</span>
             </Link>
           </div>
           <div className="hidden md:flex items-center gap-2">
@@ -137,7 +137,7 @@ const Header = () => {
                         <SheetTitle>
                             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                                 <Gem className="h-6 w-6 text-primary" />
-                                <span className="text-lg font-bold font-headline">Diamond Dash</span>
+                                <span className="text-lg font-bold font-headline">GameBlitz</span>
                             </Link>
                         </SheetTitle>
                     </SheetHeader>
