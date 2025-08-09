@@ -115,7 +115,7 @@ function PaymentPageContent() {
                             autoFocus
                         />
                     ) : (
-                        <div className="w-full h-10 px-3 py-2 text-sm rounded-md border border-input bg-background/50">
+                        <div className="w-full text-sm min-h-[40px] py-2">
                             {uid || <span className="text-muted-foreground">Not set</span>}
                         </div>
                     )}
