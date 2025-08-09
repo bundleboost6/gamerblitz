@@ -147,7 +147,7 @@ function PaymentPageContent() {
                                 <Button variant="ghost" size="icon" onClick={handleUidVerification} className="h-8 w-8" disabled={saveState !== 'idle'}>
                                      {saveState === 'idle' && <Check className="h-4 w-4" />}
                                      {saveState === 'saving' && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />}
-                                     {saveState === 'verified' && <Check className="h-4 w-4 text-green-500" />}
+                                     {saveState === 'verified' && <Check className="h-4 w-4 text-green-500 font-bold" strokeWidth={3} />}
                                 </Button>
                                 </div>
                             ) : (
