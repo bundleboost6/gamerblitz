@@ -93,7 +93,6 @@ function OrderPageContent() {
                 <div>
                     <h2 className="font-bold text-base font-headline">{name}</h2>
                     <div className="flex justify-between items-center mt-2 text-sm text-muted-foreground">
-                        <span>Quantity: {quantity}</span>
                          {totalDiamonds && (
                            <div className="flex items-center gap-1.5">
                                 <Gem className="h-4 w-4 text-blue-400"/>
@@ -104,8 +103,11 @@ function OrderPageContent() {
                 </div>
             </div>
              <div className="flex justify-between items-center mt-4 pt-4 border-t">
-                <span className="text-sm font-medium">Total</span>
-                <span className="font-bold text-red-600 text-lg font-headline">₹{total}</span>
+                <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
+                <div className='text-right'>
+                  <span className="text-sm font-medium">Total</span>
+                  <p className="font-bold text-red-600 text-lg font-headline">₹{total}</p>
+                </div>
             </div>
         </div>
 
