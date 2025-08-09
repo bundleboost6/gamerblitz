@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft, User, Loader2 } from 'lucide-react';
+import { ChevronLeft, User, Loader2, Gem } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 
@@ -35,6 +35,18 @@ function OrderPageContent() {
   const image = searchParams.get('image');
 
   const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
+
+  const getTotalDiamonds = (productName: string) => {
+    const parts = productName.split(' ');
+    const baseDiamonds = parseInt(parts[0], 10) || 0;
+    const bonusDiamonds = parseInt(parts[3], 10) || 0;
+    if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
+      return (baseDiamonds + bonusDiamonds).toLocaleString();
+    }
+    return null;
+  }
+
+  const totalDiamonds = getTotalDiamonds(name);
 
   const handleTopUp = () => {
     if (!uid) {
@@ -80,8 +92,14 @@ function OrderPageContent() {
                  {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
                 <div>
                     <h2 className="font-bold text-base font-headline">{name}</h2>
-                    <div className="flex justify-between items-center mt-2">
-                        <span className="text-sm text-muted-foreground">Quantity: {quantity}</span>
+                    <div className="flex justify-between items-center mt-2 text-sm text-muted-foreground">
+                        <span>Quantity: {quantity}</span>
+                         {totalDiamonds && (
+                           <div className="flex items-center gap-1.5">
+                                <Gem className="h-4 w-4 text-blue-400"/>
+                                <span>Total: {totalDiamonds}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>
@@ -105,7 +123,7 @@ function OrderPageContent() {
               required
               />
           </div>
-          <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 p-2 rounded-md">Profile will be verified at Top-up Now</p>
+          <p className="mt-2 text-xs text-yellow-600 bg-yellow-100 dark:bg-yellow-900/20 dark:text-yellow-400 p-2 rounded-md">Profile will be verified at Top-up Now</p>
         </form>
       </main>
 

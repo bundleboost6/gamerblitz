@@ -7,7 +7,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check, Gem } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -41,6 +41,18 @@ function PaymentPageContent() {
   const couponDiscount = total * (couponDiscountPercentage / 100);
 
   const finalTotal = (total + platformFee - couponDiscount);
+  
+  const getTotalDiamonds = (productName: string) => {
+    const parts = productName.split(' ');
+    const baseDiamonds = parseInt(parts[0], 10) || 0;
+    const bonusDiamonds = parseInt(parts[3], 10) || 0;
+    if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
+      return (baseDiamonds + bonusDiamonds).toLocaleString();
+    }
+    return null;
+  }
+
+  const totalDiamonds = getTotalDiamonds(name);
 
   const handleCouponClick = () => {
     const params = new URLSearchParams(searchParams);
@@ -125,6 +137,12 @@ function PaymentPageContent() {
                     <div className="grid grid-cols-2 flex-1 gap-x-4 gap-y-1">
                         <span className="text-muted-foreground">Product</span>
                         <span className="font-semibold text-right">{name}</span>
+                        {totalDiamonds && (
+                           <>
+                             <span className="text-muted-foreground flex items-center gap-1.5"><Gem className="h-4 w-4 text-blue-400"/> Total Diamonds</span>
+                             <span className="font-semibold text-right">{totalDiamonds}</span>
+                           </>
+                        )}
                         <span className="text-muted-foreground">Price</span>
                         <span className="font-semibold text-right font-headline">₹{parseFloat(price).toFixed(2)}</span>
                     </div>
