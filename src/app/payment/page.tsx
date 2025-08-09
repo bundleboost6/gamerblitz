@@ -126,7 +126,7 @@ function PaymentPageContent() {
                                     Edit
                                 </Button>
                             ) : (
-                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-primary hover:underline">
+                                <Button variant="link" onClick={handleSaveUid} className="h-auto p-0 text-sm font-semibold text-destructive hover:underline">
                                     Save
                                 </Button>
                             )}
