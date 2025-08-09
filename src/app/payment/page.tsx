@@ -133,20 +133,19 @@ function PaymentPageContent() {
             </CardHeader>
             <CardContent className="p-4 pt-0 text-sm">
                  <div className="space-y-3">
-                    <div className="flex items-center gap-4">
-                        {image && <Image src={image} alt={name} width={48} height={48} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
-                        <div className="grid grid-cols-[auto_1fr] flex-1 items-center gap-x-4 gap-y-1">
-                            <span className="text-muted-foreground">Product</span>
-                            <span className="font-semibold text-right">{name}</span>
-                            {totalDiamonds && (
-                               <>
-                                 <span className="text-muted-foreground flex items-center gap-1.5"><Gem className="h-4 w-4 text-blue-400"/> Total Diamonds</span>
-                                 <span className="font-semibold text-right">{totalDiamonds}</span>
-                               </>
-                            )}
-                            <span className="text-muted-foreground">Price</span>
-                            <span className="font-semibold text-right font-headline">₹{parseFloat(price).toFixed(2)}</span>
+                     <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Product</span>
+                        <span className="font-semibold text-right">{name}</span>
+                    </div>
+                     {totalDiamonds && (
+                        <div className="flex justify-between items-center">
+                            <span className="text-muted-foreground flex items-center gap-1.5"><Gem className="h-4 w-4 text-blue-400"/> Total Diamonds</span>
+                            <span className="font-semibold text-right">{totalDiamonds}</span>
                         </div>
+                    )}
+                     <div className="flex justify-between items-center">
+                        <span className="text-muted-foreground">Price</span>
+                        <span className="font-semibold text-right font-headline">₹{parseFloat(price).toFixed(2)}</span>
                     </div>
                 </div>
 
