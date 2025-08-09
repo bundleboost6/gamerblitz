@@ -109,7 +109,7 @@ function PaymentPageContent() {
                                 {uid ? (
                                     <>
                                         <span className="font-semibold font-headline text-destructive">{uid}</span>
-                                        <ShieldCheck className="h-4 w-4 text-blue-500" />
+                                        <ShieldCheck className="h-4 w-4 text-green-500" />
                                     </>
                                 ) : (
                                     <span className="text-muted-foreground">Not set</span>
