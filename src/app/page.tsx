@@ -3,7 +3,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown, Loader2, User } from 'lucide-react';
+import { Star, Minus, Plus, ChevronRight, Zap, ShieldCheck, Headset, ThumbsUp, Gift, ChevronDown, Loader2, User, ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -16,6 +16,7 @@ import Header from '@/components/Header';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 // Types
 type Product = {
@@ -39,6 +40,13 @@ type Review = {
   helpfulCount: number;
   color: string;
 };
+
+type TrustpilotReview = {
+    title: string;
+    content: string;
+    author: string;
+    time: string;
+}
 
 
 const sampleComments = [
@@ -87,6 +95,14 @@ const initialReviews: Omit<Review, 'comment' | 'color'>[] = [
   { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
 ];
 
+const trustpilotReviews: TrustpilotReview[] = [
+    { title: "Really really cheap and reliable", content: "Really really cheap and reliable", author: "Connor Henry", time: "7 hours ago"},
+    { title: "Fast and easy", content: "The transaction was smooth and I got my diamonds instantly.", author: "Jane Doe", time: "1 day ago"},
+    { title: "Excellent service", content: "I had an issue and customer support was very helpful.", author: "John Smith", time: "2 days ago"},
+    { title: "Great prices!", content: "Best prices for diamonds I could find on the web.", author: "Peter Jones", time: "3 days ago"},
+];
+
+
 const totalReviewsAvailable = 9647;
 
 const ratingsDistribution = [
@@ -96,6 +112,12 @@ const ratingsDistribution = [
     { stars: 2, percentage: 0, count: 0 },
     { stars: 1, percentage: 0, count: 0 },
 ]
+
+const TrustpilotStar = () => (
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M31.125 12.125H19.875L16 1.25L12.125 12.125H0.875L10.25 18.75L6.375 29.625L16 23.125L25.625 29.625L21.75 18.75L31.125 12.125Z" fill="#00B67A"/>
+    </svg>
+)
 
 const InfoSection = () => (
     <div className="mt-8 space-y-6 text-xs text-muted-foreground">
@@ -187,6 +209,51 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
         ))}
     </div>
 )
+
+const TrustpilotSection = () => (
+    <section className="bg-card border rounded-xl p-4 sm:p-6 shadow-sm mt-8">
+        <div className="flex items-center gap-2">
+            <TrustpilotStar />
+            <h3 className="text-xl font-bold font-headline">Trustpilot</h3>
+        </div>
+        <div className="flex items-baseline gap-2 mt-2">
+            <p className="font-bold">TrustScore 4.9</p>
+            <p className="text-muted-foreground text-sm">|</p>
+            <p className="text-muted-foreground text-sm underline">23,214 reviews</p>
+        </div>
+        
+        <Carousel
+            opts={{
+                align: "start",
+                loop: true,
+            }}
+            className="w-full mt-4"
+        >
+            <CarouselContent>
+                {trustpilotReviews.map((review, index) => (
+                    <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/1">
+                         <Card>
+                            <CardContent className="p-4">
+                                <div className="flex items-center gap-1">
+                                    {[...Array(5)].map((_, i) => (
+                                        <div key={i} className="bg-[#00B67A] w-6 h-6 flex items-center justify-center">
+                                            <Star className="w-4 h-4 text-white fill-white"/>
+                                        </div>
+                                    ))}
+                                </div>
+                                <h4 className="font-bold mt-3">{review.title}</h4>
+                                <p className="text-sm text-muted-foreground mt-1">{review.content}</p>
+                                <p className="text-sm mt-3">{review.author}, <span className="text-muted-foreground">{review.time}</span></p>
+                            </CardContent>
+                         </Card>
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+            <CarouselPrevious className="-left-4" />
+            <CarouselNext className="-right-4" />
+        </Carousel>
+    </section>
+);
 
 
 export default function Home() {
@@ -425,6 +492,8 @@ export default function Home() {
                 </Button>
             )}
         </div>
+        
+        <TrustpilotSection />
 
         </div>
 
