@@ -149,7 +149,7 @@ function PaymentPageContent() {
                 </div>
                 <div className="border-t pt-3 mt-3">
                     <div className="flex justify-between items-center h-8">
-                        <Label htmlFor="uid" className="text-xs text-muted-foreground flex-shrink-0">Player ID</Label>
+                        <Label htmlFor="uid" className="text-muted-foreground flex-shrink-0">Player ID</Label>
                         <div className="flex items-center gap-2">
                             {isEditingUid ? (
                                 <div className="relative flex items-center gap-2">
@@ -339,5 +339,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
