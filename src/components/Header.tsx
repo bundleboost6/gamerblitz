@@ -22,6 +22,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import { Badge } from './ui/badge';
 
 
 const Header = () => {
@@ -71,7 +72,10 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <Gem className="h-6 w-6 text-primary" />
-                <span className="text-lg font-bold font-headline">GameBlitz</span>
+                <div className="relative">
+                    <span className="text-lg font-bold font-headline">GameBlitz</span>
+                    <Badge className="absolute -top-1.5 -right-9 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
+                </div>
             </Link>
           </div>
           <div className="hidden md:flex items-center gap-2">
@@ -135,9 +139,12 @@ const Header = () => {
                 <SheetContent side="left" className="w-[280px]">
                     <SheetHeader>
                         <SheetTitle>
-                            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+                             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                                 <Gem className="h-6 w-6 text-primary" />
-                                <span className="text-lg font-bold font-headline">GameBlitz</span>
+                                <div className="relative">
+                                    <span className="text-lg font-bold font-headline">GameBlitz</span>
+                                    <Badge className="absolute -top-1.5 -right-9 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
+                                </div>
                             </Link>
                         </SheetTitle>
                     </SheetHeader>
@@ -184,5 +191,3 @@ const Header = () => {
 };
 
 export default Header;
-
-    
