@@ -96,16 +96,16 @@ function PaymentPageContent() {
                     </div>
                 </div>
                 <div className="border-t pt-3 mt-3">
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center h-8">
                         <Label htmlFor="uid" className="text-xs text-muted-foreground flex-shrink-0">Player ID</Label>
-                        <div className="flex items-center gap-2 flex-1 justify-end">
+                        <div className="flex items-center gap-2">
                             {isEditingUid ? (
                                 <Input 
                                     id="uid"
                                     value={tempUid}
                                     onChange={(e) => setTempUid(e.target.value)}
                                     placeholder="Please enter your Player ID"
-                                    className="h-8 text-right border-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-0"
+                                    className="h-8 text-right border-x-0 border-t-0 border-b-primary rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 p-0 bg-transparent"
                                     autoFocus
                                 />
                             ) : (
@@ -286,3 +286,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
