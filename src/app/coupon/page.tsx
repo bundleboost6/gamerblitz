@@ -28,9 +28,6 @@ const CouponCard = ({ selected, onSelect, coupon, total }: { selected: boolean, 
                     <hr className="my-2 border-dashed" />
                     <p className="text-xs text-muted-foreground">Expires in {coupon.expiresIn} days</p>
                 </div>
-                <div className="relative w-24 bg-yellow-100/50 flex items-center justify-center overflow-hidden">
-                     <Image src={coupon.image} alt={coupon.name} width={80} height={80} className="object-contain" data-ai-hint="gift box discount" />
-                </div>
             </div>
              {selected && (
                 <div className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground rounded-full h-5 w-5 flex items-center justify-center">
@@ -50,7 +47,6 @@ const coupons = [
         name: 'New User 10% OFF Coupon',
         expiresIn: 9,
         discountPercentage: 10,
-        image: 'https://bricktanks.co.uk/cdn/shop/articles/10-discount-code-up-running-again-791248_1296x.jpg?v=1594940971'
     }
 ]
 
