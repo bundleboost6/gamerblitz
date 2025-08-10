@@ -32,7 +32,6 @@ type Product = {
 
 type Review = {
   id: string;
-  name: string;
   avatar: string;
   dataAiHint?: string;
   date: string;
@@ -159,15 +158,15 @@ const avatarColors = [
     'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
 ]
 const initialReviews: Omit<Review, 'comment' | 'color'>[] = [
-  { id: 'U1067483594', name: 'Aarav Sharma', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 1274 },
-  { id: 'U1068297336', name: 'Priya Patel', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, helpfulCount: 976 },
-  { id: 'U1068413014', name: 'Rohan Kumar', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 897 },
-  { id: 'U1068413015', name: 'Ananya Singh', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, helpfulCount: 750 },
-  { id: 'U1068413016', name: 'Vikram Reddy', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 650 },
-  { id: 'U1068413017', name: 'Isha Gupta', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 550 },
-  { id: 'U1068413018', name: 'Aditya Joshi', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, helpfulCount: 450 },
-  { id: 'U1068413019', name: 'Neha Chauhan', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, helpfulCount: 350 },
-  { id: 'U1068413020', name: 'Karan Mehra', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
+  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 1274 },
+  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, helpfulCount: 976 },
+  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 897 },
+  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, helpfulCount: 750 },
+  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 650 },
+  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 550 },
+  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, helpfulCount: 450 },
+  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, helpfulCount: 350 },
+  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
 ];
 
 const trustpilotReviews: TrustpilotReview[] = [
@@ -256,7 +255,7 @@ const UserReviews = ({reviews, onHelpfulClick, clickedHelpful}: {reviews: Review
                         </div>
                         <div className="flex-1">
                             <div className="flex justify-between items-center">
-                                <p className="text-sm font-bold">{review.name}</p>
+                                <p className="text-sm font-bold">{review.id}</p>
                                 <div className="flex items-center gap-0.5 text-yellow-400">
                                     {[...Array(5)].map((_, i) => (
                                         <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'fill-current' : 'text-gray-300'}`} />
@@ -658,5 +657,3 @@ export default function Home() {
     </>
   );
 }
-
-    
