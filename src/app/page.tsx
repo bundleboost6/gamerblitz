@@ -482,20 +482,11 @@ export default function Home() {
               </div>
             </div>
             <div
-              className="relative w-40 h-16 self-center flex items-center justify-center cursor-pointer group"
+              className="w-auto cursor-pointer group"
               onClick={handleGiftClick}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg shadow-lg transform transition-transform duration-300 group-hover:scale-105"></div>
-              <div className="relative flex items-center gap-2 text-white">
-                <div className="relative">
-                  <Gift className="w-8 h-8 text-white drop-shadow-md" data-ai-hint="gift box" />
-                  <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-yellow-300 rounded-full animate-ping"></div>
-                   <div className="absolute -top-0 -right-0 w-2 h-2 bg-white rounded-full"></div>
-                </div>
-                <div>
-                  <p className="font-bold text-xs leading-tight">Invite Friends</p>
-                  <p className="text-[10px] leading-tight">Get 10% OFF!</p>
-                </div>
+              <div className="relative flex items-center justify-end text-white">
+                <p className="text-[10px] leading-tight font-bold text-orange-500">10% OFF!</p>
               </div>
             </div>
           </section>
