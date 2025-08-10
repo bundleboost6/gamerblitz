@@ -50,18 +50,98 @@ type TrustpilotReview = {
     time: string;
 }
 
-
 const sampleComments = [
-    'Very fast',
-    'Great service, will use again.',
-    'It very beautiful app for business',
-    'Instant delivery, highly recommended.',
-    'Good but could be faster.',
-    'Excellent experience!',
-    'So easy to use.',
-    'Got my diamonds in seconds!',
-    'Reliable and trustworthy.',
-    'Will definitely be back for more.'
+    'Wow, double diamond mila mujhe!',
+    'Youtube se dekh ke aaya hu, double diamond mil gaya, vishwas nahi ho raha.',
+    'First time double diamond mila mujhe, bahut khush hu!',
+    'Yeh app best hai, mujhe double diamond diya.',
+    'Youtube wale bhaiya ne sahi kaha tha, diamond bonus milta hai!',
+    'Wow! Free Fire Max diamond itna sasta mein!',
+    'Youtube se dekh kar aaya hu diamond kharidne, aur mil bhi gaya.',
+    'Bahut hi fast service hai. Turant top-up ho gaya.',
+    'Great service, will use again for sure. Very reliable.',
+    'Business ke liye itna sundar app, kamaal hai!',
+    'Instant delivery, highly recommended to all gamers.',
+    'Thoda aur fast ho sakta tha, but overall good experience.',
+    'Excellent experience! Bahut pasand aaya.',
+    'Itna easy to use hai, koi bhi kar sakta hai.',
+    'Seconds me diamonds mil gaye! Amazing!',
+    'Reliable and trustworthy. Ab se yahin se top-up karunga.',
+    'Definitely will be back for more diamonds.',
+    'Sach me double offer milte hain yaha.',
+    'Mera dost ne bataya tha iske bare me. Sahi me best hai.',
+    'Customer support bhi bahut helpful hai.',
+    'Itna sasta aur accha service, aur kya chahiye?',
+    'Player ID daala aur top-up ho gaya. Super fast!',
+    'Double diamond offer ke liye thanks!',
+    'Pehle vishwas nahi hua, lekin ab to fan ho gaya is app ka.',
+    'Bonus diamonds are real! Thanks GameBlitz.',
+    'Sabse sasta diamond yahi milta hai.',
+    'Youtube se aana safal raha. Double diamonds mile.',
+    'Har baar yahi se top up karta hu. Best service.',
+    'Thank you for the double diamond offer!',
+    'My friend recommended this app, it\'s really the best.',
+    'The customer support is also very helpful.',
+    'Such a cheap and good service, what else do you need?',
+    'Entered Player ID and top-up was done. Super fast!',
+    'Thanks for the double diamond offer!',
+    'At first I couldn\'t believe it, but now I\'m a fan of this app.',
+    'Bonus diamonds are real! Thanks GameBlitz.',
+    'The cheapest diamonds are available here.',
+    'Coming from Youtube was successful. Got double diamonds.',
+    'I top up from here every time. Best service.',
+    'Mujhe laga tha scam hoga, par ye to 100% real hai.',
+    'Double diamond ka offer live hai, jaldi karo!',
+    'GameBlitz ne to dil jeet liya.',
+    'Ab se no more costly top-ups. Only GameBlitz!',
+    'Maine apne saare dosto ko iske baare me bata diya hai.',
+    'Thank you, I received double diamonds.',
+    'This is a very good app, I got bonus.',
+    'I came from YouTube, the service is very fast.',
+    'I top-up from here always, it\'s very cheap.',
+    'Yaha se top up karna bahut aasan hai.',
+    'Double diamond offer is the best offer.',
+    'Mujhe mere diamonds 1 minute me mil gaye.',
+    'Very happy with the service.',
+    'Top-up successful, and I got bonus diamonds!',
+    'Youtube video was right, this app is amazing.',
+    'Cheapest price for Free Fire diamonds.',
+    'I will tell my friends about this app.',
+    'Double diamond offer is not fake!',
+    'I love this app, got so many bonus diamonds.',
+    'Finally, a trusted app for top-ups.',
+    'This app is a lifesaver for gamers.',
+    'Paisa vasool deal! Double diamonds rock!',
+    'Youtube par video dekh kar hi install kiya tha.',
+    'Mera top-up experience bahut accha tha.',
+    'Bonus he bonus. Maza aa gaya.',
+    'Bahut tezi se top up hota hai, super!',
+    'I thought it might be a scam, but it\'s 100% real.',
+    'The double diamond offer is live, hurry up!',
+    'GameBlitz has won my heart.',
+    'From now on, no more costly top-ups. Only GameBlitz!',
+    'I have told all my friends about this.',
+    'Dhanyavaad, mujhe double diamonds mile.',
+    'Yeh bahut accha app hai, mujhe bonus mila.',
+    'Main YouTube se aaya hu, service bahut fast hai.',
+    'Main hamesha yahin se top-up karta hu, bahut sasta hai.',
+    'Topping up from here is very easy.',
+    'Double diamond offer sabse accha offer hai.',
+    'I got my diamonds in 1 minute.',
+    'Service se bahut khush hu.',
+    'Top-up safal, aur mujhe bonus diamonds mile!',
+    'YouTube video sahi thi, yeh app kamaal ka hai.',
+    'Free Fire diamonds ke liye sabse sasta daam.',
+    'Main apne dosto ko is app ke baare me bataunga.',
+    'Double diamond offer jhoota nahi hai!',
+    'Mujhe yeh app pasand hai, itne saare bonus diamonds mile.',
+    'Aakhirkaar, top-ups ke liye ek bharosemand app.',
+    'Yeh app gamers ke liye jeevan rakshak hai.',
+    'Paisa vasool deal! Double diamonds rock!',
+    'Maine YouTube par video dekh kar hi install kiya tha.',
+    'Mera top-up anubhav bahut accha tha.',
+    'Bonus hi bonus. Maza aa gaya.',
+    'Bahut tezi se top-up hota hai, super!',
 ];
 
 const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/https%3A%2F%2Fimages.prismic.io%2Frivalryglhf%2FZo0YzB5LeNNTw7xf_FreeFireDiamonds.jpg%3Fauto%3Dformat%2Ccompress?width=900";
@@ -402,11 +482,22 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div 
-                className="relative w-20 h-20 self-center flex items-center justify-center cursor-pointer"
-                onClick={handleGiftClick}
+            <div
+              className="relative w-48 h-20 self-center flex items-center justify-center cursor-pointer group"
+              onClick={handleGiftClick}
             >
-              <Gift className="w-10 h-10 text-primary" data-ai-hint="gift box"/>
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-yellow-400 rounded-lg shadow-lg transform transition-transform duration-300 group-hover:scale-105"></div>
+              <div className="relative flex items-center gap-2 text-white">
+                <div className="relative">
+                  <Gift className="w-10 h-10 text-white drop-shadow-md" data-ai-hint="gift box" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-300 rounded-full animate-ping"></div>
+                   <div className="absolute top-0 right-0 w-3 h-3 bg-white rounded-full"></div>
+                </div>
+                <div>
+                  <p className="font-bold text-sm leading-tight">Invite Friends</p>
+                  <p className="text-xs leading-tight">Get 10% OFF!</p>
+                </div>
+              </div>
             </div>
           </section>
 
@@ -567,3 +658,5 @@ export default function Home() {
     </>
   );
 }
+
+    
