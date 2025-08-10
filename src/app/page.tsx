@@ -485,8 +485,11 @@ export default function Home() {
               className="w-auto cursor-pointer group"
               onClick={handleGiftClick}
             >
-              <div className="relative flex items-center justify-end text-white">
-                <p className="text-[10px] leading-tight font-bold text-orange-500">10% OFF!</p>
+              <div 
+                className="relative flex items-center justify-center text-white bg-gradient-to-r from-amber-400 to-orange-500 rounded-md px-3 py-1.5 shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+              >
+                <Gift className="w-4 h-4 mr-1.5" />
+                <p className="text-[11px] leading-tight font-bold">10% OFF!</p>
               </div>
             </div>
           </section>
