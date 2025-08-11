@@ -169,10 +169,10 @@ function PaymentPageContent() {
                         <Tag className="h-6 w-6 text-muted-foreground" />
                         <div>
                             {couponId ? (
-                                <>
+                                <div>
                                     <p className="font-bold text-sm">{couponName || `${couponDiscountPercentage}% OFF`}</p>
                                     <p className="text-xs text-orange-500">Discount Applied!</p>
-                                </>
+                                </div>
                             ) : (
                                  <p className="font-semibold text-sm">Coupon</p>
                             )}
@@ -180,7 +180,7 @@ function PaymentPageContent() {
                     </div>
                     <div className="flex items-center gap-2">
                         {couponId ? (
-                            <span className="font-semibold text-sm text-green-600">-₹{discountAmount.toFixed(2)}</span>
+                             <span className="font-semibold text-sm text-green-600">-₹{discountAmount.toFixed(2)}</span>
                         ): (
                             <span className="text-xs text-muted-foreground">Apply coupon</span>
                         )}
