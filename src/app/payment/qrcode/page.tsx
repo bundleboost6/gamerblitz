@@ -13,7 +13,7 @@ function QRCodePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
-  const [timeLeft, setTimeLeft] = useState(300); // 5 minutes in seconds
+  const [timeLeft, setTimeLeft] = useState<number>(300);
 
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
@@ -23,22 +23,42 @@ function QRCodePageContent() {
   const payeeName = 'GameBlitz';
 
   useEffect(() => {
-    if (timeLeft === 0) {
-        toast({
-            title: "Time Expired",
-            description: "The payment session has expired. Please try again.",
-            variant: "destructive",
-        })
-        router.back();
-        return;
+    const getExpiry = () => {
+        const storedExpiry = localStorage.getItem('qrCodeExpiry');
+        if (storedExpiry) {
+            return parseInt(storedExpiry, 10);
+        }
+        const newExpiry = Date.now() + 5 * 60 * 1000;
+        localStorage.setItem('qrCodeExpiry', newExpiry.toString());
+        return newExpiry;
     };
 
-    const timer = setInterval(() => {
-      setTimeLeft(timeLeft - 1);
-    }, 1000);
+    const expiryTime = getExpiry();
+
+    const updateTimer = () => {
+        const now = Date.now();
+        const remaining = Math.round((expiryTime - now) / 1000);
+
+        if (remaining <= 0) {
+            setTimeLeft(0);
+            toast({
+                title: "Time Expired",
+                description: "The payment session has expired. Please try again.",
+                variant: "destructive",
+            });
+            localStorage.removeItem('qrCodeExpiry');
+            router.back();
+        } else {
+            setTimeLeft(remaining);
+        }
+    };
+
+    updateTimer(); // Initial call
+    const timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
-  }, [timeLeft, router, toast]);
+  }, [router, toast]);
+
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
