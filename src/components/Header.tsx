@@ -81,12 +81,12 @@ const Header = () => {
   return (
     <header className="bg-black border-b border-border/20 font-body text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
+        <div className="flex items-center justify-between h-12">
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 text-white hover:text-primary transition-colors">
                 <GBLogo />
                 <div className="relative">
-                    <span className="text-lg font-bold font-headline">GamerBlitz</span>
+                    <span className="text-base font-bold font-headline">GamerBlitz</span>
                     <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                 </div>
             </Link>
@@ -142,7 +142,7 @@ const Header = () => {
              <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className="text-primary hover:bg-white/10">
-                        <Menu className="h-6 w-6" />
+                        <Menu className="h-5 w-5" />
                     </Button>
                 </SheetTrigger>
                 <SheetContent side="left" className="w-[280px]">
