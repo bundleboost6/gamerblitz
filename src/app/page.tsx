@@ -153,7 +153,6 @@ const products: Product[] = [
     { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
     { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00 },
     { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00 },
-    { id: 9, name: "30 Days Membership", seller: "Garena", image: "https://img.itemku.com/library/images/product/cover/1699592186_8d15582f-87d3-469b-9860-2641f6e52dc0.webp", dataAiHint: "30 day membership", price: 159.00 },
 ];
 
 const avatarColors = [
@@ -682,5 +681,3 @@ export default function Home() {
     </>
   );
 }
-
-    
