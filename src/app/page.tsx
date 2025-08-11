@@ -165,7 +165,7 @@ const initialReviews: Omit<Review, 'comment' | 'color'>[] = [
   { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 650 },
   { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 550 },
   { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, helpfulCount: 450 },
-  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamonds', rating: 5, helpfulCount: 350 },
+  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 350 },
   { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
 ];
 
@@ -486,10 +486,10 @@ export default function Home() {
               onClick={handleGiftClick}
             >
               <div 
-                className="relative flex items-center justify-center text-white bg-gradient-to-r from-amber-400 to-orange-500 rounded-md px-3 py-1.5 shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+                className="relative flex items-center justify-center text-white bg-gradient-to-r from-amber-400 to-orange-500 rounded-md px-2 py-1 shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105"
               >
-                <Gift className="w-4 h-4 mr-1.5" />
-                <p className="text-[11px] leading-tight font-bold">10% OFF!</p>
+                <Gift className="w-3.5 h-3.5 mr-1" />
+                <p className="text-[10px] leading-tight font-bold">10% OFF!</p>
               </div>
             </div>
           </section>
