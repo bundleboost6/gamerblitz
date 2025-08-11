@@ -151,6 +151,7 @@ const products: Product[] = [
     { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00 },
     { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
     { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
+    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://cdn1.codashop.com/S/content/common/images/denom-image/FF/monthly_pass.png", dataAiHint: "membership", price: 799.00 },
 ];
 
 const avatarColors = [
