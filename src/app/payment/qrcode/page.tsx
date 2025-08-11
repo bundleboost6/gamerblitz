@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function QRCodePageContent() {
@@ -14,6 +14,7 @@ function QRCodePageContent() {
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [timeLeft, setTimeLeft] = useState<number>(300);
+  const [sessionExpired, setSessionExpired] = useState(false);
 
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
@@ -23,6 +24,8 @@ function QRCodePageContent() {
   const payeeName = 'GameBlitz';
 
   useEffect(() => {
+    if (sessionExpired) return;
+
     const getExpiry = () => {
         const storedExpiry = localStorage.getItem('qrCodeExpiry');
         if (storedExpiry) {
@@ -41,13 +44,8 @@ function QRCodePageContent() {
 
         if (remaining <= 0) {
             setTimeLeft(0);
-            toast({
-                title: "Time Expired",
-                description: "The payment session has expired. Please try again.",
-                variant: "destructive",
-            });
+            setSessionExpired(true);
             localStorage.removeItem('qrCodeExpiry');
-            router.back();
         } else {
             setTimeLeft(remaining);
         }
@@ -57,7 +55,7 @@ function QRCodePageContent() {
     const timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
-  }, [router, toast]);
+  }, [router, toast, sessionExpired]);
 
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
@@ -100,30 +98,43 @@ function QRCodePageContent() {
         </header>
 
         <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 text-center">
-          <Card className="w-full max-w-sm p-4 sm:p-6 shadow-lg">
-            <CardContent className="p-0">
-                <p className="text-sm text-muted-foreground">Scan the QR code to complete payment</p>
-                <p className="text-3xl font-bold font-headline mt-1">₹{totalAmount}</p>
+          {sessionExpired ? (
+              <div className="flex flex-col items-center justify-center text-center text-destructive">
+                <XCircle className="h-20 w-20 mb-4" />
+                <h2 className="text-2xl font-bold font-headline">Payment Failed</h2>
+                <p className="mt-2 text-sm">Your payment session has expired.</p>
+                <Button onClick={() => router.back()} className="mt-6">
+                    Try Again
+                </Button>
+              </div>
+          ) : (
+            <>
+              <Card className="w-full max-w-sm p-4 sm:p-6 shadow-lg">
+                <CardContent className="p-0">
+                    <p className="text-sm text-muted-foreground">Scan the QR code to complete payment</p>
+                    <p className="text-3xl font-bold font-headline mt-1">₹{totalAmount}</p>
 
-                <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-4 flex items-center justify-center">
-                   <Image
-                        src={qrCodeUrl}
-                        alt="UPI QR Code"
-                        width={256}
-                        height={256}
-                        className="rounded-lg border-4 border-primary p-1 bg-white"
-                        data-ai-hint="qr code"
-                    />
-                </div>
+                    <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-4 flex items-center justify-center">
+                       <Image
+                            src={qrCodeUrl}
+                            alt="UPI QR Code"
+                            width={256}
+                            height={256}
+                            className="rounded-lg border-4 border-primary p-1 bg-white"
+                            data-ai-hint="qr code"
+                        />
+                    </div>
 
-                 <div className="mt-4 text-sm text-muted-foreground">
-                    Time left: <span className="font-bold text-foreground">{formatTime(timeLeft)}</span>
-                </div>
-            </CardContent>
-          </Card>
-           <p className="text-xs text-muted-foreground mt-4 text-center px-4">
-              Payment will be confirmed automatically after transaction. Do not refresh or close this page.
-          </p>
+                     <div className="mt-4 text-sm text-muted-foreground">
+                        Time left: <span className="font-bold text-foreground">{formatTime(timeLeft)}</span>
+                    </div>
+                </CardContent>
+              </Card>
+               <p className="text-xs text-muted-foreground mt-4 text-center px-4">
+                  Payment will be confirmed automatically after transaction. Do not refresh or close this page.
+              </p>
+            </>
+          )}
         </main>
       </div>
     </div>
