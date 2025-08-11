@@ -84,14 +84,9 @@ function PaymentPageContent() {
   }, [router, searchParams]);
 
   useEffect(() => {
-    // Push a state to the history stack when the component mounts.
-    // This allows us to intercept the back button.
     history.pushState(null, '', location.href);
 
     const handlePopState = (event: PopStateEvent) => {
-      // When the user clicks back, this event is triggered.
-      // We push the state again to "catch" the back button,
-      // and then we show our dialog.
       history.pushState(null, '', location.href);
       setCancelDialogOpen(true);
     };
@@ -124,7 +119,6 @@ function PaymentPageContent() {
         
         window.location.href = upiUrl;
 
-        // Give user time to switch to UPI app
         setTimeout(() => {
             setIsPaying(false);
             toast({
@@ -138,7 +132,6 @@ function PaymentPageContent() {
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
-        // Fallback for other methods
         setTimeout(() => {
             toast({
                 title: "Payment Processing",
@@ -153,10 +146,15 @@ function PaymentPageContent() {
       const params = new URLSearchParams(searchParams.toString());
       router.push(`/coupon?${params.toString()}`);
   }
-
-  const handleConfirmCancel = () => {
+  
+  const handleEditPlayerId = () => {
       setCancelDialogOpen(false);
       goBackToOrderPage();
+  }
+
+  const handleCancelAndGoHome = () => {
+      setCancelDialogOpen(false);
+      router.push('/');
   }
   
   const handleDialogClose = (open: boolean) => {
@@ -172,13 +170,13 @@ function PaymentPageContent() {
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
               <AlertDialogDescription>
-                Your payment process will be canceled, but your order details will be saved.
+                Your payment process will be canceled. You can change your Player ID or cancel and return to the homepage.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
               <AlertDialogCancel>No</AlertDialogCancel>
-              <Button variant="outline" onClick={handleConfirmCancel}>Change Player ID</Button>
-              <AlertDialogAction onClick={handleConfirmCancel}>Yes, Cancel</AlertDialogAction>
+              <Button variant="outline" onClick={handleEditPlayerId}>Change Player ID</Button>
+              <AlertDialogAction onClick={handleCancelAndGoHome}>Yes, Cancel</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -414,3 +412,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
