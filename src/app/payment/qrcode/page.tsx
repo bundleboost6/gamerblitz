@@ -144,7 +144,6 @@ function QRCodePageContent() {
                    <div className="mt-4 text-center">
                         <p className="font-semibold text-muted-foreground">Merchant</p>
                         <p className="font-bold text-lg">{payeeName}</p>
-                        <p className="text-xs text-muted-foreground font-mono bg-muted inline-block px-2 py-1 rounded-md mt-1">{upiId}</p>
                    </div>
 
                    <div className="mt-4 text-center">
@@ -205,5 +204,3 @@ export default function QRCodePage() {
         </Suspense>
     )
 }
-
-    
