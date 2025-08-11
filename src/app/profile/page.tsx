@@ -29,6 +29,8 @@ export default function ProfilePage() {
     });
     const [isLoading, setIsLoading] = useState(false);
     const [isClient, setIsClient] = useState(false);
+    const [disabledFields, setDisabledFields] = useState<{ email: boolean, phone: boolean }>({ email: true, phone: true });
+
 
     useEffect(() => {
         setIsClient(true);
@@ -46,8 +48,12 @@ export default function ProfilePage() {
 
         if(loginId.includes('@')) {
             initialEmail = loginId;
+            setDisabledFields({ email: true, phone: false });
         } else if (/^\d+$/.test(loginId)) {
             initialPhone = loginId;
+            setDisabledFields({ email: false, phone: true });
+        } else {
+             setDisabledFields({ email: false, phone: false });
         }
 
         setProfile({
@@ -76,14 +82,6 @@ export default function ProfilePage() {
             setIsLoading(false);
         }, 1000);
     };
-    
-    const isLoginIdField = (field: 'email' | 'phone') => {
-        if (!isClient) return true; // Disable on server and initial client render
-        const loginId = localStorage.getItem('loginId') || '';
-        if (field === 'email') return loginId.includes('@');
-        if (field === 'phone') return /^\d+$/.test(loginId);
-        return false;
-    }
 
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
@@ -112,14 +110,14 @@ export default function ProfilePage() {
                             <Label htmlFor="email">Email Address</Label>
                             <div className="relative">
                                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input id="email" type="email" placeholder="Enter your email" value={profile.email} onChange={handleInputChange} disabled={isLoginIdField('email')} className="pl-10 disabled:cursor-not-allowed disabled:opacity-70" />
+                                <Input id="email" type="email" placeholder="Enter your email" value={profile.email} onChange={handleInputChange} disabled={!isClient || disabledFields.email} className="pl-10 disabled:cursor-not-allowed disabled:opacity-70" />
                             </div>
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="phone">Phone Number</Label>
                             <div className="relative">
                                 <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input id="phone" type="tel" placeholder="Enter your phone number" value={profile.phone} onChange={handleInputChange} disabled={isLoginIdField('phone')} className="pl-10 disabled:cursor-not-allowed disabled:opacity-70" />
+                                <Input id="phone" type="tel" placeholder="Enter your phone number" value={profile.phone} onChange={handleInputChange} disabled={!isClient || disabledFields.phone} className="pl-10 disabled:cursor-not-allowed disabled:opacity-70" />
                             </div>
                         </div>
                         <div className="space-y-2">
