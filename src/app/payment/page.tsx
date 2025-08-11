@@ -110,30 +110,31 @@ function PaymentPageContent() {
 
       <main className="p-4 sm:p-6 space-y-4 pb-28 max-w-2xl mx-auto">
         <Card className="shadow-sm">
+            <CardContent className="p-4">
+                <div className="flex items-center gap-4">
+                    {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" />}
+                    <div className="flex-1">
+                        <h2 className="font-bold text-base font-headline">{name}</h2>
+                         {totalDiamonds && (
+                            <div className="flex items-center gap-1.5 text-sm font-bold text-destructive font-headline mt-1">
+                                <span>{totalDiamonds} total diamonds</span>
+                            </div>
+                        )}
+                        <div className="flex justify-between items-center mt-1">
+                            <span className="text-xs text-muted-foreground">Quantity: {quantity}</span>
+                            <span className="font-semibold text-sm font-headline">₹{parseFloat(price).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
+        </Card>
+        
+        <Card className="shadow-sm">
             <CardHeader className="p-4">
                 <CardTitle className="text-base font-headline">Player Information</CardTitle>
             </CardHeader>
             <CardContent className="p-4 pt-0 text-sm">
-                 <div className="space-y-3">
-                     <div className="flex justify-between items-center">
-                        <span className="text-muted-foreground">Product</span>
-                        <span className="font-semibold text-right">{name}</span>
-                    </div>
-                     {totalDiamonds && (
-                        <div className="flex justify-between items-center">
-                            <span className="text-muted-foreground">Total Diamonds</span>
-                            <span className="font-semibold text-right flex items-center gap-1.5">
-                                {totalDiamonds} Diamonds
-                            </span>
-                        </div>
-                    )}
-                     <div className="flex justify-between items-center">
-                        <span className="text-muted-foreground">Price</span>
-                        <span className="font-semibold text-right font-headline">₹{parseFloat(price).toFixed(2)}</span>
-                    </div>
-                </div>
-
-                <div className="border-t pt-3 mt-3">
+                 <div className="border-t pt-3">
                     <div className="flex justify-between items-center h-8">
                         <Label htmlFor="uid" className="text-muted-foreground flex-shrink-0">Player ID</Label>
                         <div className="flex items-center gap-2">
