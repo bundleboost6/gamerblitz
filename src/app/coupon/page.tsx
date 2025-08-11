@@ -55,12 +55,16 @@ function CouponPageContent() {
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const [redeemCode, setRedeemCode] = useState('');
-  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(searchParams.get('coupon') || null);
+  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
   
   const price = parseFloat(searchParams.get('price') || '0');
   const quantity = parseInt(searchParams.get('quantity') || '1');
   const total = price * quantity;
+  
+  useEffect(() => {
+    setSelectedCouponId(searchParams.get('coupon'));
+  }, [searchParams]);
 
   const handleConfirm = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -70,10 +74,12 @@ function CouponPageContent() {
       params.set('coupon', selectedCoupon.id);
       params.set('couponDiscount', selectedCoupon.discountPercentage.toString());
       params.set('couponName', selectedCoupon.name);
+      params.set('maxDiscount', selectedCoupon.maxDiscount.toString());
     } else {
         params.delete('coupon');
         params.delete('couponDiscount');
         params.delete('couponName');
+        params.delete('maxDiscount');
     }
     router.push(`/payment?${params.toString()}`);
   };

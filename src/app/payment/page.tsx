@@ -39,11 +39,12 @@ function PaymentPageContent() {
   const image = searchParams.get('image');
   const couponName = searchParams.get('couponName');
   const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
-  
+  const maxDiscount = parseFloat(searchParams.get('maxDiscount') || '0');
+
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
   
-  const discountAmount = total * (couponDiscountPercentage / 100);
+  const discountAmount = Math.min(total * (couponDiscountPercentage / 100), maxDiscount) ;
   
   const finalTotal = (total - discountAmount + platformFee);
   
@@ -315,5 +316,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
