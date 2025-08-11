@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -329,6 +328,18 @@ const TrustpilotSection = () => (
     </section>
 );
 
+const ProductCardLoader = () => (
+    <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-20">
+        <div className="relative h-12 w-12">
+            <div className="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+            <div className="absolute inset-0 border-t-4 border-t-primary rounded-full animate-spin"></div>
+            <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-lg font-headline font-bold text-primary/80">GB</span>
+            </div>
+       </div>
+    </div>
+);
+
 
 export default function Home() {
   const router = useRouter();
@@ -522,15 +533,11 @@ export default function Home() {
               {products.map((product) => (
                 <Card 
                   key={product.id} 
-                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
+                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer relative ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
                   onClick={() => handleProductSelect(product)}
                 >
+                  {loadingProductId === product.id && <ProductCardLoader />}
                   <CardContent className="p-0 relative">
-                    {loadingProductId === product.id && (
-                        <div className="absolute inset-0 bg-white/50 dark:bg-black/50 flex items-center justify-center z-20">
-                            <Loader2 className="w-8 h-8 text-yellow-500 animate-spin" />
-                        </div>
-                    )}
                     <div className="relative h-24 sm:h-28">
                       <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
@@ -659,3 +666,5 @@ export default function Home() {
     </>
   );
 }
+
+    
