@@ -70,7 +70,7 @@ const allCoupons = [
     }
 ]
 
-const invalidCoupons = [
+const permanentlyInvalidCoupons = [
     {
         id: 'credit-card-offer',
         title: '15% OFF',
@@ -116,15 +116,32 @@ function CouponPageContent() {
   const quantity = parseInt(searchParams.get('quantity') || '1');
   const total = price * quantity;
 
-  const validCoupons = useMemo(() => allCoupons.filter(c => total >= c.minOrder), [total]);
+  const { validCoupons, invalidForThisOrderCoupons } = useMemo(() => {
+    const valid: typeof allCoupons = [];
+    const invalid: (typeof allCoupons[0] & { reason: string })[] = [];
+    allCoupons.forEach(c => {
+        if (total >= c.minOrder) {
+            valid.push(c);
+        } else {
+            invalid.push({ ...c, reason: `Valid for orders over ₹${c.minOrder.toFixed(2)}` });
+        }
+    });
+    return { validCoupons: valid, invalidForThisOrderCoupons: invalid };
+  }, [total]);
+
+  const allInvalidCoupons = useMemo(() => {
+      return [...invalidForThisOrderCoupons, ...permanentlyInvalidCoupons];
+  }, [invalidForThisOrderCoupons]);
 
   useEffect(() => {
     const couponFromUrl = searchParams.get('coupon');
     if (couponFromUrl) {
       setSelectedCouponId(couponFromUrl);
-    } else if (validCoupons.length > 0) {
-      const defaultCoupon = validCoupons.find(c => c.id === 'new-user-10-off') || validCoupons[0];
-      setSelectedCouponId(defaultCoupon.id);
+    } else {
+        const defaultCoupon = validCoupons.find(c => c.id === 'new-user-10-off') || (validCoupons.length > 0 ? validCoupons[0] : null);
+        if (defaultCoupon) {
+            setSelectedCouponId(defaultCoupon.id);
+        }
     }
   }, [searchParams, validCoupons]);
   
@@ -189,7 +206,7 @@ function CouponPageContent() {
         <Tabs defaultValue="valid" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="valid">Valid ({validCoupons.length})</TabsTrigger>
-            <TabsTrigger value="invalid">Invalid ({invalidCoupons.length})</TabsTrigger>
+            <TabsTrigger value="invalid">Invalid ({allInvalidCoupons.length})</TabsTrigger>
           </TabsList>
           <TabsContent value="valid" className="mt-4 space-y-4">
             <form onSubmit={handleRedeemSubmit} className="flex gap-2">
@@ -222,7 +239,7 @@ function CouponPageContent() {
 
           </TabsContent>
           <TabsContent value="invalid" className="mt-4 space-y-4">
-            {invalidCoupons.map(coupon => (
+            {allInvalidCoupons.map(coupon => (
                 <InvalidCouponCard key={coupon.id} coupon={coupon} />
             ))}
           </TabsContent>
