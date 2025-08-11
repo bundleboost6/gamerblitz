@@ -197,7 +197,7 @@ function OrderPageContent() {
             <div>
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUpClick} disabled={isLoading || isVerifying}>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying}>
                 {(isLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
