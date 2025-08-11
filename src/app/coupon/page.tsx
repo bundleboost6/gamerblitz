@@ -136,7 +136,10 @@ function CouponPageContent() {
   useEffect(() => {
     const couponFromUrl = searchParams.get('coupon');
     if (couponFromUrl) {
-      setSelectedCouponId(couponFromUrl);
+      const isValid = validCoupons.some(c => c.id === couponFromUrl);
+      if (isValid) {
+          setSelectedCouponId(couponFromUrl);
+      }
     } else {
         const defaultCoupon = validCoupons.find(c => c.id === 'new-user-10-off') || (validCoupons.length > 0 ? validCoupons[0] : null);
         if (defaultCoupon) {

@@ -30,25 +30,36 @@ const GBLogo = () => (
     </div>
 )
 
+const getStoredLoginId = () => {
+    if (typeof window === 'undefined') return null;
+    return localStorage.getItem('loginId');
+}
 
 const Header = () => {
-    const [loginId, setLoginId] = useState<string | null>(null);
+    const [loginId, setLoginId] = useState<string | null>(getStoredLoginId());
     const [currency, setCurrency] = useState('INR');
     const router = useRouter();
 
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const storedLoginId = localStorage.getItem('loginId');
-            setLoginId(storedLoginId);
-        }
+        const handleStorageChange = () => {
+            setLoginId(getStoredLoginId());
+        };
+
+        window.addEventListener('storage', handleStorageChange);
+        // Also check on mount in case the value was set in another tab
+        setLoginId(getStoredLoginId());
+
+        return () => {
+            window.removeEventListener('storage', handleStorageChange);
+        };
     }, []);
 
     const handleLogout = () => {
-        if (typeof window !== 'undefined') {
-            localStorage.removeItem('loginId');
-            localStorage.removeItem('userProfile');
-        }
+        localStorage.removeItem('loginId');
+        localStorage.removeItem('userProfile');
         setLoginId(null);
+        // Dispatch a storage event to notify other tabs/components
+        window.dispatchEvent(new Event('storage'));
         router.push('/login');
     };
 

@@ -359,17 +359,9 @@ export default function Home() {
   const [loadingProductId, setLoadingProductId] = useState<number | null>(null);
 
   useEffect(() => {
-    // Check login status
-    if (typeof window !== 'undefined') {
-        const storedLoginId = localStorage.getItem('loginId');
-        setLoginId(storedLoginId);
+    const storedLoginId = localStorage.getItem('loginId');
+    setLoginId(storedLoginId);
 
-        const isNewUser = !localStorage.getItem('hasVisited');
-        if (isNewUser) {
-            // Logic for new users can go here if needed in the future
-        }
-    }
-      
     // Randomize comments on initial load
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
@@ -380,6 +372,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = ''; // This is required for Chrome
