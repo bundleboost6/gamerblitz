@@ -346,7 +346,7 @@ const ProductCardLoader = () => (
 
 export default function Home() {
   const router = useRouter();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
