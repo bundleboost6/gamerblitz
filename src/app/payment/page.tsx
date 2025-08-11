@@ -48,8 +48,7 @@ function PaymentPageContent() {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
   const [isPaying, setIsPaying] = useState(false);
-  const [isAlertOpen, setIsAlertOpen] = useState(false);
-
+  
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
@@ -86,12 +85,8 @@ function PaymentPageContent() {
     params.set('price', price);
     params.set('quantity', quantity);
     if (image) params.set('image', image);
-    // Use push to add to history, so back button works as expected
-    router.push(`/order?${params.toString()}`);
-  }
-
-  const handleBackButtonClick = () => {
-      setIsAlertOpen(true);
+    // Use replace to not add to history, so back button works as expected from order page
+    router.replace(`/order?${params.toString()}`);
   }
 
   const handlePayNow = () => {
@@ -147,26 +142,27 @@ function PaymentPageContent() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
-      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Your payment process will be canceled, but your order details will be saved.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
-            <AlertDialogCancel>No</AlertDialogCancel>
-            <Button variant="outline" onClick={goBackToOrderPage}>Change Player ID</Button>
-            <AlertDialogAction onClick={goBackToOrderPage}>Yes, Cancel</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" onClick={handleBackButtonClick} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
-            <ChevronLeft className="h-5 w-5" />
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
+                  <ChevronLeft className="h-5 w-5" />
+              </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Your payment process will be canceled, but your order details will be saved.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
+              <AlertDialogCancel>No</AlertDialogCancel>
+              <Button variant="outline" onClick={goBackToOrderPage}>Change Player ID</Button>
+              <AlertDialogAction onClick={goBackToOrderPage}>Yes, Cancel</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
         <div className="w-8"></div> 
       </header>
