@@ -9,12 +9,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ChevronLeft, Copy, Check } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-const GBLogo = () => (
-    <div className="h-10 w-10 flex items-center justify-center rounded-lg bg-primary text-primary-foreground">
-        <span className="font-bold text-lg tracking-tighter">GB</span>
-    </div>
-)
-
 function QRCodePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -98,9 +92,6 @@ function QRCodePageContent() {
                         className="rounded-lg border-4 border-primary p-1 bg-white"
                         data-ai-hint="qr code"
                     />
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-1 rounded-md">
-                         <GBLogo />
-                    </div>
                 </div>
 
                 <div>
