@@ -8,13 +8,9 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Check, ChevronLeft, Loader2 } from 'lucide-react';
-import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 
-const CouponCard = ({ selected, onSelect, coupon, total }: { selected: boolean, onSelect: () => void, coupon: any, total: number }) => {
-    const discountAmount = total * (coupon.discountPercentage / 100);
-    const finalDiscount = Math.min(discountAmount, coupon.maxDiscount);
-    
+const CouponCard = ({ selected, onSelect, coupon }: { selected: boolean, onSelect: () => void, coupon: any }) => {
     return (
         <Card 
             className={`relative border rounded-lg overflow-hidden cursor-pointer ${selected ? 'border-primary ring-2 ring-primary bg-primary/5' : 'border-border'}`}
@@ -55,20 +51,9 @@ function CouponPageContent() {
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const [redeemCode, setRedeemCode] = useState('');
-  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(null);
+  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(searchParams.get('coupon') || 'new-user-10-off');
   const [isRedeeming, setIsRedeeming] = useState(false);
   
-  const price = parseFloat(searchParams.get('price') || '0');
-  const quantity = parseInt(searchParams.get('quantity') || '1');
-  const total = price * quantity;
-  
-  useEffect(() => {
-    const couponFromParams = searchParams.get('coupon');
-    if(couponFromParams) {
-        setSelectedCouponId(couponFromParams);
-    }
-  }, [searchParams]);
-
   const handleConfirm = () => {
     const params = new URLSearchParams(searchParams.toString());
     const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
@@ -116,9 +101,6 @@ function CouponPageContent() {
       handleRedeem();
   }
 
-  const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
-  const discountAmount = selectedCoupon ? Math.min(total * (selectedCoupon.discountPercentage / 100), selectedCoupon.maxDiscount) : 0;
-
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
@@ -155,7 +137,6 @@ function CouponPageContent() {
                     coupon={coupon}
                     selected={selectedCouponId === coupon.id}
                     onSelect={() => handleSelectCoupon(coupon.id)}
-                    total={total}
                  />
             ))}
 
