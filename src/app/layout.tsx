@@ -15,22 +15,20 @@ export default function RootLayout({
 }>) {
   const { isLoading, setLoading } = usePageLoader();
   const pathname = usePathname();
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   useEffect(() => {
-    if (pathname === '/' && isInitialLoad) {
+    if (pathname === '/') {
       setLoading(false);
-      setIsInitialLoad(false);
       return;
     }
     
     setLoading(true);
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 500);
+    }, 300);
 
     return () => clearTimeout(timer);
-  }, [pathname, setLoading, isInitialLoad]);
+  }, [pathname, setLoading]);
 
 
   return (
