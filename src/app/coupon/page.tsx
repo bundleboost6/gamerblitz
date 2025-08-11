@@ -34,6 +34,22 @@ const CouponCard = ({ selected, onSelect, coupon }: { selected: boolean, onSelec
     )
 }
 
+const InvalidCouponCard = ({ coupon }: { coupon: any }) => {
+    return (
+        <Card className="relative border rounded-lg overflow-hidden bg-muted/30 opacity-60 cursor-not-allowed">
+            <div className="flex">
+                <div className="p-3 sm:p-4 flex-1">
+                    <h3 className="font-bold text-muted-foreground">{coupon.title}</h3>
+                    <p className="text-sm font-bold mt-3 text-muted-foreground">{coupon.name}</p>
+                    <hr className="my-2 border-dashed" />
+                    <p className="text-xs text-destructive font-semibold">{coupon.reason}</p>
+                </div>
+            </div>
+        </Card>
+    )
+}
+
+
 const coupons = [
     {
         id: 'new-user-10-off',
@@ -46,13 +62,56 @@ const coupons = [
     }
 ]
 
+const invalidCoupons = [
+    {
+        id: 'credit-card-offer',
+        title: '15% OFF',
+        name: 'Credit Card Exclusive Offer',
+        reason: 'Expired'
+    },
+    {
+        id: 'bitcoin-deal',
+        title: '₹200 OFF',
+        name: 'Bitcoin Payment Offer',
+        reason: 'Unavailable'
+    },
+    {
+        id: 'phonepe-wallet',
+        title: '5% Cashback',
+        name: 'PhonePe Wallet Cashback',
+        reason: 'Expired'
+    },
+    {
+        id: 'airtel-jio-wallet',
+        title: '₹50 OFF',
+        name: 'Airtel & Jio Wallet Offer',
+        reason: 'Unavailable'
+    },
+    {
+        id: 'international-promo',
+        title: '20% OFF',
+        name: 'International User Promo',
+        reason: 'Region-locked'
+    }
+]
+
+
 function CouponPageContent() {
   const router = useRouter();
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const [redeemCode, setRedeemCode] = useState('');
-  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(searchParams.get('coupon') || 'new-user-10-off');
+  const [selectedCouponId, setSelectedCouponId] = useState<string | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
+
+  useEffect(() => {
+    const couponFromUrl = searchParams.get('coupon');
+    if (couponFromUrl) {
+      setSelectedCouponId(couponFromUrl);
+    } else {
+      setSelectedCouponId('new-user-10-off');
+    }
+  }, [searchParams]);
   
   const handleConfirm = () => {
     const params = new URLSearchParams(searchParams.toString());
@@ -115,7 +174,7 @@ function CouponPageContent() {
         <Tabs defaultValue="valid" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="valid">Valid ({coupons.length})</TabsTrigger>
-            <TabsTrigger value="invalid" disabled>Invalid (0)</TabsTrigger>
+            <TabsTrigger value="invalid">Invalid ({invalidCoupons.length})</TabsTrigger>
           </TabsList>
           <TabsContent value="valid" className="mt-4 space-y-4">
             <form onSubmit={handleRedeemSubmit} className="flex gap-2">
@@ -140,6 +199,11 @@ function CouponPageContent() {
                  />
             ))}
 
+          </TabsContent>
+          <TabsContent value="invalid" className="mt-4 space-y-4">
+            {invalidCoupons.map(coupon => (
+                <InvalidCouponCard key={coupon.id} coupon={coupon} />
+            ))}
           </TabsContent>
         </Tabs>
       </main>
