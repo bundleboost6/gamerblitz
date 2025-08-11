@@ -14,6 +14,35 @@ const GBLogo = () => (
     </div>
 )
 
+const IndiaFlagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="24" height="16">
+        <rect width="900" height="600" fill="#f93"/>
+        <rect width="900" height="400" fill="#fff"/>
+        <rect width="900" height="200" fill="#128807"/>
+        <g transform="translate(450 300)">
+            <circle r="90" fill="#008"/>
+            <circle r="70" fill="#fff"/>
+            <circle r="3.5" fill="#008"/>
+            <g id="d">
+                <g id="c">
+                    <g id="b">
+                        <g id="a" fill="#008">
+                            <circle r="9" transform="rotate(7.5) translate(0 -90)"/>
+                            <path d="m0 90v-5l-1.5-1z"/>
+                        </g>
+                        <use href="#a" transform="scale(-1 1)"/>
+                    </g>
+                    <use href="#b" transform="rotate(15)"/>
+                </g>
+                <use href="#c" transform="rotate(30)"/>
+                <use href="#c" transform="rotate(60)"/>
+            </g>
+            <use href="#d" transform="rotate(120)"/>
+            <use href="#d" transform="rotate(-120)"/>
+        </g>
+    </svg>
+)
+
 const LaurelWreath = (props: React.SVGProps<SVGSVGElement>) => (
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" {...props}>
         <path d="M50 90 C20 70, 20 30, 50 10" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
@@ -90,7 +119,8 @@ export default function LoginPage() {
     }, 1000);
   };
 
-  const isEmail = loginId.includes('@');
+  const isEmail = loginId.includes('@') || !/^\d*$/.test(loginId);
+  const isPhone = /^\d+$/.test(loginId);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body relative overflow-hidden">
@@ -115,12 +145,19 @@ export default function LoginPage() {
             <div className="space-y-4">
                 <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        {isEmail ? <Mail className="h-4 w-4 text-muted-foreground" /> : <Phone className="h-4 w-4 text-muted-foreground" />}
+                        {isEmail && !isPhone ? <Mail className="h-4 w-4 text-muted-foreground" /> : <Phone className="h-4 w-4 text-muted-foreground" />}
                     </div>
+                     {isPhone && (
+                        <div className="absolute inset-y-0 left-10 flex items-center gap-1.5 text-sm">
+                           <IndiaFlagIcon />
+                           <span>+91</span>
+                           <div className="h-4 w-px bg-border"></div>
+                        </div>
+                    )}
                     <Input
                         type="text"
                         placeholder="Enter email or phone number"
-                        className="pl-10 text-sm"
+                        className={`text-sm ${isEmail && !isPhone ? 'pl-10' : isPhone ? 'pl-[92px]' : 'pl-10'}`}
                         value={loginId}
                         onChange={(e) => setLoginId(e.target.value)}
                         required
