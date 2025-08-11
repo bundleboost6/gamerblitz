@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ChevronLeft, Copy, Check } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 function QRCodePageContent() {
@@ -14,7 +14,6 @@ function QRCodePageContent() {
   const searchParams = useSearchParams();
   const { toast } = useToast();
   const [timeLeft, setTimeLeft] = useState(300); // 5 minutes in seconds
-  const [copied, setCopied] = useState(false);
 
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
@@ -46,16 +45,6 @@ function QRCodePageContent() {
     const remainingSeconds = seconds % 60;
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
-  
-  const handleCopy = () => {
-    navigator.clipboard.writeText(upiId);
-    setCopied(true);
-    toast({
-        title: "Copied!",
-        description: "UPI ID copied to clipboard."
-    });
-    setTimeout(() => setCopied(false), 2000);
-  }
 
   const upiData = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${totalAmount}&cu=INR`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}`;
@@ -92,16 +81,6 @@ function QRCodePageContent() {
                         className="rounded-lg border-4 border-primary p-1 bg-white"
                         data-ai-hint="qr code"
                     />
-                </div>
-
-                <div>
-                    <p className="text-sm text-muted-foreground">Or pay to UPI ID</p>
-                    <div className="flex items-center justify-center gap-2 mt-2">
-                        <span className="font-semibold text-destructive">{upiId}</span>
-                        <Button variant="ghost" size="icon" onClick={handleCopy} className="h-8 w-8">
-                            {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                        </Button>
-                    </div>
                 </div>
 
                  <div className="mt-6 text-sm text-muted-foreground">
