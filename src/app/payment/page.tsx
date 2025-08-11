@@ -13,6 +13,17 @@ import { Label } from "@/components/ui/label"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const DiamondIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -37,6 +48,7 @@ function PaymentPageContent() {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
   const [isPaying, setIsPaying] = useState(false);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
 
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -67,7 +79,7 @@ function PaymentPageContent() {
 
   const totalDiamonds = getTotalDiamonds(name);
   
-  const handleBackToOrder = () => {
+  const goBackToOrderPage = () => {
     const params = new URLSearchParams();
     if (id) params.set('id', id);
     params.set('name', name);
@@ -76,6 +88,10 @@ function PaymentPageContent() {
     if (image) params.set('image', image);
     // Use push to add to history, so back button works as expected
     router.push(`/order?${params.toString()}`);
+  }
+
+  const handleBackButtonClick = () => {
+      setIsAlertOpen(true);
   }
 
   const handlePayNow = () => {
@@ -131,8 +147,24 @@ function PaymentPageContent() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
+      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Your payment process will be canceled, but your order details will be saved.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
+            <AlertDialogCancel>No</AlertDialogCancel>
+            <Button variant="outline" onClick={goBackToOrderPage}>Change Player ID</Button>
+            <AlertDialogAction onClick={goBackToOrderPage}>Yes, Cancel</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" onClick={handleBackToOrder} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
+        <Button variant="ghost" size="icon" onClick={handleBackButtonClick} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
