@@ -84,19 +84,20 @@ function PaymentPageContent() {
   }, [router, searchParams]);
 
   useEffect(() => {
-    history.pushState(null, '', location.href);
-
     const handlePopState = (event: PopStateEvent) => {
+      // Re-push the state to "catch" the back button press
       history.pushState(null, '', location.href);
       setCancelDialogOpen(true);
     };
 
+    // Push an initial state to the history when the page loads
+    history.pushState(null, '', location.href);
     window.addEventListener('popstate', handlePopState);
-    
+
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, []);
+  }, []); // Empty dependency array ensures this runs only once on mount
 
   const handlePayNow = () => {
     if (!uid) {
@@ -149,11 +150,15 @@ function PaymentPageContent() {
   
   const handleEditPlayerId = () => {
       setCancelDialogOpen(false);
+      // We need to actually go back in history to get to the order page
+      history.back(); 
       goBackToOrderPage();
   }
 
   const handleCancelAndGoHome = () => {
       setCancelDialogOpen(false);
+      // We need to actually go back in history before navigating
+      history.back();
       router.push('/');
   }
   
@@ -412,5 +417,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
