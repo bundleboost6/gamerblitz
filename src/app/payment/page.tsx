@@ -157,7 +157,7 @@ function PaymentPageContent() {
                              <div className="flex items-center gap-2">
                                 {uid ? (
                                     <>
-                                        <span className="font-normal font-headline text-muted-foreground">{uid}</span>
+                                        <span className="font-normal font-headline text-muted-foreground" style={{fontWeight: 400}}>{uid}</span>
                                         <ShieldCheck className="h-4 w-4 text-green-500" />
                                     </>
                                 ) : (
@@ -178,7 +178,7 @@ function PaymentPageContent() {
                         <div>
                             {couponName ? (
                                 <>
-                                    <p className="font-bold text-sm">{couponName}</p>
+                                    <p className="font-bold text-sm">{couponDiscountPercentage}% OFF</p>
                                     <p className="text-xs text-muted-foreground">Maximum Deduction ₹{maxDiscount.toFixed(2)}</p>
                                 </>
                             ) : (
