@@ -20,7 +20,7 @@ export default function RootLayout({
     setLoading(true);
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 1000);
+    }, 500); // Reduced loading time for a quicker feel
 
     return () => clearTimeout(timer);
   }, [pathname, setLoading]);
@@ -37,9 +37,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         {isLoading && <PageLoader />}
-        <div className={isLoading ? 'opacity-0' : 'opacity-100 transition-opacity duration-300'}>
-          {children}
-        </div>
+        {children}
         <Toaster />
       </body>
     </html>
