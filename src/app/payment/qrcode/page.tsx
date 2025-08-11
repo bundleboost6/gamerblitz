@@ -27,6 +27,7 @@ function QRCodePageContent() {
   const platformFee = 5.00;
   const totalAmount = (parseFloat(price) * parseInt(quantity) + platformFee).toFixed(2);
   const upiId = '8085099453@hdfcbank';
+  const payeeName = 'GameBlitz';
 
   useEffect(() => {
     if (timeLeft === 0) {
@@ -62,6 +63,9 @@ function QRCodePageContent() {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  const upiData = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${totalAmount}&cu=INR`;
+  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}`;
+
   return (
     <div className="flex flex-col min-h-screen bg-background font-body relative overflow-hidden">
        <div className="absolute inset-0 z-0 flex items-center justify-center">
@@ -87,7 +91,7 @@ function QRCodePageContent() {
 
                 <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-6 flex items-center justify-center">
                    <Image
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=upi://pay?pa=${upiId}&pn=GameBlitz&am=${totalAmount}&cu=INR`}
+                        src={qrCodeUrl}
                         alt="UPI QR Code"
                         width={256}
                         height={256}
