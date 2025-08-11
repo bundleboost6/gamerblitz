@@ -330,11 +330,11 @@ const TrustpilotSection = () => (
 
 const ProductCardLoader = () => (
     <div className="absolute inset-0 bg-background/80 flex items-center justify-center z-20">
-        <div className="relative h-12 w-12">
-            <div className="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
-            <div className="absolute inset-0 border-t-4 border-t-primary rounded-full animate-spin"></div>
+        <div className="relative h-10 w-10">
+            <div className="absolute inset-0 border-2 border-primary/20 rounded-full"></div>
+            <div className="absolute inset-0 border-t-2 border-t-primary rounded-full animate-spin"></div>
             <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-lg font-headline font-bold text-primary/80">GB</span>
+                <span className="text-base font-headline font-bold text-primary/80">GB</span>
             </div>
        </div>
     </div>
@@ -666,5 +666,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
