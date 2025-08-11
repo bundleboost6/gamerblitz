@@ -63,7 +63,7 @@ function QRCodePageContent() {
     setTimeout(() => setCopied(false), 2000);
   }
 
-  const upiData = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${totalAmount}&cu=INR`;
+  const upiData = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${totalAmount}&cu=INR`;
   const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}`;
 
   return (
