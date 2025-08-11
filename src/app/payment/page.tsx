@@ -60,6 +60,16 @@ function PaymentPageContent() {
 
   const totalDiamonds = getTotalDiamonds(name);
   
+  const handleBackToOrder = () => {
+    const params = new URLSearchParams();
+    if (id) params.set('id', id);
+    params.set('name', name);
+    params.set('price', price);
+    params.set('quantity', quantity);
+    if (image) params.set('image', image);
+    router.push(`/order?${params.toString()}`);
+  }
+
   const handlePayNow = () => {
     if (!uid) {
         toast({
@@ -107,7 +117,7 @@ function PaymentPageContent() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
+        <Button variant="ghost" size="icon" onClick={handleBackToOrder} className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
