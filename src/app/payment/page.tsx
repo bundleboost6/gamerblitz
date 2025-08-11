@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
@@ -48,6 +48,7 @@ function PaymentPageContent() {
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
   const [isPaying, setIsPaying] = useState(false);
+  const [isCancelDialogOpen, setCancelDialogOpen] = useState(false);
   
   const name = searchParams.get('name') || 'Product';
   const price = searchParams.get('price') || '0';
@@ -78,16 +79,22 @@ function PaymentPageContent() {
 
   const totalDiamonds = getTotalDiamonds(name);
   
-  const goBackToOrderPage = () => {
-    const params = new URLSearchParams();
-    if (id) params.set('id', id);
-    params.set('name', name);
-    params.set('price', price);
-    params.set('quantity', quantity);
-    if (image) params.set('image', image);
-    // Use replace to not add to history, so back button works as expected from order page
+  const goBackToOrderPage = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
     router.replace(`/order?${params.toString()}`);
-  }
+  }, [router, searchParams]);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      event.preventDefault();
+      setCancelDialogOpen(true);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
 
   const handlePayNow = () => {
     if (!uid) {
@@ -137,18 +144,21 @@ function PaymentPageContent() {
 
   const handleCouponClick = () => {
       const params = new URLSearchParams(searchParams.toString());
-      router.replace(`/coupon?${params.toString()}`);
+      router.push(`/coupon?${params.toString()}`);
+  }
+  
+  const handleDialogClose = (open: boolean) => {
+    if (!open) {
+      // If the user closes the dialog (e.g., by clicking "No" or pressing Esc),
+      // we need to push the state again to "catch" the next back navigation.
+      history.pushState(null, '', location.href);
+    }
+    setCancelDialogOpen(open);
   }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
-      <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground">
-                  <ChevronLeft className="h-5 w-5" />
-              </Button>
-          </AlertDialogTrigger>
+       <AlertDialog open={isCancelDialogOpen} onOpenChange={handleDialogClose}>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Are you sure you want to go back?</AlertDialogTitle>
@@ -157,12 +167,17 @@ function PaymentPageContent() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
-              <AlertDialogCancel>No</AlertDialogCancel>
-              <Button variant="outline" onClick={goBackToOrderPage}>Change Player ID</Button>
-              <AlertDialogAction onClick={goBackToOrderPage}>Yes, Cancel</AlertDialogAction>
+              <AlertDialogCancel onClick={() => setCancelDialogOpen(false)}>No</AlertDialogCancel>
+              <Button variant="outline" onClick={() => { setCancelDialogOpen(false); goBackToOrderPage(); }}>Change Player ID</Button>
+              <AlertDialogAction onClick={() => { setCancelDialogOpen(false); goBackToOrderPage(); }}>Yes, Cancel</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+
+      <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
+        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground" onClick={() => setCancelDialogOpen(true)}>
+            <ChevronLeft className="h-5 w-5" />
+        </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
         <div className="w-8"></div> 
       </header>
