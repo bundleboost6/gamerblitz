@@ -79,11 +79,11 @@ const Header = () => {
     };
 
   return (
-    <header className="bg-background border-b border-border font-body">
+    <header className="bg-black border-b border-border/20 font-body text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-14">
           <div className="flex items-center gap-2">
-            <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+            <Link href="/" className="flex items-center gap-2 text-white hover:text-primary transition-colors">
                 <GBLogo />
                 <div className="relative">
                     <span className="text-lg font-bold font-headline">GamerBlitz</span>
@@ -94,7 +94,7 @@ const Header = () => {
           <div className="hidden md:flex items-center gap-2">
              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                     <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                     <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
                         <Globe className="mr-1.5 h-4 w-4" />
                         {currency}
                         <ChevronDown className="ml-1 h-4 w-4" />
@@ -112,7 +112,7 @@ const Header = () => {
              {isClient && loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                         <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                         <Button variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
                             <User className="mr-1.5 h-4 w-4" />
                             {getDisplayName()}
                         </Button>
@@ -130,7 +130,7 @@ const Header = () => {
                     </DropdownMenuContent>
                  </DropdownMenu>
              ) : (
-                <Button asChild variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                <Button asChild variant="ghost" size="sm" className="text-white hover:bg-white/10 hover:text-white">
                   <Link href="/login">
                     <User className="mr-1.5 h-4 w-4" />
                     Account
@@ -141,7 +141,7 @@ const Header = () => {
           <div className="flex items-center gap-2 md:hidden">
              <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon">
+                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white">
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
