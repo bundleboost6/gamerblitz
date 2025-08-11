@@ -37,6 +37,7 @@ function PaymentPageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
+  const couponId = searchParams.get('coupon');
   const couponName = searchParams.get('couponName');
   const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
   const maxDiscount = parseFloat(searchParams.get('maxDiscount') || '0');
@@ -67,7 +68,8 @@ function PaymentPageContent() {
     params.set('price', price);
     params.set('quantity', quantity);
     if (image) params.set('image', image);
-    router.push(`/order?${params.toString()}`);
+    // Use replace to not add to history
+    router.replace(`/order?${params.toString()}`);
   }
 
   const handlePayNow = () => {
@@ -112,6 +114,11 @@ function PaymentPageContent() {
             setIsPaying(false);
         }, 2000);
     }
+  }
+
+  const handleCouponClick = () => {
+      const params = new URLSearchParams(searchParams.toString());
+      router.push(`/coupon?${params.toString()}`);
   }
 
   return (
@@ -171,12 +178,12 @@ function PaymentPageContent() {
         </Card>
 
         <Card className="shadow-sm">
-            <Link href={`/coupon?${searchParams.toString()}`}>
-                <CardContent className="p-4 flex justify-between items-center cursor-pointer hover:bg-accent/50">
+            <div onClick={handleCouponClick} className="cursor-pointer hover:bg-accent/50">
+                <CardContent className="p-4 flex justify-between items-center">
                     <div className="flex items-center gap-3">
                         <Tag className="h-6 w-6 text-muted-foreground" />
                         <div>
-                            {couponName ? (
+                            {couponId ? (
                                 <>
                                     <p className="font-bold text-sm">{couponDiscountPercentage}% OFF</p>
                                     <p className="text-xs text-muted-foreground">Maximum Deduction ₹{maxDiscount.toFixed(2)}</p>
@@ -187,7 +194,7 @@ function PaymentPageContent() {
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
-                        {couponName ? (
+                        {couponId ? (
                             <span className="font-semibold text-sm text-orange-500">-₹{discountAmount.toFixed(2)}</span>
                         ): (
                             <span className="text-xs text-muted-foreground">Apply coupon</span>
@@ -195,7 +202,7 @@ function PaymentPageContent() {
                         <ChevronRight className="h-5 w-5 text-muted-foreground" />
                     </div>
                 </CardContent>
-            </Link>
+            </div>
         </Card>
 
 

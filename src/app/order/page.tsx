@@ -98,7 +98,7 @@ function OrderPageContent() {
     params.set('uid', uid);
     if(image) params.set('image', image);
     
-    router.push(`/payment?${params.toString()}`);
+    router.replace(`/payment?${params.toString()}`);
   }
   
   const handleFormSubmit = (e: React.FormEvent) => {
@@ -115,7 +115,7 @@ function OrderPageContent() {
   return (
     <div className="min-h-screen bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
+        <Button variant="ghost" size="icon" onClick={() => router.replace('/')} className="h-8 w-8">
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Order Information</h1>
