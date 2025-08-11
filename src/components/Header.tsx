@@ -141,7 +141,7 @@ const Header = () => {
           <div className="flex items-center gap-2 md:hidden">
              <Sheet>
                 <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:text-white">
+                    <Button variant="ghost" size="icon" className="text-primary hover:bg-white/10">
                         <Menu className="h-6 w-6" />
                     </Button>
                 </SheetTrigger>
