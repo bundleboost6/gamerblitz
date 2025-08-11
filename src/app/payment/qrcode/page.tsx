@@ -142,11 +142,6 @@ function QRCodePageContent() {
                   </div>
 
                    <div className="mt-4 text-center">
-                        <p className="font-semibold text-muted-foreground">Merchant</p>
-                        <p className="font-bold text-lg">{payeeName}</p>
-                   </div>
-
-                   <div className="mt-4 text-center">
                       <p className="text-sm text-muted-foreground">Total Amount</p>
                       <p className="text-4xl font-bold font-headline text-destructive">₹{finalTotal}</p>
                   </div>
