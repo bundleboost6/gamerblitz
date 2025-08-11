@@ -67,12 +67,12 @@ function QRCodePageContent() {
         </header>
 
         <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 text-center">
-          <Card className="w-full max-w-sm p-6 sm:p-8 shadow-lg">
+          <Card className="w-full max-w-sm p-4 sm:p-6 shadow-lg">
             <CardContent className="p-0">
                 <p className="text-sm text-muted-foreground">Scan the QR code to complete payment</p>
                 <p className="text-3xl font-bold font-headline mt-1">₹{totalAmount}</p>
 
-                <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-6 flex items-center justify-center">
+                <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-4 flex items-center justify-center">
                    <Image
                         src={qrCodeUrl}
                         alt="UPI QR Code"
@@ -83,7 +83,7 @@ function QRCodePageContent() {
                     />
                 </div>
 
-                 <div className="mt-6 text-sm text-muted-foreground">
+                 <div className="mt-4 text-sm text-muted-foreground">
                     Time left: <span className="font-bold text-foreground">{formatTime(timeLeft)}</span>
                 </div>
             </CardContent>
