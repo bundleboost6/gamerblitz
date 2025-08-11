@@ -103,7 +103,7 @@ function PaymentPageContent() {
 
     } else if (paymentMethod === 'qrcode') {
         const params = new URLSearchParams(searchParams.toString());
-        router.push(`/payment/qrcode?${params.toString()}`);
+        router.replace(`/payment/qrcode?${params.toString()}`);
     } else {
         // Fallback for other methods
         setTimeout(() => {
@@ -185,7 +185,7 @@ function PaymentPageContent() {
                         <div>
                             {couponId ? (
                                 <>
-                                    <p className="font-bold text-sm">{couponDiscountPercentage}% OFF</p>
+                                    <p className="font-bold text-sm">{couponName || `${couponDiscountPercentage}% OFF`}</p>
                                     <p className="text-xs text-muted-foreground">Maximum Deduction ₹{maxDiscount.toFixed(2)}</p>
                                 </>
                             ) : (

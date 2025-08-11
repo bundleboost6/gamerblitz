@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -49,8 +49,7 @@ const InvalidCouponCard = ({ coupon }: { coupon: any }) => {
     )
 }
 
-
-const coupons = [
+const allCoupons = [
     {
         id: 'new-user-10-off',
         title: '10% OFF',
@@ -59,6 +58,15 @@ const coupons = [
         name: 'New User 10% OFF Coupon',
         expiresIn: 9,
         discountPercentage: 10,
+    },
+    {
+        id: '15-off-over-800',
+        title: '15% OFF',
+        maxDiscount: 200.00,
+        minOrder: 800.00,
+        name: '15% OFF for orders over ₹800',
+        expiresIn: 15,
+        discountPercentage: 15,
     }
 ]
 
@@ -104,18 +112,25 @@ function CouponPageContent() {
   const [selectedCouponId, setSelectedCouponId] = useState<string | null>(null);
   const [isRedeeming, setIsRedeeming] = useState(false);
 
+  const price = parseFloat(searchParams.get('price') || '0');
+  const quantity = parseInt(searchParams.get('quantity') || '1');
+  const total = price * quantity;
+
+  const validCoupons = useMemo(() => allCoupons.filter(c => total >= c.minOrder), [total]);
+
   useEffect(() => {
     const couponFromUrl = searchParams.get('coupon');
     if (couponFromUrl) {
       setSelectedCouponId(couponFromUrl);
-    } else {
-      setSelectedCouponId('new-user-10-off');
+    } else if (validCoupons.length > 0) {
+      const defaultCoupon = validCoupons.find(c => c.id === 'new-user-10-off') || validCoupons[0];
+      setSelectedCouponId(defaultCoupon.id);
     }
-  }, [searchParams]);
+  }, [searchParams, validCoupons]);
   
   const handleConfirm = () => {
     const params = new URLSearchParams(searchParams.toString());
-    const selectedCoupon = coupons.find(c => c.id === selectedCouponId);
+    const selectedCoupon = allCoupons.find(c => c.id === selectedCouponId);
 
     if (selectedCoupon) {
       params.set('coupon', selectedCoupon.id);
@@ -173,7 +188,7 @@ function CouponPageContent() {
       <main className="p-4 sm:p-6 space-y-4 pb-28 max-w-2xl mx-auto">
         <Tabs defaultValue="valid" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="valid">Valid ({coupons.length})</TabsTrigger>
+            <TabsTrigger value="valid">Valid ({validCoupons.length})</TabsTrigger>
             <TabsTrigger value="invalid">Invalid ({invalidCoupons.length})</TabsTrigger>
           </TabsList>
           <TabsContent value="valid" className="mt-4 space-y-4">
@@ -190,14 +205,20 @@ function CouponPageContent() {
                 </Button>
             </form>
             
-            {coupons.map(coupon => (
-                 <CouponCard 
-                    key={coupon.id}
-                    coupon={coupon}
-                    selected={selectedCouponId === coupon.id}
-                    onSelect={() => handleSelectCoupon(coupon.id)}
-                 />
-            ))}
+            {validCoupons.length > 0 ? (
+                validCoupons.map(coupon => (
+                     <CouponCard 
+                        key={coupon.id}
+                        coupon={coupon}
+                        selected={selectedCouponId === coupon.id}
+                        onSelect={() => handleSelectCoupon(coupon.id)}
+                     />
+                ))
+            ) : (
+                <div className="text-center text-muted-foreground py-10">
+                    No valid coupons available for this order amount.
+                </div>
+            )}
 
           </TabsContent>
           <TabsContent value="invalid" className="mt-4 space-y-4">
