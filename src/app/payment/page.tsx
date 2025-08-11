@@ -13,26 +13,6 @@ import { Label } from "@/components/ui/label"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-
-const DiamondIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M2 7L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M22 7L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 22V12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M7 4.5L17 9.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
 
 const BitcoinIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -77,29 +57,6 @@ function PaymentPageContent() {
 
   const totalDiamonds = getTotalDiamonds(name);
   
-  const goBackToOrderPage = useCallback(() => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('uid'); // Remove uid so it's not pre-filled if user wants to change it
-    router.replace(`/order?${params.toString()}`);
-  }, [router, searchParams]);
-
-
-  useEffect(() => {
-    const handlePopState = (event: PopStateEvent) => {
-        // Intercept the back navigation and redirect to the order page
-        goBackToOrderPage();
-    };
-    
-    // Add the event listener when the component mounts
-    window.addEventListener('popstate', handlePopState);
-
-    // Clean up the event listener when the component unmounts
-    return () => {
-        window.removeEventListener('popstate', handlePopState);
-    };
-  }, [goBackToOrderPage]);
-
-
   const handlePayNow = () => {
     if (!uid) {
         toast({
@@ -152,7 +109,7 @@ function PaymentPageContent() {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground" onClick={goBackToOrderPage}>
+        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground" onClick={() => router.back()}>
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
