@@ -22,7 +22,6 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
 const DiamondIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -85,12 +84,20 @@ function PaymentPageContent() {
   }, [router, searchParams]);
 
   useEffect(() => {
+    // Push a state to the history stack when the component mounts.
+    // This allows us to intercept the back button.
+    history.pushState(null, '', location.href);
+
     const handlePopState = (event: PopStateEvent) => {
-      event.preventDefault();
+      // When the user clicks back, this event is triggered.
+      // We push the state again to "catch" the back button,
+      // and then we show our dialog.
+      history.pushState(null, '', location.href);
       setCancelDialogOpen(true);
     };
 
     window.addEventListener('popstate', handlePopState);
+    
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
@@ -146,14 +153,16 @@ function PaymentPageContent() {
       const params = new URLSearchParams(searchParams.toString());
       router.push(`/coupon?${params.toString()}`);
   }
+
+  const handleConfirmCancel = () => {
+      setCancelDialogOpen(false);
+      goBackToOrderPage();
+  }
   
   const handleDialogClose = (open: boolean) => {
     if (!open) {
-      // If the user closes the dialog (e.g., by clicking "No" or pressing Esc),
-      // we need to push the state again to "catch" the next back navigation.
-      history.pushState(null, '', location.href);
+      setCancelDialogOpen(false);
     }
-    setCancelDialogOpen(open);
   }
 
   return (
@@ -167,9 +176,9 @@ function PaymentPageContent() {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter className="flex-col-reverse sm:flex-row gap-2 sm:gap-0">
-              <AlertDialogCancel onClick={() => setCancelDialogOpen(false)}>No</AlertDialogCancel>
-              <Button variant="outline" onClick={() => { setCancelDialogOpen(false); goBackToOrderPage(); }}>Change Player ID</Button>
-              <AlertDialogAction onClick={() => { setCancelDialogOpen(false); goBackToOrderPage(); }}>Yes, Cancel</AlertDialogAction>
+              <AlertDialogCancel>No</AlertDialogCancel>
+              <Button variant="outline" onClick={handleConfirmCancel}>Change Player ID</Button>
+              <AlertDialogAction onClick={handleConfirmCancel}>Yes, Cancel</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
