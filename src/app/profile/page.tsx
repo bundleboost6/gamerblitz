@@ -28,9 +28,10 @@ export default function ProfilePage() {
         address: ''
     });
     const [isLoading, setIsLoading] = useState(false);
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
-        // Fetch loginId and profile from localStorage
+        setIsClient(true);
         const loginId = localStorage.getItem('loginId');
         
         if (!loginId) {
@@ -77,6 +78,7 @@ export default function ProfilePage() {
     };
     
     const isLoginIdField = (field: 'email' | 'phone') => {
+        if (!isClient) return true; // Disable on server and initial client render
         const loginId = localStorage.getItem('loginId') || '';
         if (field === 'email') return loginId.includes('@');
         if (field === 'phone') return /^\d+$/.test(loginId);
@@ -130,7 +132,7 @@ export default function ProfilePage() {
                     </CardContent>
                 </Card>
 
-                <Button onClick={handleSave} className="w-full font-bold" disabled={isLoading}>
+                <Button onClick={handleSave} className="w-full font-bold" disabled={isLoading || !isClient}>
                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Save Changes
                 </Button>
