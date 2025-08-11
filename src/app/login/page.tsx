@@ -148,10 +148,9 @@ export default function LoginPage() {
                         {isEmail && !isPhone ? <Mail className="h-4 w-4 text-muted-foreground" /> : <Phone className="h-4 w-4 text-muted-foreground" />}
                     </div>
                      {isPhone && (
-                        <div className="absolute inset-y-0 left-10 flex items-center gap-1.5 text-sm">
+                        <div className="absolute inset-y-0 left-10 flex items-center gap-2 text-sm">
                            <IndiaFlagIcon />
-                           <span>+91</span>
-                           <div className="h-4 w-px bg-border"></div>
+                           <span className="font-semibold">+91</span>
                         </div>
                     )}
                     <Input
