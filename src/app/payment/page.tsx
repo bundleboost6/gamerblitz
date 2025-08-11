@@ -74,8 +74,8 @@ function PaymentPageContent() {
     params.set('price', price);
     params.set('quantity', quantity);
     if (image) params.set('image', image);
-    // Use replace to not add to history
-    router.replace(`/order?${params.toString()}`);
+    // Use push to add to history, so back button works as expected
+    router.push(`/order?${params.toString()}`);
   }
 
   const handlePayNow = () => {
@@ -362,5 +362,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
