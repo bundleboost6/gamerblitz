@@ -124,11 +124,6 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-background p-4 font-body relative overflow-hidden">
-      <div className="absolute inset-0 z-0 flex items-center justify-center">
-        <span className="text-9xl font-extrabold text-gray-500/10 dark:text-gray-500/5 -rotate-45 select-none whitespace-nowrap font-headline">
-            GamerBlitz
-        </span>
-      </div>
       <div className="relative z-10 w-full max-w-sm p-4">
       <Button variant="ghost" size="icon" onClick={() => router.back()} className="absolute top-0 right-0 h-12 w-12">
         <X className="h-7 w-7" />

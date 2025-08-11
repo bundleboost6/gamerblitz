@@ -27,6 +27,7 @@ type Product = {
   price: number;
   originalPrice?: number;
   dataAiHint?: string;
+  objectFit?: 'cover' | 'contain';
 };
 
 type Review = {
@@ -145,14 +146,14 @@ const sampleComments = [
 const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/https%3A%2F%2Fimages.prismic.io%2Frivalryglhf%2FZo0YzB5LeNNTw7xf_FreeFireDiamonds.jpg%3Fauto%3Dformat%2Ccompress?width=900";
 
 const products: Product[] = [
-    { id: 1, name: "100 Diamond + 100 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00 },
-    { id: 2, name: "310 Diamond + 310 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00 },
-    { id: 3, name: "520 Diamond + 520 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00 },
-    { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00 },
-    { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
-    { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
-    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00 },
-    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00 },
+    { id: 1, name: "100 Diamond + 100 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00, objectFit: 'cover' },
+    { id: 2, name: "310 Diamond + 310 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00, objectFit: 'cover' },
+    { id: 3, name: "520 Diamond + 520 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00, objectFit: 'cover' },
+    { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00, objectFit: 'cover' },
+    { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00, objectFit: 'cover' },
+    { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00, objectFit: 'cover' },
+    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00, objectFit: 'contain' },
+    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00, objectFit: 'contain' },
 ];
 
 const avatarColors = [
@@ -533,7 +534,7 @@ export default function Home() {
                   {loadingProductId === product.id && <ProductCardLoader />}
                   <CardContent className="p-0 relative">
                     <div className="relative h-24 sm:h-28">
-                      <Image src={product.image} alt={product.name} layout="fill" className={product.name.toLowerCase().includes('membership') ? 'object-contain' : 'object-cover'} data-ai-hint={product.dataAiHint} />
+                       <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-3">

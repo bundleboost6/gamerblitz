@@ -141,9 +141,8 @@ function CouponPageContent() {
           setSelectedCouponId(couponFromUrl);
       }
     } else {
-        const defaultCoupon = validCoupons.find(c => c.id === 'new-user-10-off') || (validCoupons.length > 0 ? validCoupons[0] : null);
-        if (defaultCoupon) {
-            setSelectedCouponId(defaultCoupon.id);
+        if (validCoupons.length > 0) {
+            setSelectedCouponId(validCoupons[0].id);
         }
     }
   }, [searchParams, validCoupons]);
