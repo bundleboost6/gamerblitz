@@ -65,4 +65,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  .disable-select {
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* IE 10+ */
+    user-select: none;
+  }
+  .disable-select img {
+    pointer-events: none;
+  }
 }
