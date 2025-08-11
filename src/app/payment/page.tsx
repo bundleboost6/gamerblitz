@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check } from 'lucide-react';
+import { IndianRupee, ChevronRight, X, ChevronLeft, QrCode, Tag, Edit, Save, ShieldCheck, Loader2, Check, CreditCard } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
@@ -183,6 +183,18 @@ function PaymentPageContent() {
                         </div>
                         <RadioGroupItem value="qrcode" id="qrcode" />
                     </Label>
+                    <Label htmlFor="card" className="flex items-center justify-between p-3 border rounded-lg cursor-not-allowed opacity-50">
+                        <div className="flex items-center gap-3">
+                            <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
+                                <CreditCard className="h-5 w-5 text-muted-foreground" />
+                            </div>
+                            <div>
+                                <p className="font-bold text-sm text-muted-foreground">Credit & Debit Card</p>
+                                <p className="text-xs text-muted-foreground">Not available in India</p>
+                            </div>
+                        </div>
+                        <RadioGroupItem value="card" id="card" disabled />
+                    </Label>
                 </RadioGroup>
             </CardContent>
         </Card>
@@ -265,3 +277,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
