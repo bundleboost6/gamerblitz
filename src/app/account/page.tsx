@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, User, Mail, Phone, Home as HomeIcon, Edit } from 'lucide-react';
+import { ChevronLeft, User, Mail, Phone, Home as HomeIcon } from 'lucide-react';
 
 type UserProfile = {
     name: string;
@@ -60,9 +60,7 @@ export default function AccountPage() {
                     <ChevronLeft className="h-5 w-5" />
                 </Button>
                 <h1 className="text-lg font-bold text-center flex-1 font-headline">My Account</h1>
-                <Button variant="ghost" size="icon" onClick={() => router.push('/profile')} className="h-8 w-8">
-                    <Edit className="h-5 w-5" />
-                </Button>
+                <div className="w-8"></div>
             </header>
 
             <main className="p-4 sm:p-6 max-w-2xl mx-auto space-y-6">
