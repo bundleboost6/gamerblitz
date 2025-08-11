@@ -88,6 +88,7 @@ function PaymentPageContent() {
         return;
     }
     setIsPaying(true);
+    const params = new URLSearchParams(searchParams.toString());
 
     if (paymentMethod === 'upi') {
         const upiId = '8085099453@hdfcbank';
@@ -108,8 +109,9 @@ function PaymentPageContent() {
         }, 3000);
 
     } else if (paymentMethod === 'qrcode') {
-        const params = new URLSearchParams(searchParams.toString());
         router.replace(`/payment/qrcode?${params.toString()}`);
+    } else if (paymentMethod === 'card') {
+        router.replace(`/payment/card?${params.toString()}`);
     } else {
         // Fallback for other methods
         setTimeout(() => {
@@ -242,17 +244,17 @@ function PaymentPageContent() {
                         </div>
                         <RadioGroupItem value="qrcode" id="qrcode" />
                     </Label>
-                    <Label htmlFor="card" className="flex items-center justify-between p-3 border rounded-lg cursor-not-allowed opacity-50">
+                     <Label htmlFor="card" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'card' ? 'border-primary ring-1 ring-primary' : ''}`}>
                         <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
                                 <CreditCard className="h-5 w-5 text-muted-foreground" />
                             </div>
                             <div>
-                                <p className="font-bold text-sm text-muted-foreground">Credit & Debit Card</p>
-                                <p className="text-xs text-muted-foreground">Not available in India</p>
+                                <p className="font-bold text-sm">Credit & Debit Card</p>
+                                 <p className="text-xs text-muted-foreground">VISA, MasterCard, and more</p>
                             </div>
                         </div>
-                        <RadioGroupItem value="card" id="card" disabled />
+                        <RadioGroupItem value="card" id="card" />
                     </Label>
                     <Label htmlFor="bitcoin" className="flex items-center justify-between p-3 border rounded-lg cursor-not-allowed opacity-50">
                         <div className="flex items-center gap-3">
