@@ -63,7 +63,10 @@ function CouponPageContent() {
   const total = price * quantity;
   
   useEffect(() => {
-    setSelectedCouponId(searchParams.get('coupon'));
+    const couponFromParams = searchParams.get('coupon');
+    if(couponFromParams) {
+        setSelectedCouponId(couponFromParams);
+    }
   }, [searchParams]);
 
   const handleConfirm = () => {
@@ -81,7 +84,7 @@ function CouponPageContent() {
         params.delete('couponName');
         params.delete('maxDiscount');
     }
-    router.push(`/payment?${params.toString()}`);
+    router.replace(`/payment?${params.toString()}`);
   };
 
   const handleSelectCoupon = (couponId: string) => {
