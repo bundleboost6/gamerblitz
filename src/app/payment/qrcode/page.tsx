@@ -59,6 +59,19 @@ function QRCodePageContent() {
     return () => clearInterval(timer);
   }, [router, toast]);
 
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      // Modern browsers show a generic message and don't use this text.
+      e.returnValue = 'Are you sure you want to leave? Your payment session will be lost.';
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
