@@ -5,7 +5,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, Loader2, CreditCard, User, Calendar, Lock } from 'lucide-react';
+import { ChevronLeft, Loader2, CreditCard, User, Calendar, Lock, ShieldCheck } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -13,6 +13,7 @@ import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import Link from 'next/link';
 
 const cardSchema = z.object({
   cardNumber: z.string().regex(/^\d{16}$/, "Card number must be 16 digits."),
@@ -184,6 +185,19 @@ function CardPaymentPageContent() {
             </Form>
           </CardContent>
         </Card>
+        
+        <Card className="bg-transparent shadow-none border-none">
+            <CardContent className="p-0 text-xs text-muted-foreground text-center space-y-2">
+                <div className="flex items-center justify-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-green-500" />
+                    <p className="font-semibold text-sm text-foreground">100% Secure Payments</p>
+                </div>
+                <p>
+                    All transactions are secured and encrypted. By completing this purchase, you agree to our <Link href="/terms-of-service" className="underline hover:text-primary">Terms of Service</Link> and <Link href="/privacy-policy" className="underline hover:text-primary">Privacy Policy</Link>.
+                </p>
+            </CardContent>
+        </Card>
+
       </main>
        <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
             <div className="max-w-md mx-auto flex justify-between items-center">
@@ -206,5 +220,3 @@ export default function CardPaymentPage() {
         </Suspense>
     )
 }
-
-    
