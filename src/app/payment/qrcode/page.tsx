@@ -122,7 +122,7 @@ function QRCodePageContent() {
             </CardContent>
           </Card>
            <p className="text-xs text-muted-foreground mt-4 text-center px-4">
-              Do not refresh and close this page
+              Payment will be confirmed automatically after transaction. Do not refresh or close this page.
           </p>
         </main>
       </div>
