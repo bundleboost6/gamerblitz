@@ -161,9 +161,10 @@ function PaymentPageContent() {
                 </RadioGroup>
 
                 {paymentMethod === 'qrcode' && (
-                    <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-100 dark:bg-gray-800 mt-4">
+                    <div className="flex flex-col items-center justify-center p-4 border rounded-lg bg-gray-100 dark:bg-gray-800 mt-4 text-center">
                         <Image src="https://placehold.co/200x200.png" alt="QR Code" width={128} height={128} data-ai-hint="qr code" className="rounded-md"/>
-                        <p className="mt-3 text-xs text-muted-foreground">Scan the QR code to pay</p>
+                        <p className="mt-3 text-xs text-muted-foreground">Scan the QR code to pay or use the UPI ID below.</p>
+                        <p className="mt-2 text-sm font-semibold text-foreground">8085099453@hdfcbank</p>
                     </div>
                 )}
             </CardContent>
