@@ -76,6 +76,29 @@ function PaymentPageContent() {
   }
 
   const totalDiamonds = getTotalDiamonds(name);
+  
+  const goBackToOrderPage = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete('uid'); // Remove uid so it's not pre-filled if user wants to change it
+    router.replace(`/order?${params.toString()}`);
+  }, [router, searchParams]);
+
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+        // Intercept the back navigation and redirect to the order page
+        goBackToOrderPage();
+    };
+    
+    // Add the event listener when the component mounts
+    window.addEventListener('popstate', handlePopState);
+
+    // Clean up the event listener when the component unmounts
+    return () => {
+        window.removeEventListener('popstate', handlePopState);
+    };
+  }, [goBackToOrderPage]);
+
 
   const handlePayNow = () => {
     if (!uid) {
@@ -126,16 +149,10 @@ function PaymentPageContent() {
       router.push(`/coupon?${params.toString()}`);
   }
 
-  const handleBackToOrder = () => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete('uid'); 
-    router.replace(`/order?${params.toString()}`);
-  }
-
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground" onClick={handleBackToOrder}>
+        <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-accent hover:text-accent-foreground" onClick={goBackToOrderPage}>
             <ChevronLeft className="h-5 w-5" />
         </Button>
         <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
