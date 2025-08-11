@@ -30,24 +30,21 @@ const GBLogo = () => (
     </div>
 )
 
-const getStoredLoginId = () => {
-    if (typeof window === 'undefined') return null;
-    return localStorage.getItem('loginId');
-}
-
 const Header = () => {
-    const [loginId, setLoginId] = useState<string | null>(getStoredLoginId());
+    const [loginId, setLoginId] = useState<string | null>(null);
     const [currency, setCurrency] = useState('INR');
+    const [isClient, setIsClient] = useState(false);
     const router = useRouter();
 
     useEffect(() => {
+        setIsClient(true);
         const handleStorageChange = () => {
-            setLoginId(getStoredLoginId());
+            setLoginId(localStorage.getItem('loginId'));
         };
 
+        handleStorageChange(); // Initial check
+
         window.addEventListener('storage', handleStorageChange);
-        // Also check on mount in case the value was set in another tab
-        setLoginId(getStoredLoginId());
 
         return () => {
             window.removeEventListener('storage', handleStorageChange);
@@ -67,7 +64,7 @@ const Header = () => {
         if (!loginId) return "Account";
         if (loginId === "Guest") return "Guest";
 
-        if (typeof window !== 'undefined') {
+        if (isClient) {
             const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
             if (userProfile.name) return userProfile.name;
         }
@@ -112,7 +109,7 @@ const Header = () => {
                 </DropdownMenuContent>
              </DropdownMenu>
 
-             {loginId ? (
+             {isClient && loginId ? (
                  <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                          <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
@@ -137,12 +134,12 @@ const Header = () => {
                     </DropdownMenuContent>
                  </DropdownMenu>
              ) : (
-                <Link href="/login">
-                  <Button variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                <Button asChild variant="ghost" size="sm" className="text-foreground hover:bg-accent hover:text-accent-foreground">
+                  <Link href="/login">
                     <User className="mr-1.5 h-4 w-4" />
                     Account
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
              )}
           </div>
           <div className="flex items-center gap-2 md:hidden">
@@ -165,7 +162,7 @@ const Header = () => {
                         </SheetTitle>
                     </SheetHeader>
                     <nav className="mt-8 flex flex-col space-y-2">
-                        {loginId ? (
+                        {isClient && loginId ? (
                             <>
                                 <Link href="/account" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">My Account</Link>
                                 <Link href="/profile" className="text-muted-foreground hover:text-primary hover:underline p-2 rounded-md transition-colors">Edit Profile</Link>
