@@ -56,8 +56,8 @@ export default function AccountPage() {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
             <header className="flex items-center p-4 border-b border-border sticky top-0 bg-background z-10 h-14">
-                <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-8 w-8">
-                    <ChevronLeft className="h-5 w-5" />
+                <Button variant="default" size="icon" onClick={() => router.back()} className="h-8 w-8 rounded-full bg-primary hover:bg-primary/90">
+                    <ChevronLeft className="h-5 w-5 text-black" />
                 </Button>
                 <h1 className="text-lg font-bold text-center flex-1 font-headline">My Account</h1>
                 <div className="w-8"></div>

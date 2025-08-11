@@ -90,8 +90,8 @@ function QRCodePageContent() {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-black font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-          <Button variant="ghost" size="icon" onClick={() => setIsAlertOpen(true)} className="h-8 w-8">
-              <ChevronLeft className="h-5 w-5" />
+          <Button variant="default" size="icon" onClick={() => setIsAlertOpen(true)} className="h-8 w-8 rounded-full bg-primary hover:bg-primary/90">
+              <ChevronLeft className="h-5 w-5 text-black" />
           </Button>
           <h1 className="text-lg font-bold text-center flex-1 font-headline">Scan & Pay</h1>
           <div className="w-8"></div>
