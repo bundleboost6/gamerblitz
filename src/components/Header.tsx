@@ -23,6 +23,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Badge } from './ui/badge';
+import { cn } from '@/lib/utils';
 
 const GBLogo = () => (
     <div className="h-6 w-6 flex items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -30,7 +31,7 @@ const GBLogo = () => (
     </div>
 )
 
-const Header = () => {
+const Header = ({ sticky = false }: { sticky?: boolean }) => {
     const [loginId, setLoginId] = useState<string | null>(null);
     const [currency, setCurrency] = useState('INR');
     const [isClient, setIsClient] = useState(false);
@@ -79,7 +80,10 @@ const Header = () => {
     };
 
   return (
-    <header className="bg-black border-b border-border/20 font-body text-white">
+    <header className={cn(
+        "bg-black border-b border-border/20 font-body text-white",
+        sticky && "sticky top-0 z-50"
+    )}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-10">
           <div className="flex items-center gap-2">

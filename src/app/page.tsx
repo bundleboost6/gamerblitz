@@ -451,7 +451,7 @@ export default function Home() {
 
   return (
     <>
-      <Header />
+      <Header sticky />
        <InviteFriendsDialog open={isInviteDialogOpen} onOpenChange={setInviteDialogOpen} />
        <SecurityGuaranteeSheet open={isSecuritySheetOpen} onOpenChange={setSecuritySheetOpen} />
       <main className={`min-h-screen bg-background text-foreground font-body ${selectedProduct ? 'pb-32' : 'pb-6'}`}>
