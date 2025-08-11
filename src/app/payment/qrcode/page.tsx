@@ -26,17 +26,8 @@ function QRCodePageContent() {
   useEffect(() => {
     if (sessionExpired) return;
 
-    const getExpiry = () => {
-        const storedExpiry = localStorage.getItem('qrCodeExpiry');
-        if (storedExpiry) {
-            return parseInt(storedExpiry, 10);
-        }
-        const newExpiry = Date.now() + 5 * 60 * 1000;
-        localStorage.setItem('qrCodeExpiry', newExpiry.toString());
-        return newExpiry;
-    };
-
-    const expiryTime = getExpiry();
+    // Set a new expiry time on each component mount.
+    const expiryTime = Date.now() + 5 * 60 * 1000;
 
     const updateTimer = () => {
         const now = Date.now();
@@ -45,7 +36,6 @@ function QRCodePageContent() {
         if (remaining <= 0) {
             setTimeLeft(0);
             setSessionExpired(true);
-            localStorage.removeItem('qrCodeExpiry');
         } else {
             setTimeLeft(remaining);
         }
@@ -54,22 +44,10 @@ function QRCodePageContent() {
     updateTimer(); // Initial call
     const timer = setInterval(updateTimer, 1000);
 
+    // Cleanup interval on component unmount
     return () => clearInterval(timer);
-  }, [router, toast, sessionExpired]);
+  }, [sessionExpired]);
 
-  useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      // Modern browsers show a generic message and don't use this text.
-      e.returnValue = 'Are you sure you want to leave? Your payment session will be lost.';
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-    };
-  }, []);
 
   const formatTime = (seconds: number) => {
     const minutes = Math.floor(seconds / 60);
