@@ -44,7 +44,7 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
-  const [link] = useState('https://gamerblitz.store/top-up/free');
+  const [link] = useState('https://gamerblitz.store/');
   const shareText = "Check out this awesome site!";
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
