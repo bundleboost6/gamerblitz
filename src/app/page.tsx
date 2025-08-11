@@ -377,6 +377,19 @@ export default function Home() {
     setReviews(randomizedReviews);
   }, []);
 
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ''; // This is required for Chrome
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
   const handleProductSelect = (product: Product) => {
     if (loadingProductId !== null) return;
     setLoadingProductId(product.id);
@@ -666,7 +679,3 @@ export default function Home() {
     </>
   );
 }
-
-    
-
-    
