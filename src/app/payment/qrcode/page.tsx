@@ -58,33 +58,37 @@ function QRCodePageContent() {
   useEffect(() => {
     if (sessionExpired) return;
 
+    let timer: NodeJS.Timeout;
+    const expiryTimeStr = sessionStorage.getItem('qrExpiryTime');
+    let expiryTime = expiryTimeStr ? parseInt(expiryTimeStr, 10) : 0;
+
+    if (!expiryTime || expiryTime < Date.now()) {
+        expiryTime = Date.now() + 5 * 60 * 1000;
+        sessionStorage.setItem('qrExpiryTime', expiryTime.toString());
+    }
+
     const updateTimer = () => {
-        const expiryTime = JSON.parse(localStorage.getItem('qrExpiryTime') || '0');
         const now = Date.now();
         const remaining = Math.round((expiryTime - now) / 1000);
 
         if (remaining <= 0) {
             setTimeLeft(0);
             setSessionExpired(true);
-            localStorage.removeItem('qrExpiryTime');
+            sessionStorage.removeItem('qrExpiryTime');
+            clearInterval(timer);
         } else {
             setTimeLeft(remaining);
         }
     };
     
-    if (!localStorage.getItem('qrExpiryTime')) {
-        const newExpiryTime = Date.now() + 5 * 60 * 1000;
-        localStorage.setItem('qrExpiryTime', JSON.stringify(newExpiryTime));
-    }
-    
     updateTimer(); 
-    const timer = setInterval(updateTimer, 1000);
+    timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
   }, [sessionExpired]);
 
   const handleBack = () => {
-      localStorage.removeItem('qrExpiryTime');
+      sessionStorage.removeItem('qrExpiryTime');
       router.back();
   }
 
@@ -201,3 +205,5 @@ export default function QRCodePage() {
         </Suspense>
     )
 }
+
+    
