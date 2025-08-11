@@ -152,8 +152,8 @@ const products: Product[] = [
     { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00, objectFit: 'cover' },
     { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00, objectFit: 'cover' },
     { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00, objectFit: 'cover' },
-    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00, objectFit: 'contain' },
-    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00, objectFit: 'contain' },
+    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00, objectFit: 'cover' },
+    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00, objectFit: 'cover' },
 ];
 
 const avatarColors = [
