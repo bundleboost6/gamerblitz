@@ -8,6 +8,16 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChevronLeft, XCircle, Smartphone, ScanLine, IndianRupee } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 function QRCodePageContent() {
   const router = useRouter();
@@ -15,6 +25,7 @@ function QRCodePageContent() {
   const { toast } = useToast();
   const [timeLeft, setTimeLeft] = useState<number>(300);
   const [sessionExpired, setSessionExpired] = useState(false);
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
 
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
@@ -79,7 +90,7 @@ function QRCodePageContent() {
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-black font-body">
       <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
-          <Button variant="ghost" size="icon" onClick={handleBack} className="h-8 w-8">
+          <Button variant="ghost" size="icon" onClick={() => setIsAlertOpen(true)} className="h-8 w-8">
               <ChevronLeft className="h-5 w-5" />
           </Button>
           <h1 className="text-lg font-bold text-center flex-1 font-headline">Scan & Pay</h1>
@@ -92,7 +103,7 @@ function QRCodePageContent() {
               <XCircle className="h-20 w-20 mb-4" />
               <h2 className="text-2xl font-bold font-headline">Payment Expired</h2>
               <p className="mt-2 text-sm text-muted-foreground">Your payment session has expired.</p>
-              <Button onClick={handleBack} className="mt-6">
+              <Button onClick={() => router.back()} className="mt-6">
                   Try Again
               </Button>
             </div>
@@ -155,6 +166,21 @@ function QRCodePageContent() {
           </div>
         )}
       </main>
+
+       <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancel Transaction?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to cancel this payment? This action cannot be undone and your transaction will be cancelled.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>No</AlertDialogCancel>
+            <AlertDialogAction onClick={handleBack} className="bg-destructive hover:bg-destructive/90 text-destructive-foreground">Yes, Cancel</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
