@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import Link from 'next/link';
-import { ChevronLeft, User, Loader2, Gift, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, User, Loader2, Gift, CheckCircle2, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 
@@ -190,6 +190,18 @@ function OrderPageContent() {
           )}
           
         </form>
+        <div className="text-xs text-muted-foreground space-y-2 mt-4 p-3 bg-card rounded-lg border">
+            <h4 className="font-bold text-sm text-foreground mb-2 flex items-center gap-2">
+                <Info className="h-4 w-4" />
+                Additional Information
+            </h4>
+            <p>1. Please make sure you enter the correct Player ID. We are not responsible for any issues arising from incorrect ID.</p>
+            <p>2. This service is only available for the India server.</p>
+            <p>3. After successful payment, the top-up will be credited to your account. You can log in to the game to check.</p>
+            <Link href="/how-to-recharge" className="text-primary hover:underline">
+                How to find my Player ID?
+            </Link>
+        </div>
       </main>
 
       <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
