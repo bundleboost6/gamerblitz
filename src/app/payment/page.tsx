@@ -45,17 +45,25 @@ function PaymentPageContent() {
   
   const finalTotal = (total - discountAmount + platformFee);
   
-  const getTotalDiamonds = (productName: string) => {
+  const getProductDetail = (productName: string) => {
+    const lowerCaseName = productName.toLowerCase();
+    if (lowerCaseName.includes('monthly membership')) {
+      return "30 Days Validity";
+    }
+    if (lowerCaseName.includes('weekly membership')) {
+      return "7 Days Validity";
+    }
+
     const parts = productName.split(' ');
     const baseDiamonds = parseInt(parts[0], 10) || 0;
     const bonusDiamonds = parseInt(parts[3], 10) || 0;
     if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
-      return (baseDiamonds + bonusDiamonds).toLocaleString();
+      return `${(baseDiamonds + bonusDiamonds).toLocaleString()} total diamonds`;
     }
     return null;
   }
 
-  const totalDiamonds = getTotalDiamonds(name);
+  const productDetailText = getProductDetail(name);
   
   const handlePayNow = () => {
     if (!uid) {
@@ -123,9 +131,9 @@ function PaymentPageContent() {
                     {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" />}
                     <div className="flex-1">
                         <h2 className="font-bold text-base font-headline">{name}</h2>
-                         {totalDiamonds && (
+                         {productDetailText && (
                             <div className="flex items-center gap-1.5 text-sm font-bold text-destructive font-headline mt-1">
-                                <span>{totalDiamonds} total diamonds</span>
+                                <span>{productDetailText}</span>
                             </div>
                         )}
                         <div className="flex justify-between items-center mt-1">
@@ -170,7 +178,7 @@ function PaymentPageContent() {
                         <div>
                             {couponId ? (
                                 <div>
-                                    <p className="font-bold text-sm">{couponName || `${couponDiscountPercentage}% OFF`}</p>
+                                    <p className="font-bold text-sm leading-tight">{couponName || `${couponDiscountPercentage}% OFF`}</p>
                                     <p className="text-xs text-orange-500">Discount Applied!</p>
                                 </div>
                             ) : (

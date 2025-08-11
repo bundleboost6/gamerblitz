@@ -64,17 +64,25 @@ function OrderPageContent() {
 
   const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
 
-  const getTotalDiamonds = (productName: string) => {
+  const getProductDetail = (productName: string) => {
+    const lowerCaseName = productName.toLowerCase();
+    if (lowerCaseName.includes('monthly membership')) {
+      return "30 Days Validity";
+    }
+    if (lowerCaseName.includes('weekly membership')) {
+      return "7 Days Validity";
+    }
+
     const parts = productName.split(' ');
     const baseDiamonds = parseInt(parts[0], 10) || 0;
     const bonusDiamonds = parseInt(parts[3], 10) || 0;
     if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
-      return (baseDiamonds + bonusDiamonds).toLocaleString();
+      return `${(baseDiamonds + bonusDiamonds).toLocaleString()} total diamonds`;
     }
     return null;
   }
 
-  const totalDiamonds = getTotalDiamonds(name);
+  const productDetailText = getProductDetail(name);
 
   const handleTopUp = () => {
     if (!uid) {
@@ -128,10 +136,10 @@ function OrderPageContent() {
                  {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
                 <div>
                     <h2 className="font-bold text-base font-headline">{name}</h2>
-                    {totalDiamonds && (
+                    {productDetailText && (
                         <div className="mt-2">
                            <div className="flex items-center gap-1.5 text-base font-bold text-destructive font-headline">
-                                <span>{totalDiamonds} total diamonds</span>
+                                <span>{productDetailText}</span>
                             </div>
                         </div>
                     )}
@@ -189,7 +197,7 @@ function OrderPageContent() {
             <div>
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying}>
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUpClick} disabled={isLoading || isVerifying}>
                 {(isLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
