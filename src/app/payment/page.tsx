@@ -12,6 +12,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const DiamondIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -36,11 +37,15 @@ function PaymentPageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
+  const couponName = searchParams.get('couponName');
+  const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
   
   const total = (parseFloat(price) * parseInt(quantity));
   const platformFee = 5.00;
   
-  const finalTotal = (total + platformFee);
+  const discountAmount = total * (couponDiscountPercentage / 100);
+  
+  const finalTotal = (total - discountAmount + platformFee);
   
   const getTotalDiamonds = (productName: string) => {
     const parts = productName.split(' ');
@@ -155,6 +160,26 @@ function PaymentPageContent() {
         </Card>
 
         <Card className="shadow-sm">
+            <Link href={`/coupon?${searchParams.toString()}`}>
+                <CardContent className="p-4 flex justify-between items-center cursor-pointer hover:bg-accent/50">
+                    <div className="flex items-center gap-3">
+                        <Tag className="h-5 w-5 text-primary" />
+                        <div>
+                            <p className="font-bold text-sm">Coupon</p>
+                            {couponName ? (
+                                <p className="text-xs text-orange-500 font-semibold">{couponName}</p>
+                            ) : (
+                                <p className="text-xs text-muted-foreground">Apply coupon for discounts</p>
+                            )}
+                        </div>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                </CardContent>
+            </Link>
+        </Card>
+
+
+        <Card className="shadow-sm">
             <CardHeader className="p-4">
                 <CardTitle className="text-base font-headline">Payment Method</CardTitle>
             </CardHeader>
@@ -209,6 +234,12 @@ function PaymentPageContent() {
                     <span className="text-muted-foreground">Price</span>
                     <span className="font-headline">₹{total.toFixed(2)}</span>
                 </div>
+                 {discountAmount > 0 && (
+                    <div className="flex justify-between text-green-600">
+                        <span className="text-muted-foreground">Discount</span>
+                        <span className="font-headline">-₹{discountAmount.toFixed(2)}</span>
+                    </div>
+                )}
                 <div className="flex justify-between">
                      <span className="text-muted-foreground">Platform Fee</span>
                     <span className="font-headline">+₹{platformFee.toFixed(2)}</span>
@@ -248,6 +279,12 @@ function PaymentPageContent() {
                                 <p className="text-muted-foreground">Price</p>
                                 <p className="font-headline">₹{total.toFixed(2)}</p>
                             </div>
+                             {discountAmount > 0 && (
+                                <div className="flex justify-between items-center text-green-600">
+                                    <p className="text-muted-foreground">Discount</p>
+                                    <p className="font-headline">-₹{discountAmount.toFixed(2)}</p>
+                                </div>
+                            )}
                             <div className="flex justify-between items-center border-b pb-3">
                                  <p className="text-muted-foreground">Platform Fee</p>
                                 <p className="font-headline">+₹{platformFee.toFixed(2)}</p>
@@ -278,3 +315,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
