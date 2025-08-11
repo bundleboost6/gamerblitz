@@ -155,12 +155,8 @@ function CouponPageContent() {
       </main>
 
       <div className="fixed bottom-0 left-0 right-0 bg-background border-t p-2.5 sm:p-4 z-50">
-        <div className="max-w-2xl mx-auto flex justify-between items-center">
-            <div>
-                <span className="text-sm">Discount Amount</span>
-                <p className="font-bold text-lg text-orange-500 font-headline">₹{discountAmount.toFixed(2)}</p>
-            </div>
-            <Button onClick={handleConfirm} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8">
+        <div className="max-w-2xl mx-auto">
+            <Button onClick={handleConfirm} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8">
                 Confirm
             </Button>
         </div>
