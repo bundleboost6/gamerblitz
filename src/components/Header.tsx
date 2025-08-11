@@ -25,8 +25,8 @@ import {
 import { Badge } from './ui/badge';
 
 const GBLogo = () => (
-    <div className="h-7 w-7 flex items-center justify-center rounded-lg bg-primary text-primary-foreground">
-        <span className="font-bold text-sm tracking-tighter">GB</span>
+    <div className="h-6 w-6 flex items-center justify-center rounded-md bg-primary text-primary-foreground">
+        <span className="font-bold text-xs tracking-tighter">GB</span>
     </div>
 )
 
@@ -81,12 +81,12 @@ const Header = () => {
   return (
     <header className="bg-black border-b border-border/20 font-body text-white">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-12">
+        <div className="flex items-center justify-between h-10">
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2 text-white hover:text-primary transition-colors">
                 <GBLogo />
                 <div className="relative">
-                    <span className="text-base font-bold font-headline">GamerBlitz</span>
+                    <span className="text-sm font-bold font-headline">GamerBlitz</span>
                     <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                 </div>
             </Link>
@@ -151,7 +151,7 @@ const Header = () => {
                              <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                                 <GBLogo />
                                 <div className="relative">
-                                    <span className="text-lg font-bold font-headline">GamerBlitz</span>
+                                    <span className="text-sm font-bold font-headline">GamerBlitz</span>
                                     <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                                 </div>
                             </Link>
