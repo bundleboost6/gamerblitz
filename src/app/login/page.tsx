@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,10 +41,18 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isGuestLoading, setIsGuestLoading] = useState(false);
 
+  const redirectToDestination = () => {
+    const redirectUrl = localStorage.getItem('redirectAfterLogin');
+    if (redirectUrl) {
+      localStorage.removeItem('redirectAfterLogin');
+      router.push(redirectUrl);
+    } else {
+      router.push('/');
+    }
+  };
+
   const handleContinue = () => {
     setIsLoading(true);
-    // In a real app, this would involve authentication logic.
-    // For this prototype, we'll use localStorage.
     setTimeout(() => {
         if (typeof window !== 'undefined') {
             const isNewUser = !localStorage.getItem('hasVisited');
@@ -54,7 +62,7 @@ export default function LoginPage() {
                 localStorage.setItem('coupon', 'new-user-10-off');
             }
         }
-        router.push('/');
+        redirectToDestination();
         setIsLoading(false);
     }, 1000);
   };
@@ -77,7 +85,7 @@ export default function LoginPage() {
                 localStorage.setItem('coupon', 'new-user-10-off');
             }
         }
-        router.push('/');
+        redirectToDestination();
         setIsGuestLoading(false);
     }, 1000);
   };

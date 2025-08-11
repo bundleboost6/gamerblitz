@@ -404,7 +404,15 @@ export default function Home() {
   const handleTopUpClick = () => {
     if (!selectedProduct) return;
     setIsTopUpLoading(true);
-    router.push(generateOrderUrl());
+
+    if (loginId) {
+        router.push(generateOrderUrl());
+    } else {
+        const orderUrl = generateOrderUrl();
+        // Save the intended destination to redirect after login
+        localStorage.setItem('redirectAfterLogin', orderUrl);
+        router.push('/login');
+    }
   };
 
   const generateOrderUrl = () => {
