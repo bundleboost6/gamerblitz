@@ -164,17 +164,26 @@ function PaymentPageContent() {
             <Link href={`/coupon?${searchParams.toString()}`}>
                 <CardContent className="p-4 flex justify-between items-center cursor-pointer hover:bg-accent/50">
                     <div className="flex items-center gap-3">
-                        <Tag className="h-5 w-5 text-primary" />
+                        <Tag className="h-6 w-6 text-muted-foreground" />
                         <div>
-                            <p className="font-bold text-sm">Coupon</p>
                             {couponName ? (
-                                <p className="text-xs text-orange-500 font-semibold">{couponName}</p>
+                                <>
+                                    <p className="font-bold text-sm">{couponDiscountPercentage}% OFF</p>
+                                    <p className="text-xs text-muted-foreground">Maximum Deduction ₹{maxDiscount.toFixed(2)}</p>
+                                </>
                             ) : (
-                                <p className="text-xs text-muted-foreground">Apply coupon for discounts</p>
+                                 <p className="font-semibold text-sm">Coupon</p>
                             )}
                         </div>
                     </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    <div className="flex items-center gap-2">
+                        {couponName ? (
+                            <span className="font-semibold text-sm text-orange-500">-₹{discountAmount.toFixed(2)}</span>
+                        ): (
+                            <span className="text-xs text-muted-foreground">Apply coupon</span>
+                        )}
+                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    </div>
                 </CardContent>
             </Link>
         </Card>
