@@ -45,9 +45,9 @@ export default function LoginPage() {
     const redirectUrl = localStorage.getItem('redirectAfterLogin');
     if (redirectUrl) {
       localStorage.removeItem('redirectAfterLogin');
-      router.push(redirectUrl);
+      router.replace(redirectUrl);
     } else {
-      router.push('/');
+      router.replace('/');
     }
   };
 
