@@ -10,7 +10,7 @@ const PageLoader = () => {
             <div className="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
             <div className="absolute inset-0 border-t-4 border-t-primary rounded-full animate-spin"></div>
             <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-xl font-headline font-light text-primary/80">gb</span>
+                <span className="text-xl font-headline font-bold text-primary/80">GB</span>
             </div>
        </div>
     </div>
