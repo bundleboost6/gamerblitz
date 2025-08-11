@@ -23,13 +23,13 @@ export default function TermsOfService() {
                 <div className="w-8"></div>
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
-              <p>Welcome to GameBlitz. These terms and conditions outline the rules and regulations for the use of GameBlitz's Website.</p>
+              <p>Welcome to GamerBlitz. These terms and conditions outline the rules and regulations for the use of GamerBlitz's Website.</p>
               
               <h2 className="text-base font-bold text-foreground font-headline pt-2">1. Introduction</h2>
-              <p>By accessing this website we assume you accept these terms and conditions. Do not continue to use GameBlitz if you do not agree to take all of the terms and conditions stated on this page.</p>
+              <p>By accessing this website we assume you accept these terms and conditions. Do not continue to use GamerBlitz if you do not agree to take all of the terms and conditions stated on this page.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">2. Intellectual Property Rights</h2>
-              <p>Other than the content you own, under these Terms, GameBlitz and/or its licensors own all the intellectual property rights and materials contained in this Website. You are granted limited license only for purposes of viewing the material contained on this Website.</p>
+              <p>Other than the content you own, under these Terms, GamerBlitz and/or its licensors own all the intellectual property rights and materials contained in this Website. You are granted limited license only for purposes of viewing the material contained on this Website.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">3. Restrictions</h2>
               <p>You are specifically restricted from all of the following:</p>
@@ -42,10 +42,10 @@ export default function TermsOfService() {
               </ul>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">4. Your Content</h2>
-              <p>In these Website Standard Terms and Conditions, “Your Content” shall mean any audio, video text, images or other material you choose to display on this Website. By displaying Your Content, you grant GameBlitz a non-exclusive, worldwide irrevocable, sub licensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.</p>
+              <p>In these Website Standard Terms and Conditions, “Your Content” shall mean any audio, video text, images or other material you choose to display on this Website. By displaying Your Content, you grant GamerBlitz a non-exclusive, worldwide irrevocable, sub licensable license to use, reproduce, adapt, publish, translate and distribute it in any and all media.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">5. No warranties</h2>
-              <p>This Website is provided “as is,” with all faults, and GameBlitz express no representations or warranties, of any kind related to this Website or the materials contained on this Website.</p>
+              <p>This Website is provided “as is,” with all faults, and GamerBlitz express no representations or warranties, of any kind related to this Website or the materials contained on this Website.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">6. Governing Law & Jurisdiction</h2>
               <p>These Terms will be governed by and interpreted in accordance with the laws of the State, and you submit to the non-exclusive jurisdiction of the state and federal courts located in for the resolution of any disputes.</p>

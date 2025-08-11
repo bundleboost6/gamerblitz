@@ -79,7 +79,7 @@ function PaymentPageContent() {
 
     if (paymentMethod === 'upi') {
         const upiId = '8085099453@hdfcbank';
-        const payeeName = 'GameBlitz';
+        const payeeName = 'GamerBlitz';
         const transactionNote = `Top-up for ${name}`;
         
         const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
@@ -178,8 +178,7 @@ function PaymentPageContent() {
                         <div>
                             {couponId ? (
                                 <div>
-                                    <p className="font-bold text-sm leading-tight">{couponName || `${couponDiscountPercentage}% OFF`}</p>
-                                    <p className="text-xs text-orange-500">Discount Applied!</p>
+                                    <p className="font-bold text-sm leading-tight flex items-center">{couponName || `${couponDiscountPercentage}% OFF`} <span className="text-xs text-orange-500 ml-2">Discount Applied!</span></p>
                                 </div>
                             ) : (
                                  <p className="font-semibold text-sm">Coupon</p>

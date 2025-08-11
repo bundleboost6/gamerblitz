@@ -78,7 +78,7 @@ const Header = () => {
             <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                 <GBLogo />
                 <div className="relative">
-                    <span className="text-lg font-bold font-headline">GameBlitz</span>
+                    <span className="text-lg font-bold font-headline">GamerBlitz</span>
                     <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                 </div>
             </Link>
@@ -147,7 +147,7 @@ const Header = () => {
                              <Link href="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
                                 <GBLogo />
                                 <div className="relative">
-                                    <span className="text-lg font-bold font-headline">GameBlitz</span>
+                                    <span className="text-lg font-bold font-headline">GamerBlitz</span>
                                     <Badge className="absolute -top-1.5 -right-7 text-[9px] px-1 py-0 scale-75 transform rotate-12">BETA</Badge>
                                 </div>
                             </Link>

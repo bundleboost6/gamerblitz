@@ -30,7 +30,7 @@ export const SecurityGuaranteeSheet = ({ open, onOpenChange }: { open: boolean, 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent side="bottom" className="rounded-t-2xl p-0 max-w-2xl mx-auto font-body">
-                <DialogTitle className="sr-only">GameBlitz Security Guarantee</DialogTitle>
+                <DialogTitle className="sr-only">GamerBlitz Security Guarantee</DialogTitle>
                 <div className="relative">
                     <div className="bg-teal-500 text-white p-6 rounded-t-2xl overflow-hidden">
                         <div className="absolute -right-12 -top-8 w-48 h-48 opacity-20">
@@ -39,7 +39,7 @@ export const SecurityGuaranteeSheet = ({ open, onOpenChange }: { open: boolean, 
                         <div className="relative z-10 flex items-center gap-3">
                             <GBLogo />
                             <div>
-                                <h3 className="text-xl font-bold font-headline">GameBlitz</h3>
+                                <h3 className="text-xl font-bold font-headline">GamerBlitz</h3>
                                 <p className="text-base font-semibold">Secure Your Data and Transactions</p>
                             </div>
                         </div>

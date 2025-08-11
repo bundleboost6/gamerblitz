@@ -27,7 +27,7 @@ function QRCodePageContent() {
   const finalTotal = (total - discountAmount + platformFee).toFixed(2);
 
   const upiId = '8085099453@hdfcbank';
-  const payeeName = 'GameBlitz';
+  const payeeName = 'GamerBlitz';
 
   useEffect(() => {
     if (sessionExpired) return;

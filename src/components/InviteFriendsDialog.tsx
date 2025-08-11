@@ -44,7 +44,7 @@ const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onOpenChange: (open: boolean) => void }) => {
-  const [link] = useState('https://gameblitz.store/top-up/free');
+  const [link] = useState('https://gamerblitz.store/top-up/free');
   const shareText = "Check out this awesome site!";
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -148,9 +148,9 @@ export const InviteFriendsDialog = ({ open, onOpenChange }: { open: boolean, onO
             <div className="space-y-2 text-xs text-muted-foreground">
                 <h4 className="font-bold text-sm text-foreground">Rules:</h4>
                 <ol className="list-decimal list-inside space-y-2">
-                    <li>After successfully inviting a friend to register on GameBlitz, both the inviter and the newly registered user can receive a 10% OFF Free Fire top-up coupon, with a maximum discount of ₹100.</li>
+                    <li>After successfully inviting a friend to register on GamerBlitz, both the inviter and the newly registered user can receive a 10% OFF Free Fire top-up coupon, with a maximum discount of ₹100.</li>
                     <li>For each new user invited to register, the inviter can receive a 10% OFF Free Fire top-up coupon, for up to 3 times.</li>
-                    <li>The new user invited needs to be a new GameBlitz user and that new user's Free Fire ID has not yet been recharged at GameBlitz.</li>
+                    <li>The new user invited needs to be a new GamerBlitz user and that new user's Free Fire ID has not yet been recharged at GamerBlitz.</li>
                 </ol>
             </div>
         </div>

@@ -73,7 +73,7 @@ const sampleComments = [
     'Player ID daala aur top-up ho gaya. Super fast!',
     'Double diamond offer ke liye thanks!',
     'Pehle vishwas nahi hua, lekin ab to fan ho gaya is app ka.',
-    'Bonus diamonds are real! Thanks GameBlitz.',
+    'Bonus diamonds are real! Thanks GamerBlitz.',
     'Sabse sasta diamond yahi milta hai.',
     'Youtube se aana safal raha. Double diamonds mile.',
     'Har baar yahi se top up karta hu. Best service.',
@@ -84,14 +84,14 @@ const sampleComments = [
     'Entered Player ID and top-up was done. Super fast!',
     'Thanks for the double diamond offer!',
     'At first I couldn\'t believe it, but now I\'m a fan of this app.',
-    'Bonus diamonds are real! Thanks GameBlitz.',
+    'Bonus diamonds are real! Thanks GamerBlitz.',
     'The cheapest diamonds are available here.',
     'Coming from Youtube was successful. Got double diamonds.',
     'I top up from here every time. Best service.',
     'Mujhe laga tha scam hoga, par ye to 100% real hai.',
     'Double diamond ka offer live hai, jaldi karo!',
-    'GameBlitz ne to dil jeet liya.',
-    'Ab se no more costly top-ups. Only GameBlitz!',
+    'GamerBlitz ne to dil jeet liya.',
+    'Ab se no more costly top-ups. Only GamerBlitz!',
     'Maine apne saare dosto ko iske baare me bata diya hai.',
     'Thank you, I received double diamonds.',
     'This is a very good app, I got bonus.',
@@ -116,8 +116,8 @@ const sampleComments = [
     'Bahut tezi se top up hota hai, super!',
     'I thought it might be a scam, but it\'s 100% real.',
     'The double diamond offer is live, hurry up!',
-    'GameBlitz has won my heart.',
-    'From now on, no more costly top-ups. Only GameBlitz!',
+    'GamerBlitz has won my heart.',
+    'From now on, no more costly top-ups. Only GamerBlitz!',
     'I have told all my friends about this.',
     'Dhanyavaad, mujhe double diamonds mile.',
     'Yeh bahut accha app hai, mujhe bonus mila.',
@@ -233,7 +233,7 @@ const InfoSection = () => (
             <p>Topping up Free Fire Diamonds allows you to access exclusive content, special characters, and unique weapon skins that are not available for free. It gives you a competitive edge and a more personalized gameplay experience.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on GameBlitz?</h3>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on GamerBlitz?</h3>
             <ol className="list-decimal list-inside space-y-1 pl-4">
                 <li>Select the amount of diamonds you want to purchase.</li>
                 <li>Enter your Player ID.</li>
@@ -535,7 +535,7 @@ export default function Home() {
                >
                   <div className="flex items-center gap-2">
                       <ShieldCheck className="h-5 w-5 text-teal-600 dark:text-teal-400" />
-                      <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">GameBlitz Security Guarantee</span>
+                      <span className="text-xs font-semibold text-teal-800 dark:text-teal-200">GamerBlitz Security Guarantee</span>
                   </div>
                   <ChevronRight className="h-4 w-4 text-teal-600 dark:text-teal-400" />
               </div>
@@ -554,7 +554,7 @@ export default function Home() {
                   {loadingProductId === product.id && <ProductCardLoader />}
                   <CardContent className="p-0 relative">
                     <div className="relative h-24 sm:h-28">
-                      <Image src={product.image} alt={product.name} layout="fill" className="object-cover" data-ai-hint={product.dataAiHint} />
+                      <Image src={product.image} alt={product.name} layout="fill" className={product.name.toLowerCase().includes('membership') ? 'object-contain' : 'object-cover'} data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1.5 right-1.5 bg-primary text-primary-foreground text-[10px] font-semibold border-primary backdrop-blur-sm">TOP UP</Badge>
                     </div>
                     <div className="p-3">

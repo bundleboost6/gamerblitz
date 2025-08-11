@@ -24,7 +24,7 @@ export default function Support() {
             </header>
           <div className="p-4 sm:p-6 space-y-4 text-sm text-muted-foreground">
               <p>If you have any questions or need assistance, please do not hesitate to contact our support team. We are available 24/7 to help you with any issues you may have.</p>
-              <p>You can reach us via email at <a href="mailto:support@gameblitz.store" className="text-primary hover:underline">support@gameblitz.store</a> or through our live chat feature on the website.</p>
+              <p>You can reach us via email at <a href="mailto:support@gamerblitz.store" className="text-primary hover:underline">support@gamerblitz.store</a> or through our live chat feature on the website.</p>
           </div>
         </div>
       </main>

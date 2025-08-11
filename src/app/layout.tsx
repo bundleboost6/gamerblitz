@@ -51,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <title>GameBlitz</title>
+        <title>GamerBlitz</title>
         <meta name="description" content="Your one-stop shop for game top-ups" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

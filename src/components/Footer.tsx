@@ -90,7 +90,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           <div className="col-span-2 md:col-span-1">
-            <h3 className="text-base font-bold font-headline">GameBlitz</h3>
+            <h3 className="text-base font-bold font-headline">GamerBlitz</h3>
             <p className="text-xs text-muted-foreground mt-2">
               Your one-stop shop for game top-ups. Fast, secure, and reliable service.
             </p>
@@ -162,7 +162,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-border text-center text-xs text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} GameBlitz. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} GamerBlitz. All rights reserved.</p>
         </div>
       </div>
     </footer>
