@@ -9,32 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChevronLeft, XCircle, Smartphone, ScanLine, IndianRupee } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-const GPayIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10.17 12.32h3.66v1.95h-3.66v-1.95Z" fill="#34a853"/>
-        <path d="M12 5.37c1.84 0 3.33.68 4.4 1.7l3.1-3.1C17.5.91 14.93 0 12 0 7.24 0 3.18 2.72 1.23 6.62l3.25 2.52C5.45 7.12 8.48 5.37 12 5.37Z" fill="#ea4335"/>
-        <path d="M5.45 9.14C4.83 10.45 4.5 12 4.5 13.6c0 1.6.33 3.15.95 4.46l-3.25 2.52C.8 18.52 0 16.16 0 13.6s.8-4.92 2.2-7.08l3.25 2.62Z" fill="#fbbc05"/>
-        <path d="M22.77 15.67c.75-1.4 1.16-3 1.16-4.67a12.87 12.87 0 0 0-.6-3.83l-3.3 2.58c.2.6.31 1.23.31 1.88s-.1 1.28-.3 1.88l3.73 2.82ZM12 18.23c-3.52 0-6.55-1.75-8.5-4.13l-3.24 2.52C2.72 21.28 6.76 24 12 24c2.93 0 5.5-1.09 7.46-2.8l-3.73-2.82c-.93.53-2.07.85-3.27.85Z" fill="#4285f4"/>
-    </svg>
-)
-
-const PhonePeIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4.64 12.35c.42.43 2.45 2.43 2.9.86.3-1.04.14-2.22 0-3.32-.2-.93-.82-1.28-1.57-1.12C4.1 8.94 4.22 11.92 4.64 12.35Z" fill="#fff"/>
-        <path d="M17.81 12.59c-.43-.43-2.45-2.43-2.9-.86-.3 1.04-.14 2.22 0 3.32.2.93.82 1.28 1.57 1.12 1.87-.37 1.75-3.35 1.33-3.58Z" fill="#fff"/>
-        <path d="M12 0a12 12 0 1 0 0 24A12 12 0 0 0 12 0Zm-2.8 15.11c-.13 1.43-1.3 2.14-2.6 1.86-1.3-.28-2.2-1.48-2.08-2.9.13-1.43 1.3-2.14 2.6-1.86 1.3.28 2.2 1.48 2.08 2.9Zm5.57.25c-.14 1.43-1.3 2.14-2.6 1.86-1.3-.28-2.2-1.48-2.08-2.9.13-1.43 1.3-2.14 2.6-1.86 1.3.28 2.21 1.48 2.08 2.9ZM11.1 7.23c.96.2 1.5.83 1.63 1.6.14.8-.08 2.37-.47 3.23-.38.86-1.2 1.28-2 .93-1-.42-1.1-1.63-1.2-2.58-.1-1 .3-2.07 1-2.4.4-.18.73-.1 1.12-.22a.93.93 0 0 0-.08.44Z" fill="#6739B7"/>
-    </svg>
-)
-
-const PaytmIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12.94 1.76h-4.3L3.11 11.41l5.52.01-3.23 9.07 10.02-9.08h-5.5l3-7.65Z" fill="#00baf2"/>
-        <path d="M15.34 1.76h-2.4l-1.62 4.14 3.7.01-1.1-4.15h1.42Z" fill="#0d2e6e"/>
-        <path d="M15.34 1.76h1.4l5.53 14.1-3.23.01-2.3-5.83h-5.5l-1.62 4.14h-2.4l5.52-12.46h2.5Z" fill="#0d2e6e"/>
-    </svg>
-)
-
-
 function QRCodePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -173,12 +147,6 @@ function QRCodePageContent() {
                         <p><span className="font-bold text-foreground">3.</span> Complete payment</p>
                     </div>
                 </div>
-            </div>
-
-            <div className="flex justify-center items-center gap-4">
-                <GPayIcon />
-                <PhonePeIcon />
-                <PaytmIcon />
             </div>
 
              <p className="text-xs text-muted-foreground mt-6 text-center px-4">
