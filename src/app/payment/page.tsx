@@ -55,22 +55,51 @@ function PaymentPageContent() {
   const totalDiamonds = getTotalDiamonds(name);
   
   const handlePayNow = () => {
-      if (!uid) {
-          toast({
-              title: "Error",
-              description: "Please enter your Player ID.",
-              variant: "destructive",
-          })
-          return;
-      }
-      setIsPaying(true);
-      setTimeout(() => {
+    if (!uid) {
         toast({
-            title: "Payment Processing",
-            description: "Your payment is being processed.",
+            title: "Error",
+            description: "Please enter your Player ID.",
+            variant: "destructive",
+        })
+        return;
+    }
+    setIsPaying(true);
+
+    if (paymentMethod === 'upi') {
+        const upiId = '8085099453@hdfcbank';
+        const payeeName = 'GameBlitz';
+        const transactionNote = `Top-up for ${name}`;
+        
+        const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
+        
+        window.location.href = upiUrl;
+
+        // Give user time to switch to UPI app
+        setTimeout(() => {
+            setIsPaying(false);
+            toast({
+                title: "Payment Initiated",
+                description: "Please complete the payment in your UPI app.",
+            });
+        }, 3000);
+
+    } else if (paymentMethod === 'qrcode') {
+        // For QR code, we just show a message, as user needs to scan manually
+        toast({
+            title: "Scan QR Code",
+            description: "Please scan the QR code to complete your payment.",
         });
         setIsPaying(false);
-      }, 2000);
+    } else {
+        // Fallback for other methods
+        setTimeout(() => {
+            toast({
+                title: "Payment Processing",
+                description: "Your payment is being processed.",
+            });
+            setIsPaying(false);
+        }, 2000);
+    }
   }
 
   return (
