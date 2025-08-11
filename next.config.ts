@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
         hostname: 'api.qrserver.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'staticg.sportskeeda.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

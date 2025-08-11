@@ -152,6 +152,7 @@ const products: Product[] = [
     { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00 },
     { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00 },
     { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://cdn1.codashop.com/S/content/common/images/denom-image/FF/monthly_pass.png", dataAiHint: "membership", price: 799.00 },
+    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/7a65a-16443780975727-1920.jpg?w=640", dataAiHint: "weekly membership", price: 199.00 },
 ];
 
 const avatarColors = [
