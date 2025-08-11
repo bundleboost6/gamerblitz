@@ -88,6 +88,9 @@ function QRCodePageContent() {
                 </div>
             </CardContent>
           </Card>
+           <p className="text-xs text-muted-foreground mt-4 text-center px-4">
+              Automatic payment after QR code send and pay. Do not close this page.
+          </p>
         </main>
       </div>
     </div>
