@@ -150,13 +150,13 @@ export default function LoginPage() {
                      {isPhone && (
                         <div className="absolute inset-y-0 left-10 flex items-center gap-2 text-sm">
                            <IndiaFlagIcon />
-                           <span className="font-semibold">+91</span>
+                           <span className="font-semibold mr-1">+91</span>
                         </div>
                     )}
                     <Input
                         type="text"
                         placeholder="Enter email or phone number"
-                        className={`text-sm ${isEmail && !isPhone ? 'pl-10' : isPhone ? 'pl-[92px]' : 'pl-10'}`}
+                        className={`text-sm ${isEmail && !isPhone ? 'pl-10' : isPhone ? 'pl-28' : 'pl-10'}`}
                         value={loginId}
                         onChange={(e) => setLoginId(e.target.value)}
                         required
