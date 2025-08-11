@@ -174,7 +174,7 @@ function PaymentPageContent() {
                      <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
                             <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
-                                <QrCode className="h-5 w-5 text-primary" />
+                                <QrCode className="h-5 w-5 text-red-600" />
                             </div>
                             <div>
                                 <p className="font-bold text-sm">QR Code</p>
@@ -277,5 +277,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
