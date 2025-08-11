@@ -109,9 +109,9 @@ function PaymentPageContent() {
         }, 3000);
 
     } else if (paymentMethod === 'qrcode') {
-        router.replace(`/payment/qrcode?${params.toString()}`);
+        router.push(`/payment/qrcode?${params.toString()}`);
     } else if (paymentMethod === 'card') {
-        router.replace(`/payment/card?${params.toString()}`);
+        router.push(`/payment/card?${params.toString()}`);
     } else {
         // Fallback for other methods
         setTimeout(() => {
@@ -362,3 +362,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    

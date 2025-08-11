@@ -62,8 +62,7 @@ function CardPaymentPageContent() {
   };
   
   const handleBackToPayment = () => {
-    const params = new URLSearchParams(searchParams.toString());
-    router.replace(`/payment?${params.toString()}`);
+    router.back();
   }
   
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -207,3 +206,5 @@ export default function CardPaymentPage() {
         </Suspense>
     )
 }
+
+    
