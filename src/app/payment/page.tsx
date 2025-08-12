@@ -47,18 +47,18 @@ function PaymentPageContent() {
   
   const getProductDetail = (productName: string) => {
     const lowerCaseName = productName.toLowerCase();
-    if (lowerCaseName.includes('monthly membership')) {
-      return "30 Days Validity";
+    if (lowerCaseName.includes('royale pass')) {
+      return "Includes Elite Pass rewards";
     }
-    if (lowerCaseName.includes('weekly membership')) {
-      return "7 Days Validity";
+    if (lowerCaseName.includes('elite pass plus')) {
+      return "Includes Elite Pass Plus rewards";
     }
 
     const parts = productName.split(' ');
-    const baseDiamonds = parseInt(parts[0], 10) || 0;
-    const bonusDiamonds = parseInt(parts[3], 10) || 0;
-    if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
-      return `${(baseDiamonds + bonusDiamonds).toLocaleString()} total diamonds`;
+    const baseUC = parseInt(parts[0], 10) || 0;
+    const bonusUC = parseInt(parts[2], 10) || 0;
+    if (!isNaN(baseUC)) {
+      return `${(baseUC + bonusUC).toLocaleString()} total UC`;
     }
     return null;
   }

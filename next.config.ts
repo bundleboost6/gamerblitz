@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
         hostname: 'staticg.sportskeeda.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'static.toiimg.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

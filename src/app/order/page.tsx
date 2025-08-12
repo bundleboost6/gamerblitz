@@ -66,18 +66,18 @@ function OrderPageContent() {
 
   const getProductDetail = (productName: string) => {
     const lowerCaseName = productName.toLowerCase();
-    if (lowerCaseName.includes('monthly membership')) {
-      return "30 Days Validity";
+    if (lowerCaseName.includes('royale pass')) {
+      return "Includes Elite Pass rewards";
     }
-    if (lowerCaseName.includes('weekly membership')) {
-      return "7 Days Validity";
+    if (lowerCaseName.includes('elite pass plus')) {
+      return "Includes Elite Pass Plus rewards";
     }
 
     const parts = productName.split(' ');
-    const baseDiamonds = parseInt(parts[0], 10) || 0;
-    const bonusDiamonds = parseInt(parts[3], 10) || 0;
-    if (!isNaN(baseDiamonds) && !isNaN(bonusDiamonds)) {
-      return `${(baseDiamonds + bonusDiamonds).toLocaleString()} total diamonds`;
+    const baseUC = parseInt(parts[0], 10) || 0;
+    const bonusUC = parseInt(parts[2], 10) || 0;
+    if (!isNaN(baseUC)) {
+      return `${(baseUC + bonusUC).toLocaleString()} total UC`;
     }
     return null;
   }
@@ -187,7 +187,7 @@ function OrderPageContent() {
           {isUidVerified && isFirstTimeUser && (
               <div className="mt-2 text-xs text-green-700 bg-green-100 dark:bg-green-900/20 dark:text-green-400 p-2 rounded-md flex items-center gap-2">
                 <Gift className="h-4 w-4 flex-shrink-0" />
-                <span>Congratulations! As a first-time user, you get double diamonds on this order!</span>
+                <span>Congratulations! As a first-time user, you get a bonus on this order!</span>
               </div>
           )}
           

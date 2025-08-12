@@ -50,13 +50,13 @@ type TrustpilotReview = {
 }
 
 const sampleComments = [
-    'Wow, double diamond mila mujhe!',
-    'Youtube se dekh ke aaya hu, double diamond mil gaya, vishwas nahi ho raha.',
-    'First time double diamond mila mujhe, bahut khush hu!',
-    'Yeh app best hai, mujhe double diamond diya.',
-    'Youtube wale bhaiya ne sahi kaha tha, diamond bonus milta hai!',
-    'Wow! Free Fire Max diamond itna sasta mein!',
-    'Youtube se dekh kar aaya hu diamond kharidne, aur mil bhi gaya.',
+    'Wow, double UC mila mujhe!',
+    'Youtube se dekh ke aaya hu, double UC mil gaya, vishwas nahi ho raha.',
+    'First time double UC mila mujhe, bahut khush hu!',
+    'Yeh app best hai, mujhe double UC diya.',
+    'Youtube wale bhaiya ne sahi kaha tha, UC bonus milta hai!',
+    'Wow! BGMI UC itna sasta mein!',
+    'Youtube se dekh kar aaya hu UC kharidne, aur mil bhi gaya.',
     'Bahut hi fast service hai. Turant top-up ho gaya.',
     'Great service, will use again for sure. Very reliable.',
     'Business ke liye itna sundar app, kamaal hai!',
@@ -64,118 +64,119 @@ const sampleComments = [
     'Thoda aur fast ho sakta tha, but overall good experience.',
     'Excellent experience! Bahut pasand aaya.',
     'Itna easy to use hai, koi bhi kar sakta hai.',
-    'Seconds me diamonds mil gaye! Amazing!',
+    'Seconds me UC mil gaye! Amazing!',
     'Reliable and trustworthy. Ab se yahin se top-up karunga.',
-    'Definitely will be back for more diamonds.',
+    'Definitely will be back for more UC.',
     'Sach me double offer milte hain yaha.',
     'Mera dost ne bataya tha iske bare me. Sahi me best hai.',
     'Customer support bhi bahut helpful hai.',
     'Itna sasta aur accha service, aur kya chahiye?',
     'Player ID daala aur top-up ho gaya. Super fast!',
-    'Double diamond offer ke liye thanks!',
+    'Double UC offer ke liye thanks!',
     'Pehle vishwas nahi hua, lekin ab to fan ho gaya is app ka.',
-    'Bonus diamonds are real! Thanks GamerBlitz.',
-    'Sabse sasta diamond yahi milta hai.',
-    'Youtube se aana safal raha. Double diamonds mile.',
+    'Bonus UC are real! Thanks GamerBlitz.',
+    'Sabse sasta UC yahi milta hai.',
+    'Youtube se aana safal raha. Double UC mile.',
     'Har baar yahi se top up karta hu. Best service.',
-    'Thank you for the double diamond offer!',
+    'Thank you for the double UC offer!',
     'My friend recommended this app, it\'s really the best.',
     'The customer support is also very helpful.',
     'Such a cheap and good service, what else do you need?',
     'Entered Player ID and top-up was done. Super fast!',
-    'Thanks for the double diamond offer!',
+    'Thanks for the double UC offer!',
     'At first I couldn\'t believe it, but now I\'m a fan of this app.',
-    'Bonus diamonds are real! Thanks GamerBlitz.',
-    'The cheapest diamonds are available here.',
-    'Coming from Youtube was successful. Got double diamonds.',
+    'Bonus UC are real! Thanks GamerBlitz.',
+    'The cheapest UC are available here.',
+    'Coming from Youtube was successful. Got double UC.',
     'I top up from here every time. Best service.',
     'Mujhe laga tha scam hoga, par ye to 100% real hai.',
-    'Double diamond ka offer live hai, jaldi karo!',
+    'Double UC ka offer live hai, jaldi karo!',
     'GamerBlitz ne to dil jeet liya.',
     'Ab se no more costly top-ups. Only GamerBlitz!',
     'Maine apne saare dosto ko iske baare me bata diya hai.',
-    'Thank you, I received double diamonds.',
+    'Thank you, I received double UC.',
     'This is a very good app, I got bonus.',
     'I came from YouTube, the service is very fast.',
     'I top-up from here always, it\'s very cheap.',
     'Yaha se top up karna bahut aasan hai.',
-    'Double diamond offer is the best offer.',
-    'Mujhe mere diamonds 1 minute me mil gaye.',
+    'Double UC offer is the best offer.',
+    'Mujhe mere UC 1 minute me mil gaye.',
     'Very happy with the service.',
-    'Top-up successful, and I got bonus diamonds!',
+    'Top-up successful, and I got bonus UC!',
     'Youtube video was right, this app is amazing.',
-    'Cheapest price for Free Fire diamonds.',
+    'Cheapest price for BGMI UC.',
     'I will tell my friends about this app.',
-    'Double diamond offer is not fake!',
-    'I love this app, got so many bonus diamonds.',
+    'Double UC offer is not fake!',
+    'I love this app, got so many bonus UC.',
     'Finally, a trusted app for top-ups.',
     'This app is a lifesaver for gamers.',
-    'Paisa vasool deal! Double diamonds rock!',
+    'Paisa vasool deal! Double UC rock!',
     'Youtube par video dekh kar hi install kiya tha.',
     'Mera top-up experience bahut accha tha.',
     'Bonus he bonus. Maza aa gaya.',
     'Bahut tezi se top up hota hai, super!',
     'I thought it might be a scam, but it\'s 100% real.',
-    'The double diamond offer is live, hurry up!',
+    'The double UC offer is live, hurry up!',
     'GamerBlitz has won my heart.',
     'From now on, no more costly top-ups. Only GamerBlitz!',
     'I have told all my friends about this.',
-    'Dhanyavaad, mujhe double diamonds mile.',
+    'Dhanyavaad, mujhe double UC mile.',
     'Yeh bahut accha app hai, mujhe bonus mila.',
     'Main YouTube se aaya hu, service bahut fast hai.',
     'Main hamesha yahin se top-up karta hu, bahut sasta hai.',
     'Topping up from here is very easy.',
-    'Double diamond offer sabse accha offer hai.',
-    'I got my diamonds in 1 minute.',
+    'Double UC offer sabse accha offer hai.',
+    'I got my UC in 1 minute.',
     'Service se bahut khush hu.',
-    'Top-up safal, aur mujhe bonus diamonds mile!',
+    'Top-up safal, aur mujhe bonus UC mile!',
     'YouTube video sahi thi, yeh app kamaal ka hai.',
-    'Free Fire diamonds ke liye sabse sasta daam.',
+    'BGMI UC ke liye sabse sasta daam.',
     'Main apne dosto ko is app ke baare me bataunga.',
-    'Double diamond offer jhoota nahi hai!',
-    'Mujhe yeh app pasand hai, itne saare bonus diamonds mile.',
+    'Double UC offer jhoota nahi hai!',
+    'Mujhe yeh app pasand hai, itne saare bonus UC mile.',
     'Aakhirkaar, top-ups ke liye ek bharosemand app.',
     'Yeh app gamers ke liye jeevan rakshak hai.',
-    'Paisa vasool deal! Double diamonds rock!',
+    'Paisa vasool deal! Double UC rock!',
     'Maine YouTube par video dekh kar hi install kiya tha.',
     'Mera top-up anubhav bahut accha tha.',
     'Bonus hi bonus. Maza aa gaya.',
     'Bahut tezi se top-up hota hai, super!',
 ];
 
-const newProductImage = "https://res.cloudinary.com/rivalry/image/fetch/q_50/https%3A%2F%2Fimages.prismic.io%2Frivalryglhf%2FZo0YzB5LeNNTw7xf_FreeFireDiamonds.jpg%3Fauto%3Dformat%2Ccompress?width=900";
+const newProductImage = "https://gamegyan.com/wp-content/uploads/2024/02/How-to-Get-Free-UC-in-BGMI.webp";
 
 const products: Product[] = [
-    { id: 1, name: "100 Diamond + 100 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gamer character", price: 80.00, objectFit: 'cover' },
-    { id: 2, name: "310 Diamond + 310 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "action game", price: 240.00, objectFit: 'cover' },
-    { id: 3, name: "520 Diamond + 520 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "battle royale", price: 400.00, objectFit: 'cover' },
-    { id: 4, name: "1060 Diamond + 1060 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "gaming currency", price: 800.00, objectFit: 'cover' },
-    { id: 5, name: "2180 Diamond + 2180 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "virtual items", price: 1600.00, objectFit: 'cover' },
-    { id: 6, name: "5600 Diamond + 5600 Bonus", seller: "Garena", image: newProductImage, dataAiHint: "online game", price: 4000.00, objectFit: 'cover' },
-    { id: 7, name: "Monthly Membership", seller: "Garena", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBZkkFQ9zKDTzMWWHhTK1eG488etpo2Zlf-0MfTEcORdOeqzZ0Ony4VOLO&s=10", dataAiHint: "membership", price: 799.00, objectFit: 'cover' },
-    { id: 8, name: "Weekly Membership", seller: "Garena", image: "https://staticg.sportskeeda.com/editor/2022/02/df9c7-16444666926088-1920.jpg?w=640", dataAiHint: "weekly membership", price: 159.00, objectFit: 'cover' },
+    { id: 1, name: "60 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gamer character", price: 75.00, objectFit: 'cover' },
+    { id: 2, name: "300 + 25 UC", seller: "Krafton", image: newProductImage, dataAiHint: "action game", price: 380.00, objectFit: 'cover' },
+    { id: 3, name: "600 + 60 UC", seller: "Krafton", image: newProductImage, dataAiHint: "battle royale", price: 750.00, objectFit: 'cover' },
+    { id: 4, name: "1500 + 300 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gaming currency", price: 1900.00, objectFit: 'cover' },
+    { id: 5, name: "3000 + 850 UC", seller: "Krafton", image: newProductImage, dataAiHint: "virtual items", price: 3800.00, objectFit: 'cover' },
+    { id: 6, name: "6000 + 2100 UC", seller: "Krafton", image: newProductImage, dataAiHint: "online game", price: 7500.00, objectFit: 'cover' },
+    { id: 7, name: "Royale Pass Pack", seller: "Krafton", image: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/search?q=bgmi+royale+pass", dataAiHint: "membership", price: 720.00, objectFit: 'cover' },
+    { id: 8, name: "Elite Pass Plus Pack", seller: "Krafton", image: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/search?q=bgmi+elite+pass+plus", dataAiHint: "weekly membership", price: 1920.00, objectFit: 'cover' },
 ];
+
 
 const avatarColors = [
     'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
 ]
 const initialReviews: Omit<Review, 'comment' | 'color'>[] = [
-  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 1274 },
-  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 520+52 Diamonds', rating: 5, helpfulCount: 976 },
-  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 625 Diamond', rating: 5, helpfulCount: 897 },
-  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1100 Diamond', rating: 4, helpfulCount: 750 },
-  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 650 },
-  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 550 },
-  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 550 Diamonds', rating: 4, helpfulCount: 450 },
-  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 150 Diamond', rating: 5, helpfulCount: 350 },
-  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 320 Diamonds', rating: 5, helpfulCount: 250 },
+  { id: 'U1067483594', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gamer avatar', date: 'Mar 20, 2025', purchase: 'Purchased 60 UC', rating: 5, helpfulCount: 1274 },
+  { id: 'U1068297336', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'profile picture', date: 'Mar 19, 2025', purchase: 'Purchased 325 UC', rating: 5, helpfulCount: 976 },
+  { id: 'U1068413014', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'gaming character', date: 'Mar 20, 2025', purchase: 'Purchased 660 UC', rating: 5, helpfulCount: 897 },
+  { id: 'U1068413015', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 21, 2025', purchase: 'Purchased 1800 UC', rating: 4, helpfulCount: 750 },
+  { id: 'U1068413016', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'user icon', date: 'Mar 22, 2025', purchase: 'Purchased 3850 UC', rating: 5, helpfulCount: 650 },
+  { id: 'U1068413017', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player one', date: 'Mar 23, 2025', purchase: 'Purchased 8100 UC', rating: 5, helpfulCount: 550 },
+  { id: 'U1068413018', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player two', date: 'Mar 24, 2025', purchase: 'Purchased 60 UC', rating: 4, helpfulCount: 450 },
+  { id: 'U1068413019', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player three', date: 'Mar 25, 2025', purchase: 'Purchased 325 UC', rating: 5, helpfulCount: 350 },
+  { id: 'U1068413020', avatar: 'https://placehold.co/40x40.png', dataAiHint: 'player four', date: 'Mar 26, 2025', purchase: 'Purchased 660 UC', rating: 5, helpfulCount: 250 },
 ];
 
 const trustpilotReviews: TrustpilotReview[] = [
     { title: "Really really cheap and reliable", content: "Really really cheap and reliable", author: "Aarav Sharma", time: "7 hours ago"},
-    { title: "Fast and easy", content: "The transaction was smooth and I got my diamonds instantly.", author: "Priya Patel", time: "1 day ago"},
+    { title: "Fast and easy", content: "The transaction was smooth and I got my UC instantly.", author: "Priya Patel", time: "1 day ago"},
     { title: "Excellent service", content: "I had an issue and customer support was very helpful.", author: "Rohan Kumar", time: "2 days ago"},
-    { title: "Great prices!", content: "Best prices for diamonds I could find on the web.", author: "Ananya Singh", time: "3 days ago"},
+    { title: "Great prices!", content: "Best prices for UC I could find on the web.", author: "Ananya Singh", time: "3 days ago"},
 ];
 
 
@@ -198,7 +199,7 @@ const TrustpilotStar = () => (
 const InfoSection = () => (
     <div className="mt-8 space-y-6 text-xs text-muted-foreground">
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">Free Fire Diamond Top-up Guidance</h3>
+            <h3 className="font-bold text-sm text-foreground mb-2">BGMI UC Top-up Guidance</h3>
             <p>Please make sure to fill in the correct Player ID. We are not responsible for any wrong top-up due to incorrect ID provided.</p>
         </div>
         <div>
@@ -214,32 +215,32 @@ const InfoSection = () => (
             <p className="text-destructive">Player ID</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-1">Free Fire Recharge Result</h3>
-            <p>After the recharge is successful, you can log in to the game to check the diamond balance.</p>
+            <h3 className="font-bold text-sm text-foreground mb-1">BGMI UC Recharge Result</h3>
+            <p>After the recharge is successful, you can log in to the game to check the UC balance.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">How to get Free Fire Player ID + Character Name in the game?</h3>
-            <Image src="https://gamegyan.com/wp-content/uploads/2024/11/Badge-99-Free-Fire-Uid-and-gameplay-1536x806.webp" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+            <h3 className="font-bold text-sm text-foreground mb-2">How to get BGMI Player ID + Character Name in the game?</h3>
+            <Image src="https://images.livemint.com/img/2021/07/20/1600x900/BGMI_name_1626778999933_1626779008298.PNG" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">What is Free Fire?</h3>
-            <p>Free Fire is a world-renowned survival shooter game available on mobile. Each 10-minute game places you on a remote island where you are pit against 49 other players, all seeking survival. Players freely choose their starting point with their parachute, and aim to stay in the safe zone for as long as possible.</p>
+            <h3 className="font-bold text-sm text-foreground mb-2">What is BGMI?</h3>
+            <p>Battlegrounds Mobile India (BGMI) is a popular battle royale game available on mobile devices in India. In each match, 100 players parachute onto an island and fight to be the last one standing.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">What are Free Fire Diamonds?</h3>
-            <p>Free Fire Diamonds are the in-game currency used to purchase items and cosmetics to enhance your gaming experience. Players can buy weapon skins, characters, and other premium items.</p>
+            <h3 className="font-bold text-sm text-foreground mb-2">What is BGMI UC?</h3>
+            <p>Unknown Cash (UC) is the in-game currency of BGMI. Players can use UC to purchase a wide variety of in-game items such as weapon skins, outfits, emotes, and the Royale Pass.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">Why should you top up Free Fire Diamonds?</h3>
-            <p>Topping up Free Fire Diamonds allows you to access exclusive content, special characters, and unique weapon skins that are not available for free. It gives you a competitive edge and a more personalized gameplay experience.</p>
+            <h3 className="font-bold text-sm text-foreground mb-2">Why should you top up BGMI UC?</h3>
+            <p>Topping up BGMI UC allows you to access exclusive content, including premium outfits, weapon skins, and the Elite Royale Pass, giving you a more personalized and enhanced gaming experience.</p>
         </div>
         <div>
-            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up Free Fire on GamerBlitz?</h3>
+            <h3 className="font-bold text-sm text-foreground mb-2">How to Top Up BGMI UC on GamerBlitz?</h3>
             <ol className="list-decimal list-inside space-y-1 pl-4">
-                <li>Select the amount of diamonds you want to purchase.</li>
+                <li>Select the amount of UC you want to purchase.</li>
                 <li>Enter your Player ID.</li>
                 <li>Proceed to payment and select your preferred payment method.</li>
-                <li>Once the payment is complete, the diamonds will be added to your account instantly.</li>
+                <li>Once the payment is complete, the UC will be added to your BGMI account instantly.</li>
             </ol>
         </div>
     </div>
@@ -475,10 +476,10 @@ export default function Home() {
           {/* Hero Section */}
           <section className="mt-4 flex gap-3 items-start">
             <div className="relative w-20 h-20 flex-shrink-0">
-               <Image src="https://activeplayer.io/wp-content/uploads/preview/Free%20Fire%20MAX%20preview.png" alt="Free Fire Max" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
+               <Image src="https://static.toiimg.com/thumb/msid-83622342,width-1280,height-720,resizemode-4/83622342.jpg" alt="BGMI" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-base font-bold font-headline">Free Fire Max</h2>
+              <h2 className="text-base font-bold font-headline">BGMI UC Top Up</h2>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
                <div className="flex items-center gap-1.5 mt-1.5">
                 <Link href="/reviews" className="flex items-center gap-1.5 group">
@@ -535,7 +536,7 @@ export default function Home() {
                   <CardContent className="p-0 relative">
                     <div className="relative h-24 sm:h-28">
                        <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-1.5 right-1.5 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1.5 py-0 font-bold border-0">TOP UP</Badge>
+                       <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">BGMI UC TOP UP</Badge>
                     </div>
                     <div className="p-3">
                       <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
