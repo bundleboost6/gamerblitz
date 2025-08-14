@@ -152,8 +152,6 @@ const products: Product[] = [
     { id: 4, name: "1500 + 300 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gaming currency", price: 1900.00, objectFit: 'cover' },
     { id: 5, name: "3000 + 850 UC", seller: "Krafton", image: newProductImage, dataAiHint: "virtual items", price: 3800.00, objectFit: 'cover' },
     { id: 6, name: "6000 + 2100 UC", seller: "Krafton", image: newProductImage, dataAiHint: "online game", price: 7500.00, objectFit: 'cover' },
-    { id: 7, name: "Royale Pass Pack", seller: "Krafton", image: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/search?q=bgmi+royale+pass", dataAiHint: "membership", price: 720.00, objectFit: 'cover' },
-    { id: 8, name: "Elite Pass Plus Pack", seller: "Krafton", image: "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.google.com/search?q=bgmi+elite+pass+plus", dataAiHint: "weekly membership", price: 1920.00, objectFit: 'cover' },
 ];
 
 
