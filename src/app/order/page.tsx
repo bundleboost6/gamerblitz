@@ -135,7 +135,7 @@ function OrderPageContent() {
       <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto pb-28">
         <div className="p-4 border rounded-lg bg-card shadow-sm">
             <div className='flex items-center gap-4'>
-                 {image && <Image src={image} alt={name} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
+                 {image && <Image src={image} alt={`${name} product image`} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
                 <div>
                     <h2 className="font-bold text-base font-headline">{name}</h2>
                     {productDetailText && (

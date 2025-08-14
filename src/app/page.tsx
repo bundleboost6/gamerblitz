@@ -218,7 +218,7 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">How to get BGMI Player ID + Character Name in the game?</h3>
-            <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+            <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find BGMI Player ID in the game" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">What is BGMI?</h3>
@@ -474,10 +474,10 @@ export default function Home() {
           {/* Hero Section */}
           <section className="mt-4 flex gap-3 items-start">
             <div className="relative w-20 h-20 flex-shrink-0">
-               <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="BGMI" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
+               <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="Battlegrounds Mobile India Game Logo" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-base font-bold font-headline">Battlegrounds Mobile India</h2>
+              <h1 className="text-base font-bold font-headline">Battlegrounds Mobile India</h1>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
                <div className="flex items-center gap-1.5 mt-1.5">
                 <Link href="/reviews" className="flex items-center gap-1.5 group">
@@ -522,7 +522,7 @@ export default function Home() {
 
           {/* Product Grid */}
           <section className="mt-6">
-            <h3 className="text-sm font-bold font-headline mb-3">Select a top-up</h3>
+            <h2 className="text-sm font-bold font-headline mb-3">Select a BGMI UC Top-up</h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {products.map((product) => (
                 <Card 
@@ -533,7 +533,7 @@ export default function Home() {
                   {loadingProductId === product.id && <ProductCardLoader />}
                   <CardContent className="p-0 relative">
                     <div className="relative h-24 sm:h-28">
-                       <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint} />
+                       <Image src={product.image} alt={`${product.name} BGMI UC pack`} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint} />
                        <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">BGMI UC TOP UP</Badge>
                     </div>
                     <div className="p-3">
@@ -660,7 +660,3 @@ export default function Home() {
     </>
   );
 }
-
-    
-
-    

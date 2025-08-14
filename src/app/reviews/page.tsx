@@ -311,16 +311,16 @@ export default function ReviewsPage() {
                 <div className="p-4 sm:p-6">
                     <section className="flex justify-between items-center">
                         <div>
-                            <h1 className="text-xl font-bold">BGMI UC Top Up</h1>
+                            <h2 className="text-xl font-bold">BGMI UC Top Up</h2>
                             <p className="text-sm text-muted-foreground mt-1">Sales Volume: 100k+</p>
                         </div>
-                        <Image src="https://static.toiimg.com/thumb/msid-83622342,width-1280,height-720,resizemode-4/83622342.jpg" alt="BGMI" width={60} height={60} className="rounded-lg border" data-ai-hint="game logo" />
+                        <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="BGMI Game Logo" width={60} height={60} className="rounded-lg border" data-ai-hint="game logo" />
                     </section>
 
                     <hr className="my-4"/>
 
                     <section>
-                        <h2 className="text-base font-bold mb-3">Review: BGMI UC Top-Up</h2>
+                        <h3 className="text-base font-bold mb-3">Review: BGMI UC Top-Up</h3>
                         <div className="flex gap-6">
                             <div className="flex flex-col items-center justify-center">
                                 <p className="text-5xl font-bold">5.0</p>
