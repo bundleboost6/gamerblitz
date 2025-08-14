@@ -474,10 +474,10 @@ export default function Home() {
           {/* Hero Section */}
           <section className="mt-4 flex gap-3 items-start">
             <div className="relative w-20 h-20 flex-shrink-0">
-               <Image src="https://static.toiimg.com/thumb/msid-83622342,width-1280,height-720,resizemode-4/83622342.jpg" alt="BGMI" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
+               <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="BGMI" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
             </div>
             <div className="flex-1">
-              <h2 className="text-base font-bold font-headline">BGMI UC Top Up</h2>
+              <h2 className="text-base font-bold font-headline">Battlegrounds Mobile India</h2>
               <p className="text-xs text-muted-foreground mt-0.5">100k+ Sold</p>
                <div className="flex items-center gap-1.5 mt-1.5">
                 <Link href="/reviews" className="flex items-center gap-1.5 group">
@@ -660,5 +660,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
