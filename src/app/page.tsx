@@ -143,7 +143,7 @@ const sampleComments = [
     'Bahut tezi se top-up hota hai, super!',
 ];
 
-const newProductImage = "https://gamegyan.com/wp-content/uploads/2024/02/How-to-Get-Free-UC-in-BGMI.webp";
+const newProductImage = "https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg";
 
 const products: Product[] = [
     { id: 1, name: "60 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gamer character", price: 75.00, objectFit: 'cover' },
@@ -660,3 +660,5 @@ export default function Home() {
     </>
   );
 }
+
+    
