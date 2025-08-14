@@ -146,12 +146,12 @@ const sampleComments = [
 const newProductImage = "https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg";
 
 const products: Product[] = [
-    { id: 1, name: "60 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gamer character", price: 75.00, objectFit: 'cover' },
-    { id: 2, name: "300 + 25 UC", seller: "Krafton", image: newProductImage, dataAiHint: "action game", price: 380.00, objectFit: 'cover' },
-    { id: 3, name: "600 + 60 UC", seller: "Krafton", image: newProductImage, dataAiHint: "battle royale", price: 750.00, objectFit: 'cover' },
-    { id: 4, name: "1500 + 300 UC", seller: "Krafton", image: newProductImage, dataAiHint: "gaming currency", price: 1900.00, objectFit: 'cover' },
-    { id: 5, name: "3000 + 850 UC", seller: "Krafton", image: newProductImage, dataAiHint: "virtual items", price: 3800.00, objectFit: 'cover' },
-    { id: 6, name: "6000 + 2100 UC", seller: "Krafton", image: newProductImage, dataAiHint: "online game", price: 7500.00, objectFit: 'cover' },
+    { id: 1, name: "60 + 60 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "gamer character", price: 75.00, objectFit: 'cover' },
+    { id: 2, name: "300 + 300 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "action game", price: 380.00, objectFit: 'cover' },
+    { id: 3, name: "600 + 600 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "battle royale", price: 750.00, objectFit: 'cover' },
+    { id: 4, name: "1500 + 1500 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "gaming currency", price: 1900.00, objectFit: 'cover' },
+    { id: 5, name: "3000 + 3000 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "virtual items", price: 3800.00, objectFit: 'cover' },
+    { id: 6, name: "6000 + 6000 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "online game", price: 7500.00, objectFit: 'cover' },
 ];
 
 
@@ -660,3 +660,5 @@ export default function Home() {
     </>
   );
 }
+
+    
