@@ -218,7 +218,7 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">How to get BGMI Player ID + Character Name in the game?</h3>
-            <Image src="https://images.livemint.com/img/2021/07/20/1600x900/BGMI_name_1626778999933_1626779008298.PNG" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+            <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find UID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">What is BGMI?</h3>
