@@ -84,7 +84,7 @@ function PaymentPageContent() {
         if (!upi_link) {
             toast({
                 title: "Error",
-                description: "Payment link for this product is not available.",
+                description: "Payment URL for this product is not available.",
                 variant: "destructive",
             });
             setIsPaying(false);
@@ -208,8 +208,8 @@ function PaymentPageContent() {
                                 <span className="text-xs font-bold text-black">UPI</span>
                             </div>
                             <div>
-                                <p className="font-bold text-sm">UPI</p>
-                                <p className="text-xs text-muted-foreground">Pay with any UPI app</p>
+                                <p className="font-bold text-sm">External URL</p>
+                                <p className="text-xs text-muted-foreground">Pay with any payment app</p>
                             </div>
                         </div>
                         <RadioGroupItem value="upi" id="upi" />
@@ -221,7 +221,7 @@ function PaymentPageContent() {
                             </div>
                             <div>
                                 <p className="font-bold text-sm">QR Code</p>
-                                <p className="text-xs text-muted-foreground">Scan and pay</p>
+                                <p className="text-xs text-muted-foreground">Scan and pay with URL</p>
                             </div>
                         </div>
                         <RadioGroupItem value="qrcode" id="qrcode" />
@@ -344,3 +344,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    

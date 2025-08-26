@@ -111,7 +111,7 @@ function QRCodePageContent() {
           <div className="w-full max-w-sm">
             <Card className="w-full shadow-lg overflow-hidden">
                 <CardHeader className="bg-primary/5 p-4">
-                    <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code using any UPI app</CardTitle>
+                    <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code to pay with URL</CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6 bg-background">
                   <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
@@ -119,7 +119,7 @@ function QRCodePageContent() {
                      {qrCodeUrl && (
                         <Image
                             src={qrCodeUrl}
-                            alt="UPI QR Code"
+                            alt="Payment URL QR Code"
                             width={256}
                             height={256}
                             className="rounded-lg border-4 border-primary p-1 bg-white relative z-10"
@@ -145,7 +145,7 @@ function QRCodePageContent() {
                         <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
                             <Smartphone className="h-5 w-5"/>
                         </div>
-                        <p><span className="font-bold text-foreground">1.</span> Open any UPI app</p>
+                        <p><span className="font-bold text-foreground">1.</span> Open scanner or camera</p>
                     </div>
                     <div className="flex flex-col items-center gap-2 text-center w-24">
                         <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
@@ -157,7 +157,7 @@ function QRCodePageContent() {
                         <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
                              <IndianRupee className="h-5 w-5"/>
                         </div>
-                        <p><span className="font-bold text-foreground">3.</span> Complete payment</p>
+                        <p><span className="font-bold text-foreground">3.</span> Complete payment on URL</p>
                     </div>
                 </div>
             </div>
@@ -195,3 +195,5 @@ export default function QRCodePage() {
         </Suspense>
     )
 }
+
+    
