@@ -372,7 +372,6 @@ export default function Home() {
     const storedLoginId = localStorage.getItem('loginId');
     setLoginId(storedLoginId);
 
-    // Randomize comments on initial load
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
       comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
@@ -382,21 +381,27 @@ export default function Home() {
 
     const fetchProducts = async () => {
         setIsProductsLoading(true);
-        const { data, error } = await supabase
-            .from('products')
-            .select('*')
-            .eq('active', true)
-            .order('id', { ascending: true });
-        
-        if (error) {
-            console.error('Error fetching products:', error);
-        } else if (data) {
-            setProducts(data);
-            if (data.length > 0) {
-                setSelectedProduct(data[0]);
+        try {
+            const { data, error } = await supabase
+                .from('products')
+                .select('*')
+                .eq('active', true)
+                .order('id', { ascending: true });
+            
+            if (error) {
+                console.error('Error fetching products:', error);
+                // Don't throw, allow the page to render with a message
+            } else if (data) {
+                setProducts(data);
+                if (data.length > 0) {
+                    setSelectedProduct(data[0]);
+                }
             }
+        } catch (error) {
+            console.error('Catastrophic error fetching products:', error);
+        } finally {
+            setIsProductsLoading(false);
         }
-        setIsProductsLoading(false);
     }
     fetchProducts();
   }, []);
@@ -444,7 +449,6 @@ export default function Home() {
         router.push(generateOrderUrl());
     } else {
         const orderUrl = generateOrderUrl();
-        // Save the intended destination to redirect after login
         localStorage.setItem('redirectAfterLogin', orderUrl);
         router.push('/login');
     }
@@ -695,5 +699,3 @@ export default function Home() {
     </>
   );
 }
-
-    
