@@ -27,17 +27,9 @@ function QRCodePageContent() {
   const [sessionExpired, setSessionExpired] = useState(false);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
 
-  const price = searchParams.get('price') || '0';
-  const quantity = searchParams.get('quantity') || '1';
-  const couponDiscount = parseFloat(searchParams.get('couponDiscount') || '0');
-  const maxDiscount = parseFloat(searchParams.get('maxDiscount') || '0');
   const upi_link = searchParams.get('upi_link');
+  const finalTotal = searchParams.get('finalTotal') || '0.00';
   
-  const platformFee = 5.00;
-  const total = parseFloat(price) * parseInt(quantity);
-  const discountAmount = Math.min(total * (couponDiscount / 100), maxDiscount);
-  const finalTotal = (total - discountAmount + platformFee).toFixed(2);
-
   useEffect(() => {
     if (sessionExpired) return;
 
@@ -82,8 +74,7 @@ function QRCodePageContent() {
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  const upiData = upi_link ? `${upi_link}&am=${finalTotal}` : '';
-  const qrCodeUrl = upiData ? `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}` : '';
+  const qrCodeUrl = upi_link ? `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upi_link)}` : '';
 
   useEffect(() => {
       if(!upi_link) {

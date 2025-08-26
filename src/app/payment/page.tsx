@@ -77,6 +77,8 @@ function PaymentPageContent() {
     }
     setIsPaying(true);
     const params = new URLSearchParams(searchParams.toString());
+    params.set('finalTotal', finalTotal.toFixed(2));
+
 
     if (paymentMethod === 'upi') {
         if (!upi_link) {
@@ -88,31 +90,20 @@ function PaymentPageContent() {
             setIsPaying(false);
             return;
         }
-
-        const upiUrl = `${upi_link}&am=${finalTotal.toFixed(2)}&tn=Top-up for ${name}`;
         
-        window.location.href = upiUrl;
-
-        setTimeout(() => {
-            setIsPaying(false);
-            toast({
-                title: "Payment Initiated",
-                description: "Please complete the payment in your UPI app.",
-            });
-        }, 3000);
+        window.location.href = upi_link;
 
     } else if (paymentMethod === 'qrcode') {
         router.push(`/payment/qrcode?${params.toString()}`);
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
-        setTimeout(() => {
-            toast({
-                title: "Payment Processing",
-                description: "Your payment is being processed.",
-            });
-            setIsPaying(false);
-        }, 2000);
+         toast({
+            title: "Unavailable",
+            description: "This payment method is currently not available.",
+            variant: "destructive"
+        });
+        setIsPaying(false);
     }
   }
 
