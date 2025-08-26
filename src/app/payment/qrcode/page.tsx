@@ -31,14 +31,12 @@ function QRCodePageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const couponDiscount = parseFloat(searchParams.get('couponDiscount') || '0');
   const maxDiscount = parseFloat(searchParams.get('maxDiscount') || '0');
+  const upi_link = searchParams.get('upi_link');
   
   const platformFee = 5.00;
   const total = parseFloat(price) * parseInt(quantity);
   const discountAmount = Math.min(total * (couponDiscount / 100), maxDiscount);
   const finalTotal = (total - discountAmount + platformFee).toFixed(2);
-
-  const upiId = '8085099453@hdfcbank';
-  const payeeName = 'GamerBlitz';
 
   useEffect(() => {
     if (sessionExpired) return;
@@ -84,8 +82,19 @@ function QRCodePageContent() {
     return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
   };
 
-  const upiData = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal}&cu=INR`;
-  const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}`;
+  const upiData = upi_link ? `${upi_link}&am=${finalTotal}` : '';
+  const qrCodeUrl = upiData ? `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(upiData)}` : '';
+
+  useEffect(() => {
+      if(!upi_link) {
+          toast({
+              title: 'Error',
+              description: 'Payment QR code for this product is not available.',
+              variant: 'destructive',
+          });
+          router.back();
+      }
+  }, [upi_link, router, toast]);
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50 dark:bg-black font-body">
@@ -116,14 +125,16 @@ function QRCodePageContent() {
                 <CardContent className="p-4 sm:p-6 bg-background">
                   <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
                      <div className="absolute inset-0 bg-grid-pattern opacity-50"></div>
-                     <Image
-                          src={qrCodeUrl}
-                          alt="UPI QR Code"
-                          width={256}
-                          height={256}
-                          className="rounded-lg border-4 border-primary p-1 bg-white relative z-10"
-                          data-ai-hint="qr code"
-                      />
+                     {qrCodeUrl && (
+                        <Image
+                            src={qrCodeUrl}
+                            alt="UPI QR Code"
+                            width={256}
+                            height={256}
+                            className="rounded-lg border-4 border-primary p-1 bg-white relative z-10"
+                            data-ai-hint="qr code"
+                        />
+                     )}
                   </div>
 
                    <div className="mt-4 text-center">

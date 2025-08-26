@@ -61,6 +61,7 @@ function OrderPageContent() {
   const price = searchParams.get('price') || '0';
   const quantity = searchParams.get('quantity') || '1';
   const image = searchParams.get('image');
+  const upi_link = searchParams.get('upi_link');
 
   const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
 
@@ -105,6 +106,7 @@ function OrderPageContent() {
     const params = new URLSearchParams(searchParams.toString());
     params.set('uid', uid);
     if(image) params.set('image', image);
+    if(upi_link) params.set('upi_link', upi_link);
     
     router.push(`/payment?${params.toString()}`);
   }

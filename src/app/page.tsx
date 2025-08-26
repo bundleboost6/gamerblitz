@@ -17,6 +17,8 @@ import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { SecurityGuaranteeSheet } from '@/components/SecurityGuaranteeSheet';
+import { supabase } from '@/lib/supabase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 // Types
 type Product = {
@@ -25,9 +27,10 @@ type Product = {
   seller: string;
   image: string;
   price: number;
-  originalPrice?: number;
+  originalPrice?: number | null;
   dataAiHint?: string;
-  objectFit?: 'cover' | 'contain';
+  objectFit?: 'cover' | 'contain' | null;
+  upi_link: string;
 };
 
 type Review = {
@@ -143,18 +146,6 @@ const sampleComments = [
     'Bahut tezi se top-up hota hai, super!',
 ];
 
-const newProductImage = "https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg";
-
-const products: Product[] = [
-    { id: 1, name: "60 + 60 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "gamer character", price: 75.00, objectFit: 'cover' },
-    { id: 2, name: "300 + 300 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "action game", price: 380.00, objectFit: 'cover' },
-    { id: 3, name: "600 + 600 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "battle royale", price: 750.00, objectFit: 'cover' },
-    { id: 4, name: "1500 + 1500 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "gaming currency", price: 1900.00, objectFit: 'cover' },
-    { id: 5, name: "3000 + 3000 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "virtual items", price: 3800.00, objectFit: 'cover' },
-    { id: 6, name: "6000 + 6000 Bonus UC", seller: "Krafton", image: newProductImage, dataAiHint: "online game", price: 7500.00, objectFit: 'cover' },
-];
-
-
 const avatarColors = [
     'bg-red-200', 'bg-blue-200', 'bg-green-200', 'bg-yellow-200', 'bg-purple-200', 'bg-pink-200', 'bg-indigo-200', 'bg-teal-200'
 ]
@@ -218,7 +209,7 @@ const InfoSection = () => (
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">How to get BGMI Player ID + Character Name in the game?</h3>
-            <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find BGMI Player ID in the game" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+            <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find your BGMI Player ID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
         </div>
         <div>
             <h3 className="font-bold text-sm text-foreground mb-2">What is BGMI?</h3>
@@ -342,10 +333,28 @@ const ProductCardLoader = () => (
     </div>
 );
 
+const ProductGridSkeleton = () => (
+    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        {[...Array(6)].map((_, i) => (
+            <Card key={i}>
+                <CardContent className="p-0">
+                    <Skeleton className="h-24 sm:h-28 w-full" />
+                    <div className="p-3 space-y-2">
+                        <Skeleton className="h-5 w-3/4" />
+                        <Skeleton className="h-4 w-1/4" />
+                        <Skeleton className="h-6 w-1/2" />
+                    </div>
+                </CardContent>
+            </Card>
+        ))}
+    </div>
+)
+
 
 export default function Home() {
   const router = useRouter();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(products[0]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [clickedHelpful, setClickedHelpful] = useState<string[]>([]);
@@ -357,6 +366,7 @@ export default function Home() {
   const [isTopUpLoading, setIsTopUpLoading] = useState(false);
   const [isSecuritySheetOpen, setSecuritySheetOpen] = useState(false);
   const [loadingProductId, setLoadingProductId] = useState<number | null>(null);
+  const [isProductsLoading, setIsProductsLoading] = useState(true);
 
   useEffect(() => {
     const storedLoginId = localStorage.getItem('loginId');
@@ -369,6 +379,26 @@ export default function Home() {
       color: avatarColors[Math.floor(Math.random() * avatarColors.length)]
     }));
     setReviews(randomizedReviews);
+
+    const fetchProducts = async () => {
+        setIsProductsLoading(true);
+        const { data, error } = await supabase
+            .from('products')
+            .select('*')
+            .eq('active', true)
+            .order('id', { ascending: true });
+        
+        if (error) {
+            console.error('Error fetching products:', error);
+        } else if (data) {
+            setProducts(data);
+            if (data.length > 0) {
+                setSelectedProduct(data[0]);
+            }
+        }
+        setIsProductsLoading(false);
+    }
+    fetchProducts();
   }, []);
 
   const handleProductSelect = (product: Product) => {
@@ -427,7 +457,8 @@ export default function Home() {
     params.set('name', selectedProduct.name);
     params.set('price', selectedProduct.price.toString());
     params.set('quantity', quantity.toString());
-    params.set('image', selectedProduct.image);
+    if(selectedProduct.image) params.set('image', selectedProduct.image);
+    if(selectedProduct.upi_link) params.set('upi_link', selectedProduct.upi_link);
     return `/order?${params.toString()}`;
   }
   
@@ -474,7 +505,7 @@ export default function Home() {
           {/* Hero Section */}
           <section className="mt-4 flex gap-3 items-start">
             <div className="relative w-20 h-20 flex-shrink-0">
-               <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="Battlegrounds Mobile India Game Logo" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
+               <Image src="https://play-lh.googleusercontent.com/KieTROLwzhE25mwyHBAvH9MrxynZm3DIeGwuZKBarh4kVLoiRakxr2v7yZ0TwUmdulKN3eopWKThrdos2JaEoQ" alt="Battlegrounds Mobile India game logo" width={80} height={80} className="rounded-lg border border-border shadow-sm object-contain" data-ai-hint="game logo"/>
             </div>
             <div className="flex-1">
               <h1 className="text-base font-bold font-headline">Battlegrounds Mobile India</h1>
@@ -523,35 +554,39 @@ export default function Home() {
           {/* Product Grid */}
           <section className="mt-6">
             <h2 className="text-sm font-bold font-headline mb-3">Select a BGMI UC Top-up</h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {products.map((product) => (
-                <Card 
-                  key={product.id} 
-                  className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer relative ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
-                  onClick={() => handleProductSelect(product)}
-                >
-                  {loadingProductId === product.id && <ProductCardLoader />}
-                  <CardContent className="p-0 relative">
-                    <div className="relative h-24 sm:h-28">
-                       <Image src={product.image} alt={`${product.name} BGMI UC pack`} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint} />
-                       <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">BGMI UC TOP UP</Badge>
-                    </div>
-                    <div className="p-3">
-                      <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
-                      <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
-                      <div className="mt-2 flex flex-col items-start">
-                        <div className="flex items-baseline gap-1.5">
-                          <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
-                          {product.originalPrice && (
-                            <p className="text-xs sm:text-sm text-muted-foreground line-through font-headline">₹{product.originalPrice.toFixed(2)}</p>
-                          )}
+             {isProductsLoading ? (
+                 <ProductGridSkeleton />
+             ) : (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {products.map((product) => (
+                    <Card 
+                    key={product.id} 
+                    className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer relative ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
+                    onClick={() => handleProductSelect(product)}
+                    >
+                    {loadingProductId === product.id && <ProductCardLoader />}
+                    <CardContent className="p-0 relative">
+                        <div className="relative h-24 sm:h-28">
+                        {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
+                        <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">BGMI UC TOP UP</Badge>
                         </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                        <div className="p-3">
+                        <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
+                        <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
+                        <div className="mt-2 flex flex-col items-start">
+                            <div className="flex items-baseline gap-1.5">
+                            <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
+                            {product.originalPrice && (
+                                <p className="text-xs sm:text-sm text-muted-foreground line-through font-headline">₹{product.originalPrice.toFixed(2)}</p>
+                            )}
+                            </div>
+                        </div>
+                        </div>
+                    </CardContent>
+                    </Card>
+                ))}
+                </div>
+            )}
           </section>
           
           <Separator className="my-6" />

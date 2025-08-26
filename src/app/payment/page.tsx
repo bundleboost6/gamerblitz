@@ -33,6 +33,7 @@ function PaymentPageContent() {
   const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
   const image = searchParams.get('image');
+  const upi_link = searchParams.get('upi_link');
   const couponId = searchParams.get('coupon');
   const couponName = searchParams.get('couponName');
   const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
@@ -78,11 +79,17 @@ function PaymentPageContent() {
     const params = new URLSearchParams(searchParams.toString());
 
     if (paymentMethod === 'upi') {
-        const upiId = '8085099453@hdfcbank';
-        const payeeName = 'GamerBlitz';
-        const transactionNote = `Top-up for ${name}`;
-        
-        const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
+        if (!upi_link) {
+            toast({
+                title: "Error",
+                description: "Payment link for this product is not available.",
+                variant: "destructive",
+            });
+            setIsPaying(false);
+            return;
+        }
+
+        const upiUrl = `${upi_link}&am=${finalTotal.toFixed(2)}&tn=Top-up for ${name}`;
         
         window.location.href = upiUrl;
 
