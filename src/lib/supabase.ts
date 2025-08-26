@@ -1,10 +1,27 @@
+
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+// This is a placeholder client for when the environment variables are not set.
+let supabase: any;
+
 if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase URL or anonymous key.');
+  console.warn('Supabase URL or anonymous key is missing. The app will build, but product data will not be loaded.');
+  // Create a dummy client to avoid crashing the app
+  supabase = {
+    from: () => ({
+      select: () => ({
+        eq: () => ({
+           order: () => Promise.resolve({ data: [], error: new Error("Supabase client is not initialized.") })
+        }),
+        order: () => Promise.resolve({ data: [], error: new Error("Supabase client is not initialized.") })
+      }),
+    }),
+  };
+} else {
+  supabase = createClient(supabaseUrl, supabaseAnonKey);
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export { supabase };
