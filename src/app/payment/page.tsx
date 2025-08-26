@@ -93,8 +93,6 @@ function PaymentPageContent() {
         
         window.location.href = upi_link;
 
-    } else if (paymentMethod === 'qrcode') {
-        router.push(`/payment/qrcode?${params.toString()}`);
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
@@ -208,23 +206,11 @@ function PaymentPageContent() {
                                 <span className="text-xs font-bold text-black">UPI</span>
                             </div>
                             <div>
-                                <p className="font-bold text-sm">External URL</p>
+                                <p className="font-bold text-sm">UPI Payment</p>
                                 <p className="text-xs text-muted-foreground">Pay with any payment app</p>
                             </div>
                         </div>
                         <RadioGroupItem value="upi" id="upi" />
-                    </Label>
-                     <Label htmlFor="qrcode" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'qrcode' ? 'border-primary ring-1 ring-primary' : ''}`}>
-                         <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
-                                <QrCode className="h-5 w-5 text-gray-800" />
-                            </div>
-                            <div>
-                                <p className="font-bold text-sm">QR Code</p>
-                                <p className="text-xs text-muted-foreground">Scan and pay with URL</p>
-                            </div>
-                        </div>
-                        <RadioGroupItem value="qrcode" id="qrcode" />
                     </Label>
                      <Label htmlFor="card" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'card' ? 'border-primary ring-1 ring-primary' : ''}`}>
                         <div className="flex items-center gap-3">
