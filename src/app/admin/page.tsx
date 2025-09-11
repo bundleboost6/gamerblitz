@@ -159,18 +159,18 @@ export default function AdminPage() {
                                 placeholder="Enter payment URL"
                                 className="h-9"
                             />
-                            <Button size="icon" variant="outline" className="h-9 w-9" onClick={() => handleClearUrl(product.id)}>
+                            <Button size="icon" variant="outline" className="h-9 w-9 flex-shrink-0" onClick={() => handleClearUrl(product.id)}>
                                 <Trash2 className="h-4 w-4" />
                                 <span className="sr-only">Clear</span>
                             </Button>
-                            <Button size="icon" variant="outline" className="h-9 w-9" onClick={() => handlePasteUrl(product.id)}>
+                            <Button size="icon" variant="outline" className="h-9 w-9 flex-shrink-0" onClick={() => handlePasteUrl(product.id)}>
                                 <ClipboardPaste className="h-4 w-4" />
                                 <span className="sr-only">Paste</span>
                             </Button>
                         </div>
                     </div>
-                    <div className="flex justify-start mt-4">
-                        <Button size="sm" onClick={() => handleSaveProduct(product)} disabled={savingProductId === product.id}>
+                    <div className="flex justify-start mt-3">
+                        <Button size="sm" onClick={() => handleSaveProduct(product)} disabled={savingProductId === product.id} className="h-9 px-3">
                             {savingProductId === product.id ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
                             Save
                         </Button>
