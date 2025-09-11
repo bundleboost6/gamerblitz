@@ -9,7 +9,7 @@ let supabase: any;
 
 if (!supabaseUrl || !supabaseAnonKey) {
   console.warn('Supabase URL or anonymous key is missing. The app will build, but product data will not be loaded.');
-  // Create a dummy client to avoid crashing the app
+  // Create a dummy client to avoid crashing the app during build
   supabase = {
     from: () => ({
       select: () => ({
@@ -18,7 +18,13 @@ if (!supabaseUrl || !supabaseAnonKey) {
         }),
         order: () => Promise.resolve({ data: [], error: new Error("Supabase client is not initialized.") })
       }),
+       update: () => Promise.resolve({ error: new Error("Supabase client not initialized.") }),
     }),
+    auth: {
+        getSession: () => Promise.resolve({ data: { session: null }}),
+        signInWithPassword: () => Promise.resolve({ error: new Error("Supabase client not initialized.") }),
+        signOut: () => Promise.resolve({ error: null }),
+    }
   };
 } else {
   supabase = createClient(supabaseUrl, supabaseAnonKey);
