@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2, LogOut, Save } from 'lucide-react';
@@ -99,53 +99,47 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-black text-foreground font-body">
       <header className="bg-background border-b shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
           <h1 className="text-xl font-bold font-headline">Admin Dashboard</h1>
-          <Button onClick={handleLogout} variant="outline">
+          <Button onClick={handleLogout} variant="outline" size="sm">
             <LogOut className="mr-2 h-4 w-4" />
             Logout
           </Button>
         </div>
       </header>
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Manage Product Payment URLs</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {loading ? (
-              <div className="flex justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>
-            ) : (
-              <div className="space-y-6">
-                {products.map(product => (
-                  <Card key={product.id} className="p-4">
-                    <div className="space-y-4">
-                        <div className="flex flex-col sm:flex-row justify-between sm:items-center">
-                            <h3 className="text-lg font-semibold font-headline">{product.name}</h3>
-                            <p className="text-sm text-muted-foreground font-medium">Price: <span className="font-bold text-foreground">₹{product.price}</span></p>
-                        </div>
-                        <div className="space-y-1">
-                            <Label htmlFor={`upi_link-${product.id}`}>Payment URL</Label>
-                            <Input 
-                                id={`upi_link-${product.id}`} 
-                                value={product.upi_link} 
-                                onChange={(e) => handleUpiLinkChange(product.id, e.target.value)}
-                                placeholder="Enter the full payment URL"
-                            />
-                        </div>
-                        <div className="flex justify-end items-end">
-                            <Button onClick={() => handleSaveProduct(product)} disabled={savingProductId === product.id}>
-                                {savingProductId === product.id ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                                Save URL
-                            </Button>
-                        </div>
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {loading ? (
+          <div className="flex justify-center mt-8"><Loader2 className="h-8 w-8 animate-spin" /></div>
+        ) : (
+          <div className="space-y-4">
+            {products.map(product => (
+              <Card key={product.id}>
+                <CardContent className="p-4">
+                    <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-3">
+                        <h3 className="font-semibold font-headline text-base">{product.name}</h3>
+                        <p className="text-sm text-muted-foreground font-medium">Price: <span className="font-bold text-foreground">₹{product.price}</span></p>
                     </div>
-                  </Card>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                    <div className="space-y-2">
+                        <Label htmlFor={`upi_link-${product.id}`} className="text-xs">Payment URL</Label>
+                        <Input 
+                            id={`upi_link-${product.id}`} 
+                            value={product.upi_link} 
+                            onChange={(e) => handleUpiLinkChange(product.id, e.target.value)}
+                            placeholder="Enter payment URL"
+                            className="h-9"
+                        />
+                    </div>
+                    <div className="flex justify-end mt-4">
+                        <Button size="sm" onClick={() => handleSaveProduct(product)} disabled={savingProductId === product.id}>
+                            {savingProductId === product.id ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+                            Save
+                        </Button>
+                    </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
