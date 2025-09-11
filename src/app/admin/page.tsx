@@ -67,7 +67,16 @@ export default function AdminPage() {
   };
 
   const handleProductChange = (id: number, field: keyof Product, value: any) => {
-    setProducts(products.map(p => p.id === id ? { ...p, [field]: value } : p));
+    setProducts(products.map(p => {
+        if (p.id === id) {
+            if (field === 'price') {
+                const newPrice = parseFloat(value);
+                return { ...p, price: isNaN(newPrice) ? 0 : newPrice };
+            }
+            return { ...p, [field]: value };
+        }
+        return p;
+    }));
   };
 
   const handleSaveProduct = async (product: Product) => {
@@ -146,7 +155,7 @@ export default function AdminPage() {
                             </div>
                              <div>
                                 <Label htmlFor={`price-${product.id}`}>Price (₹)</Label>
-                                <Input id={`price-${product.id}`} type="number" value={product.price} onChange={(e) => handleProductChange(product.id, 'price', parseFloat(e.target.value))} />
+                                <Input id={`price-${product.id}`} type="number" value={product.price} onChange={(e) => handleProductChange(product.id, 'price', e.target.value)} />
                             </div>
                             <div className="sm:col-span-2">
                                 <Label htmlFor={`image-${product.id}`}>Image URL</Label>
