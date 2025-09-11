@@ -60,17 +60,8 @@ export default function AdminPage() {
     router.push('/admin/login');
   };
 
-  const handleProductChange = (id: number, field: keyof Product, value: any) => {
-    setProducts(products.map(p => {
-        if (p.id === id) {
-            if (field === 'price') {
-                const newPrice = parseFloat(value);
-                return { ...p, price: isNaN(newPrice) ? 0 : newPrice };
-            }
-            return { ...p, [field]: value };
-        }
-        return p;
-    }));
+  const handleUpiLinkChange = (id: number, value: string) => {
+    setProducts(products.map(p => p.id === id ? { ...p, upi_link: value } : p));
   };
 
   const handleSaveProduct = async (product: Product) => {
@@ -78,7 +69,6 @@ export default function AdminPage() {
     const { error } = await supabase
       .from('products')
       .update({
-        price: product.price,
         upi_link: product.upi_link,
       })
       .eq('id', product.id);
@@ -92,7 +82,7 @@ export default function AdminPage() {
     } else {
       toast({
         title: 'Success',
-        description: `${product.name} has been updated.`,
+        description: `${product.name} payment URL has been updated.`,
       });
     }
     setSavingProductId(null);
@@ -120,7 +110,7 @@ export default function AdminPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Card>
           <CardHeader>
-            <CardTitle>Manage Products</CardTitle>
+            <CardTitle>Manage Product Payment URLs</CardTitle>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -130,21 +120,23 @@ export default function AdminPage() {
                 {products.map(product => (
                   <Card key={product.id} className="p-4">
                     <div className="space-y-4">
-                        <h3 className="text-lg font-semibold font-headline">{product.name}</h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                             <div>
-                                <Label htmlFor={`price-${product.id}`}>Price (₹)</Label>
-                                <Input id={`price-${product.id}`} type="number" value={product.price} onChange={(e) => handleProductChange(product.id, 'price', e.target.value)} />
-                            </div>
-                            <div className="sm:col-span-2">
-                                <Label htmlFor={`upi_link-${product.id}`}>Payment URL</Label>
-                                <Input id={`upi_link-${product.id}`} value={product.upi_link} onChange={(e) => handleProductChange(product.id, 'upi_link', e.target.value)} />
-                            </div>
+                        <div className="flex flex-col sm:flex-row justify-between sm:items-center">
+                            <h3 className="text-lg font-semibold font-headline">{product.name}</h3>
+                            <p className="text-sm text-muted-foreground font-medium">Price: <span className="font-bold text-foreground">₹{product.price}</span></p>
+                        </div>
+                        <div className="space-y-1">
+                            <Label htmlFor={`upi_link-${product.id}`}>Payment URL</Label>
+                            <Input 
+                                id={`upi_link-${product.id}`} 
+                                value={product.upi_link} 
+                                onChange={(e) => handleUpiLinkChange(product.id, e.target.value)}
+                                placeholder="Enter the full payment URL"
+                            />
                         </div>
                         <div className="flex justify-end items-end">
                             <Button onClick={() => handleSaveProduct(product)} disabled={savingProductId === product.id}>
                                 {savingProductId === product.id ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                                Save
+                                Save URL
                             </Button>
                         </div>
                     </div>
