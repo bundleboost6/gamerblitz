@@ -29,12 +29,20 @@ export default function AdminPage() {
 
   useEffect(() => {
     const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
+      try {
+        const { data: { session }, error } = await supabase.auth.getSession();
+        
+        if (error) throw error;
+
+        if (!session) {
+          router.push('/admin/login');
+        } else {
+          setUser(session.user);
+          fetchProducts();
+        }
+      } catch (error) {
+        console.error("Auth error:", error);
         router.push('/admin/login');
-      } else {
-        setUser(session.user);
-        fetchProducts();
       }
     };
     checkUser();
