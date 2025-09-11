@@ -94,11 +94,11 @@ function PaymentPageContent() {
   }, [id, router, toast]);
 
   const name = product?.name || 'Product...';
-  const price = product?.price.toString() || '0';
+  const price = product?.price || 0;
   const image = product?.image;
   const upi_link = product?.upi_link;
 
-  const total = (parseFloat(price) * quantity);
+  const total = (price * quantity);
   const platformFee = 5.00;
   
   const discountAmount = Math.min(total * (couponDiscountPercentage / 100), maxDiscount) ;
@@ -129,8 +129,9 @@ function PaymentPageContent() {
     }
     setIsPaying(true);
     const params = new URLSearchParams(searchParams.toString());
+    params.set('price', product.price.toString());
     params.set('finalTotal', finalTotal.toFixed(2));
-    params.set('upi_link', upi_link || '');
+    
 
     if (paymentMethod === 'upi') {
         if (!upi_link) {
@@ -151,8 +152,6 @@ function PaymentPageContent() {
       const params = new URLSearchParams(searchParams.toString());
       if(product) {
           params.set('price', product.price.toString());
-          params.set('name', product.name);
-          if (product.image) params.set('image', product.image);
       }
       router.push(`/coupon?${params.toString()}`);
   }
@@ -202,7 +201,7 @@ function PaymentPageContent() {
                         )}
                         <div className="flex justify-between items-center mt-1">
                             <span className="text-xs text-muted-foreground">Quantity: {quantity}</span>
-                            <span className="font-semibold text-sm font-headline">₹{parseFloat(price).toFixed(2)}</span>
+                            <span className="font-semibold text-sm font-headline">₹{price.toFixed(2)}</span>
                         </div>
                     </div>
                 </div>

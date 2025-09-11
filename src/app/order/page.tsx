@@ -92,14 +92,11 @@ function OrderPageContent() {
 
     return () => clearTimeout(timer);
   }
-
-  const name = product?.name || searchParams.get('name') || 'Product';
-  const price = product?.price.toString() || searchParams.get('price') || '0';
-  const image = product?.image || searchParams.get('image');
   
-  const total = (parseFloat(price) * quantity).toFixed(2);
+  const total = product ? (product.price * quantity).toFixed(2) : '0.00';
 
-  const getProductDetail = (productName: string) => {
+  const getProductDetail = (productName: string | undefined) => {
+    if (!productName) return null;
     const lowerCaseName = productName.toLowerCase();
     if (lowerCaseName.includes('royale pass')) {
       return "Includes Elite Pass rewards";
@@ -117,7 +114,7 @@ function OrderPageContent() {
     return null;
   }
 
-  const productDetailText = getProductDetail(name);
+  const productDetailText = getProductDetail(product?.name);
 
   const handleTopUp = () => {
     if (!uid) {
@@ -201,9 +198,9 @@ function OrderPageContent() {
       <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto pb-28">
         <div className="p-4 border rounded-lg bg-card shadow-sm">
             <div className='flex items-center gap-4'>
-                 {image && <Image src={image} alt={`${name} product image`} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
+                 {product?.image && <Image src={product.image} alt={`${product.name} product image`} width={64} height={64} className="rounded-md object-cover border" data-ai-hint="diamond pack" />}
                 <div>
-                    <h2 className="font-bold text-base font-headline">{name}</h2>
+                    <h2 className="font-bold text-base font-headline">{product?.name}</h2>
                     {productDetailText && (
                         <div className="mt-2">
                            <div className="flex items-center gap-1.5 text-base font-bold text-destructive font-headline">

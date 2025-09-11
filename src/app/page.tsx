@@ -478,10 +478,7 @@ export default function Home() {
     if (!selectedProduct) return "";
     const params = new URLSearchParams();
     params.set('id', selectedProduct.id.toString());
-    params.set('name', selectedProduct.name);
-    params.set('price', selectedProduct.price.toString());
     params.set('quantity', quantity.toString());
-    if(selectedProduct.image) params.set('image', selectedProduct.image);
     return `/order?${params.toString()}`;
   }
   
@@ -718,5 +715,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
