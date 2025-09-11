@@ -9,27 +9,63 @@ import Link from 'next/link';
 import { ChevronLeft, User, Loader2, Gift, CheckCircle2, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
+import { supabase } from '@/lib/supabase';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const DiamondIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M2 7L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M22 7L12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 22V12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M7 4.5L17 9.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-)
+
+type Product = {
+  id: number;
+  name: string;
+  price: number;
+  image?: string;
+  upi_link: string;
+};
+
 
 function OrderPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
+
+  const [product, setProduct] = useState<Product | null>(null);
   const [uid, setUid] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
   const [isFirstTimeUser, setIsFirstTimeUser] = useState(false);
   const [isUidVerified, setIsUidVerified] = useState(false);
+  const [isFetchingProduct, setIsFetchingProduct] = useState(true);
   
+  const id = searchParams.get('id');
+  const quantity = parseInt(searchParams.get('quantity') || '1');
+
+  useEffect(() => {
+    if (!id) {
+        toast({ title: "Error", description: "No product selected.", variant: "destructive" });
+        router.push('/');
+        return;
+    }
+
+    const fetchProduct = async () => {
+        setIsFetchingProduct(true);
+        const { data, error } = await supabase
+            .from('products')
+            .select('id, name, price, image, upi_link')
+            .eq('id', id)
+            .single();
+
+        if (error || !data) {
+            toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
+            router.push('/');
+        } else {
+            setProduct(data);
+        }
+        setIsFetchingProduct(false);
+    };
+
+    fetchProduct();
+  }, [id, router, toast]);
+
+
   const handleVerify = () => {
     if (!uid) {
         toast({
@@ -57,13 +93,11 @@ function OrderPageContent() {
     return () => clearTimeout(timer);
   }
 
-  const name = searchParams.get('name') || 'Product';
-  const price = searchParams.get('price') || '0';
-  const quantity = searchParams.get('quantity') || '1';
-  const image = searchParams.get('image');
-  const upi_link = searchParams.get('upi_link');
-
-  const total = (parseFloat(price) * parseInt(quantity)).toFixed(2);
+  const name = product?.name || searchParams.get('name') || 'Product';
+  const price = product?.price.toString() || searchParams.get('price') || '0';
+  const image = product?.image || searchParams.get('image');
+  
+  const total = (parseFloat(price) * quantity).toFixed(2);
 
   const getProductDetail = (productName: string) => {
     const lowerCaseName = productName.toLowerCase();
@@ -87,26 +121,22 @@ function OrderPageContent() {
 
   const handleTopUp = () => {
     if (!uid) {
-        toast({
-            title: "Error",
-            description: "Please enter your Player ID.",
-            variant: "destructive",
-        })
+        toast({ title: "Error", description: "Please enter your Player ID.", variant: "destructive" });
         return;
     }
     if (!isUidVerified) {
-        toast({
-            title: "Verification Needed",
-            description: "Please verify your Player ID before proceeding.",
-            variant: "destructive",
-        });
+        toast({ title: "Verification Needed", description: "Please verify your Player ID before proceeding.", variant: "destructive" });
+        return;
+    }
+     if (!product) {
+        toast({ title: "Error", description: "Product data is not loaded yet.", variant: "destructive" });
         return;
     }
     setIsLoading(true);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams();
+    params.set('id', product.id.toString());
     params.set('uid', uid);
-    if(image) params.set('image', image);
-    if(upi_link) params.set('upi_link', upi_link);
+    params.set('quantity', quantity.toString());
     
     router.push(`/payment?${params.toString()}`);
   }
@@ -122,6 +152,40 @@ function OrderPageContent() {
         setIsUidVerified(false);
       }
       setIsFirstTimeUser(false);
+  }
+
+  if (isFetchingProduct) {
+       return (
+        <div className="min-h-screen bg-background text-foreground font-body">
+            <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
+                <Button variant="default" size="icon" onClick={() => router.push('/')} className="h-8 w-8 rounded-full bg-primary hover:bg-primary/90">
+                    <ChevronLeft className="h-5 w-5 text-black" />
+                </Button>
+                <h1 className="text-lg font-bold text-center flex-1 font-headline">Order Information</h1>
+                <div className="w-8"></div> 
+            </header>
+            <main className="p-4 sm:p-6 space-y-6 max-w-2xl mx-auto pb-28">
+                <div className="p-4 border rounded-lg bg-card shadow-sm space-y-4">
+                    <div className='flex items-center gap-4'>
+                        <Skeleton className="w-16 h-16 rounded-md" />
+                        <div className="space-y-2">
+                            <Skeleton className="h-6 w-48" />
+                            <Skeleton className="h-5 w-32" />
+                        </div>
+                    </div>
+                    <div className="flex justify-between items-center mt-4 pt-4 border-t">
+                        <Skeleton className="h-5 w-20" />
+                        <div className='text-right space-y-1'>
+                            <Skeleton className="h-4 w-12 ml-auto" />
+                            <Skeleton className="h-7 w-24" />
+                        </div>
+                    </div>
+                </div>
+                 <Skeleton className="h-10 w-full" />
+                 <Skeleton className="h-32 w-full" />
+            </main>
+        </div>
+       )
   }
 
   return (
@@ -213,8 +277,8 @@ function OrderPageContent() {
             <div>
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{total}</p>
             </div>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying}>
-                {(isLoading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" onClick={handleTopUp} disabled={isLoading || isVerifying || isFetchingProduct}>
+                {(isLoading || isFetchingProduct) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Top-up Now
             </Button>
         </div>
@@ -227,8 +291,10 @@ function OrderPageContent() {
 
 export default function OrderPage() {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><Loader2 className="w-8 h-8 animate-spin" /></div>}>
             <OrderPageContent />
         </Suspense>
     )
 }
+
+    

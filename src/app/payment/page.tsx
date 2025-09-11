@@ -13,33 +13,92 @@ import { Label } from "@/components/ui/label"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { supabase } from '@/lib/supabase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const BitcoinIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M10.748 18.252h2.504c.83 0 1.58-.28 2.247-.84.668-.56.99-1.32.959-2.28.032-.96-.28-1.74-.919-2.34-.64-.6-1.44-.889-2.4-.889h-2.389v6.349zm1.252-4.149h1.137c.56 0 .99.16 1.29.48.3.32.45.72.45 1.2 0 .48-.15.88-.45 1.2-.3.32-.73.48-1.29.48h-1.137v-3.36zm-1.252-7.851h5.801v2.1h-2.389v2.15h2.389v2.1h-2.389v2.55c.96.12 1.83.45 2.61.99.78.54 1.34 1.26 1.68 2.16.34.9.43 1.89.26 2.97-.17 1.08-.6 2.01-1.29 2.79-.69.78-1.57 1.35-2.64 1.71-1.07.36-2.18.45-3.33.26-1.15-.19-2.2-.6-3.15-1.23-.95-.63-1.7-1.46-2.25-2.49-.55-1.03-.84-2.14-.87-3.33.02-1.2.3-2.3.84-3.3.54-1 .99-1.89 1.35-2.67V6.252H6.498v-2.1h4.252v-.002z" fill="currentColor"/>
     </svg>
-)
+);
+
+type Product = {
+  id: number;
+  name: string;
+  price: number;
+  image?: string;
+  upi_link: string;
+};
+
 
 function PaymentPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { toast } = useToast();
+  
+  const [product, setProduct] = useState<Product | null>(null);
+  const [isFetchingProduct, setIsFetchingProduct] = useState(true);
   const [paymentMethod, setPaymentMethod] = useState('upi');
   const [uid, setUid] = useState(searchParams.get('uid') || '');
   const [isPaying, setIsPaying] = useState(false);
   
-  const name = searchParams.get('name') || 'Product';
-  const price = searchParams.get('price') || '0';
-  const quantity = searchParams.get('quantity') || '1';
   const id = searchParams.get('id');
-  const image = searchParams.get('image');
-  const upi_link = searchParams.get('upi_link');
+  const quantity = parseInt(searchParams.get('quantity') || '1');
   const couponId = searchParams.get('coupon');
   const couponName = searchParams.get('couponName');
   const couponDiscountPercentage = parseFloat(searchParams.get('couponDiscount') || '0');
   const maxDiscount = parseFloat(searchParams.get('maxDiscount') || '0');
 
-  const total = (parseFloat(price) * parseInt(quantity));
+  useEffect(() => {
+    if (!id) {
+        toast({ title: "Error", description: "No product selected.", variant: "destructive" });
+        router.push('/');
+        return;
+    }
+
+    const fetchProduct = async () => {
+        setIsFetchingProduct(true);
+        const { data, error } = await supabase
+            .from('products')
+            .select('id, name, price, image, upi_link')
+            .eq('id', id)
+            .single();
+
+        if (error || !data) {
+            toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
+            router.push('/');
+        } else {
+            setProduct(data);
+        }
+        setIsFetchingProduct(false);
+    };
+
+    fetchProduct();
+
+    const productsSubscription = supabase
+        .channel(`payment-product-${id}`)
+        .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'products', filter: `id=eq.${id}` },
+            (payload: { new: Product }) => {
+                setProduct(payload.new);
+                toast({ title: "Info", description: "Payment link has been updated by the administrator." });
+            }
+        )
+        .subscribe();
+    
+    return () => {
+        supabase.removeChannel(productsSubscription);
+    };
+
+  }, [id, router, toast]);
+
+  const name = product?.name || 'Product...';
+  const price = product?.price.toString() || '0';
+  const image = product?.image;
+  const upi_link = product?.upi_link;
+
+  const total = (parseFloat(price) * quantity);
   const platformFee = 5.00;
   
   const discountAmount = Math.min(total * (couponDiscountPercentage / 100), maxDiscount) ;
@@ -48,19 +107,12 @@ function PaymentPageContent() {
   
   const getProductDetail = (productName: string) => {
     const lowerCaseName = productName.toLowerCase();
-    if (lowerCaseName.includes('royale pass')) {
-      return "Includes Elite Pass rewards";
-    }
-    if (lowerCaseName.includes('elite pass plus')) {
-      return "Includes Elite Pass Plus rewards";
-    }
-
+    if (lowerCaseName.includes('royale pass')) return "Includes Elite Pass rewards";
+    if (lowerCaseName.includes('elite pass plus')) return "Includes Elite Pass Plus rewards";
     const parts = productName.split(' ');
     const baseUC = parseInt(parts[0], 10) || 0;
     const bonusUC = parseInt(parts[2], 10) || 0;
-    if (!isNaN(baseUC)) {
-      return `${(baseUC + bonusUC).toLocaleString()} total UC`;
-    }
+    if (!isNaN(baseUC)) return `${(baseUC + bonusUC).toLocaleString()} total UC`;
     return null;
   }
 
@@ -68,46 +120,62 @@ function PaymentPageContent() {
   
   const handlePayNow = () => {
     if (!uid) {
-        toast({
-            title: "Error",
-            description: "Please enter your Player ID.",
-            variant: "destructive",
-        })
+        toast({ title: "Error", description: "Player ID is missing.", variant: "destructive" });
+        return;
+    }
+    if (!product) {
+        toast({ title: "Error", description: "Product data not loaded.", variant: "destructive" });
         return;
     }
     setIsPaying(true);
     const params = new URLSearchParams(searchParams.toString());
     params.set('finalTotal', finalTotal.toFixed(2));
-
+    params.set('upi_link', upi_link || '');
 
     if (paymentMethod === 'upi') {
         if (!upi_link) {
-            toast({
-                title: "Error",
-                description: "Payment URL for this product is not available.",
-                variant: "destructive",
-            });
+            toast({ title: "Error", description: "Payment URL for this product is not available.", variant: "destructive" });
             setIsPaying(false);
             return;
         }
-        
         window.location.href = upi_link;
-
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
-         toast({
-            title: "Unavailable",
-            description: "This payment method is currently not available.",
-            variant: "destructive"
-        });
+         toast({ title: "Unavailable", description: "This payment method is currently not available.", variant: "destructive" });
         setIsPaying(false);
     }
   }
 
   const handleCouponClick = () => {
       const params = new URLSearchParams(searchParams.toString());
+      if(product) {
+          params.set('price', product.price.toString());
+          params.set('name', product.name);
+          if (product.image) params.set('image', product.image);
+      }
       router.push(`/coupon?${params.toString()}`);
+  }
+
+  if (isFetchingProduct) {
+       return (
+        <div className="min-h-screen bg-gray-50 dark:bg-background text-foreground font-body">
+           <header className="flex items-center p-4 border-b border-border bg-background z-10 h-14">
+                <Button variant="default" size="icon" className="h-8 w-8 rounded-full bg-primary hover:bg-primary/90" onClick={() => router.back()}>
+                    <ChevronLeft className="h-5 w-5 text-black" />
+                </Button>
+                <h1 className="text-lg font-bold text-center flex-1 font-headline">Payment</h1>
+                <div className="w-8"></div> 
+            </header>
+            <main className="p-4 sm:p-6 space-y-4 max-w-2xl mx-auto">
+                <Skeleton className="h-28 w-full" />
+                <Skeleton className="h-16 w-full" />
+                <Skeleton className="h-14 w-full" />
+                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-24 w-full" />
+            </main>
+        </div>
+       )
   }
 
   return (
@@ -313,8 +381,8 @@ function PaymentPageContent() {
                 </Sheet>
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{finalTotal.toFixed(2)}</p>
             </div>
-            <Button onClick={handlePayNow} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
-                {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button onClick={handlePayNow} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying || isFetchingProduct}>
+                {(isPaying || isFetchingProduct) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Pay Now
             </Button>
         </div>
@@ -325,7 +393,7 @@ function PaymentPageContent() {
 
 export default function PaymentPage() {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><Loader2 className="w-8 h-8 animate-spin" /></div>}>
             <PaymentPageContent />
         </Suspense>
     )

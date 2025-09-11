@@ -390,7 +390,6 @@ export default function Home() {
             
             if (error) {
                 console.error('Error fetching products:', error);
-                // Don't throw, allow the page to render with a message
             } else if (data) {
                 setProducts(data);
                 if (data.length > 0) {
@@ -404,6 +403,27 @@ export default function Home() {
         }
     }
     fetchProducts();
+    
+    const productsSubscription = supabase
+        .channel('products-channel')
+        .on(
+            'postgres_changes',
+            { event: 'UPDATE', schema: 'public', table: 'products' },
+            (payload: { new: Product }) => {
+                setProducts(currentProducts =>
+                    currentProducts.map(p => (p.id === payload.new.id ? payload.new : p))
+                );
+                 setSelectedProduct(currentSelected => 
+                    currentSelected && currentSelected.id === payload.new.id ? payload.new : currentSelected
+                 );
+            }
+        )
+        .subscribe();
+
+    return () => {
+        supabase.removeChannel(productsSubscription);
+    };
+
   }, []);
 
   const handleProductSelect = (product: Product) => {
@@ -462,7 +482,6 @@ export default function Home() {
     params.set('price', selectedProduct.price.toString());
     params.set('quantity', quantity.toString());
     if(selectedProduct.image) params.set('image', selectedProduct.image);
-    if(selectedProduct.upi_link) params.set('upi_link', selectedProduct.upi_link);
     return `/order?${params.toString()}`;
   }
   
@@ -699,3 +718,5 @@ export default function Home() {
     </>
   );
 }
+
+    
