@@ -106,14 +106,8 @@ function PaymentPageContent() {
         
         const upiLink = `upi://pay?pa=${payeeAddress}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
         
-        // This will attempt to open the user's default UPI app
-        window.location.href = upiLink;
-
-        // Fallback or further logic might be needed here if the user doesn't have a UPI app.
-        // For now, we'll set a timeout to reset the paying state.
-        setTimeout(() => {
-            setIsPaying(false);
-        }, 5000); // Reset after 5 seconds
+        params.set('upi_link', upiLink);
+        router.push(`/payment/qrcode?${params.toString()}`);
 
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
