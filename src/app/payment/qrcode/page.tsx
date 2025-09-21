@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, XCircle } from 'lucide-react';
+import { ChevronLeft, XCircle, Download } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -138,6 +138,14 @@ function QRCodePageContent() {
                       <p className="text-sm text-muted-foreground">Total Amount</p>
                       <p className="text-4xl font-bold font-headline text-destructive">₹{finalTotal}</p>
                   </div>
+                   {qrCodeUrl && (
+                    <a href={qrCodeUrl} download="gamerblitz-payment-qr.png" className="mt-4 block">
+                      <Button variant="outline" className="w-full">
+                        <Download className="mr-2 h-4 w-4" />
+                        Download QR Code
+                      </Button>
+                    </a>
+                  )}
                 </CardContent>
                 <div className="bg-primary/5 p-3 text-center text-sm font-semibold">
                     Expires in: <span className="font-bold text-primary font-mono">{formatTime(timeLeft)}</span>
