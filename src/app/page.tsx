@@ -17,22 +17,10 @@ import { Progress } from '@/components/ui/progress';
 import { InviteFriendsDialog } from '@/components/InviteFriendsDialog';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { SecurityGuaranteeSheet } from '@/components/SecurityGuaranteeSheet';
-import { supabase } from '@/lib/supabase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { products as allProducts, type Product } from '@/lib/products';
 
 // Types
-type Product = {
-  id: number;
-  name: string;
-  seller: string;
-  image: string;
-  price: number;
-  originalPrice?: number | null;
-  dataAiHint?: string;
-  objectFit?: 'cover' | 'contain' | null;
-  upi_link: string;
-};
-
 type Review = {
   id: string;
   avatar: string;
@@ -369,62 +357,25 @@ export default function Home() {
   const [isProductsLoading, setIsProductsLoading] = useState(true);
 
   useEffect(() => {
+    // Set products and handle initial selection
+    const activeProducts = allProducts.filter(p => p.active);
+    setProducts(activeProducts);
+    if (activeProducts.length > 0) {
+        setSelectedProduct(activeProducts[0]);
+    }
+    setIsProductsLoading(false);
+
+    // Handle login state
     const storedLoginId = localStorage.getItem('loginId');
     setLoginId(storedLoginId);
 
-    // Randomize reviews only on the client side
+    // Randomize reviews on client side to prevent hydration errors
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
       comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
       color: avatarColors[Math.floor(Math.random() * avatarColors.length)]
     }));
     setReviews(randomizedReviews);
-
-    const fetchProducts = async () => {
-        setIsProductsLoading(true);
-        try {
-            const { data, error } = await supabase
-                .from('products')
-                .select('*')
-                .eq('active', true)
-                .order('id', { ascending: true });
-            
-            if (error) {
-                console.error('Error fetching products:', error);
-            } else if (data) {
-                setProducts(data);
-                if (data.length > 0) {
-                    setSelectedProduct(data[0]);
-                }
-            }
-        } catch (error) {
-            console.error('Catastrophic error fetching products:', error);
-        } finally {
-            setIsProductsLoading(false);
-        }
-    }
-    fetchProducts();
-    
-    const productsSubscription = supabase
-        .channel('products-channel')
-        .on(
-            'postgres_changes',
-            { event: 'UPDATE', schema: 'public', table: 'products' },
-            (payload: { new: Product }) => {
-                setProducts(currentProducts =>
-                    currentProducts.map(p => (p.id === payload.new.id ? payload.new : p))
-                );
-                 setSelectedProduct(currentSelected => 
-                    currentSelected && currentSelected.id === payload.new.id ? payload.new : currentSelected
-                 );
-            }
-        )
-        .subscribe();
-
-    return () => {
-        supabase.removeChannel(productsSubscription);
-    };
-
   }, []);
 
   const handleProductSelect = (product: Product) => {
@@ -716,5 +667,3 @@ export default function Home() {
     </>
   );
 }
-
-    

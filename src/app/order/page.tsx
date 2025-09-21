@@ -9,17 +9,8 @@ import Link from 'next/link';
 import { ChevronLeft, User, Loader2, Gift, CheckCircle2, Info } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
-import { supabase } from '@/lib/supabase';
 import { Skeleton } from '@/components/ui/skeleton';
-
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-  image?: string;
-  upi_link: string;
-};
+import { getProductById, type Product } from '@/lib/products';
 
 
 function OrderPageContent() {
@@ -45,24 +36,15 @@ function OrderPageContent() {
         return;
     }
 
-    const fetchProduct = async () => {
-        setIsFetchingProduct(true);
-        const { data, error } = await supabase
-            .from('products')
-            .select('id, name, price, image, upi_link')
-            .eq('id', id)
-            .single();
+    const fetchedProduct = getProductById(parseInt(id));
 
-        if (error || !data) {
-            toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
-            router.push('/');
-        } else {
-            setProduct(data);
-        }
-        setIsFetchingProduct(false);
-    };
-
-    fetchProduct();
+    if (!fetchedProduct) {
+        toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
+        router.push('/');
+    } else {
+        setProduct(fetchedProduct);
+    }
+    setIsFetchingProduct(false);
   }, [id, router, toast]);
 
 
@@ -293,5 +275,3 @@ export default function OrderPage() {
         </Suspense>
     )
 }
-
-    

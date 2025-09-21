@@ -13,22 +13,14 @@ import { Label } from "@/components/ui/label"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getProductById, type Product } from '@/lib/products';
 
 const BitcoinIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg {...props} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M10.748 18.252h2.504c.83 0 1.58-.28 2.247-.84.668-.56.99-1.32.959-2.28.032-.96-.28-1.74-.919-2.34-.64-.6-1.44-.889-2.4-.889h-2.389v6.349zm1.252-4.149h1.137c.56 0 .99.16 1.29.48.3.32.45.72.45 1.2 0 .48-.15.88-.45 1.2-.3.32-.73.48-1.29.48h-1.137v-3.36zm-1.252-7.851h5.801v2.1h-2.389v2.15h2.389v2.1h-2.389v2.55c.96.12 1.83.45 2.61.99.78.54 1.34 1.26 1.68 2.16.34.9.43 1.89.26 2.97-.17 1.08-.6 2.01-1.29 2.79-.69.78-1.57 1.35-2.64 1.71-1.07.36-2.18.45-3.33.26-1.15-.19-2.2-.6-3.15-1.23-.95-.63-1.7-1.46-2.25-2.49-.55-1.03-.84-2.14-.87-3.33.02-1.2.3-2.3.84-3.3.54-1 .99-1.89 1.35-2.67V6.252H6.498v-2.1h4.252v-.002z" fill="currentColor"/>
     </svg>
 );
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-  image?: string;
-  upi_link: string;
-};
 
 
 function PaymentPageContent() {
@@ -56,40 +48,15 @@ function PaymentPageContent() {
         return;
     }
 
-    const fetchProduct = async () => {
-        setIsFetchingProduct(true);
-        const { data, error } = await supabase
-            .from('products')
-            .select('id, name, price, image, upi_link')
-            .eq('id', id)
-            .single();
+    const fetchedProduct = getProductById(parseInt(id));
 
-        if (error || !data) {
-            toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
-            router.push('/');
-        } else {
-            setProduct(data);
-        }
-        setIsFetchingProduct(false);
-    };
-
-    fetchProduct();
-
-    const productsSubscription = supabase
-        .channel(`payment-product-${id}`)
-        .on(
-            'postgres_changes',
-            { event: 'UPDATE', schema: 'public', table: 'products', filter: `id=eq.${id}` },
-            (payload: { new: Product }) => {
-                setProduct(payload.new);
-                toast({ title: "Info", description: "Payment link has been updated by the administrator." });
-            }
-        )
-        .subscribe();
-    
-    return () => {
-        supabase.removeChannel(productsSubscription);
-    };
+    if (!fetchedProduct) {
+        toast({ title: "Error", description: "Could not find the selected product.", variant: "destructive" });
+        router.push('/');
+    } else {
+        setProduct(fetchedProduct);
+    }
+    setIsFetchingProduct(false);
 
   }, [id, router, toast]);
 
@@ -397,7 +364,3 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
-
-    
-
-    
