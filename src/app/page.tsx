@@ -544,7 +544,6 @@ export default function Home() {
                         </div>
                         <div className="p-3">
                         <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
-                        <p className="text-xs text-muted-foreground mt-1">{product.seller}</p>
                         <div className="mt-2 flex flex-col items-start">
                             <div className="flex items-baseline gap-1.5">
                             <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
