@@ -138,27 +138,7 @@ function QRCodePageContent() {
                     Expires in: <span className="font-bold text-primary font-mono">{formatTime(timeLeft)}</span>
                 </div>
             </Card>
-
-            <div className="relative my-6 text-center">
-                <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-dashed"></div>
-                </div>
-                <div className="relative flex justify-center">
-                    <span className="bg-gray-50 dark:bg-black px-4 text-sm text-muted-foreground">OR</span>
-                </div>
-            </div>
             
-            {upi_link && (
-                <a href={upi_link} className="block">
-                    <Button className="w-full h-12 text-base font-bold" size="lg">
-                        <Smartphone className="mr-2 h-5 w-5" />
-                        Pay with UPI App
-                    </Button>
-                </a>
-            )}
-            <p className="text-xs text-muted-foreground mt-3">If you are on mobile, tap above to pay directly.</p>
-
-
              <p className="text-xs text-muted-foreground mt-8 text-center px-4">
                 Payment will be confirmed automatically. Do not refresh or close this page.
             </p>
@@ -192,5 +172,3 @@ export default function QRCodePage() {
         </Suspense>
     )
 }
-
-    
