@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, XCircle, Smartphone, ScanLine, IndianRupee } from 'lucide-react';
+import { ChevronLeft, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -18,7 +18,12 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import Link from 'next/link';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 function QRCodePageContent() {
   const router = useRouter();
@@ -138,6 +143,21 @@ function QRCodePageContent() {
                     Expires in: <span className="font-bold text-primary font-mono">{formatTime(timeLeft)}</span>
                 </div>
             </Card>
+
+            <Accordion type="single" collapsible className="w-full mt-6">
+              <AccordionItem value="item-1">
+                <AccordionTrigger className="text-sm font-semibold">How to Pay?</AccordionTrigger>
+                <AccordionContent>
+                  <ol className="list-decimal list-inside space-y-2 text-xs text-left text-muted-foreground">
+                    <li>Open your UPI app (like PhonePe, GPay, Paytm).</li>
+                    <li>Find the option to 'Scan QR code'.</li>
+                    <li>Scan the QR code shown on this screen.</li>
+                    <li>Confirm the payment details and enter your UPI PIN to complete the payment.</li>
+                    <li>Once payment is successful, this page will update automatically.</li>
+                  </ol>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
             
              <p className="text-xs text-muted-foreground mt-8 text-center px-4">
                 Payment will be confirmed automatically. Do not refresh or close this page.
