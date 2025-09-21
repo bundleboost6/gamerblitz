@@ -57,7 +57,7 @@ const sampleComments = [
     'Youtube se dekh ke aaya hu, double UC mil gaya, vishwas nahi ho raha.',
     'First time double UC mila mujhe, bahut khush hu!',
     'Yeh app best hai, mujhe double UC diya.',
-    'Youtube wale bhaiya ne sahi kaha tha, UC bonus milta hai!',
+    'Youtube se dekh ke aaya hu, UC bonus milta hai!',
     'Wow! BGMI UC itna sasta mein!',
     'Youtube se dekh kar aaya hu UC kharidne, aur mil bhi gaya.',
     'Bahut hi fast service hai. Turant top-up ho gaya.',
@@ -372,6 +372,7 @@ export default function Home() {
     const storedLoginId = localStorage.getItem('loginId');
     setLoginId(storedLoginId);
 
+    // Randomize reviews only on the client side
     const randomizedReviews = initialReviews.map(review => ({
       ...review,
       comment: sampleComments[Math.floor(Math.random() * sampleComments.length)],
@@ -715,7 +716,5 @@ export default function Home() {
     </>
   );
 }
-
-    
 
     
