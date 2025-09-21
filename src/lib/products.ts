@@ -12,20 +12,10 @@ export type Product = {
 
 export const products: Product[] = [
     {
-        id: 1,
-        name: '60 + 60 Bonus UC',
-        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
-        price: 75.0,
-        originalPrice: 89.0,
-        dataAiHint: 'diamond pack',
-        objectFit: 'cover',
-        active: true,
-    },
-    {
         id: 2,
         name: '300 + 300 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
-        price: 380.0,
+        price: 240.0,
         originalPrice: 449.0,
         dataAiHint: 'diamond chest',
         objectFit: 'cover',
