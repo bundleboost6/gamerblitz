@@ -116,7 +116,7 @@ function QRCodePageContent() {
         ) : (
           <div className="w-full max-w-sm">
             <Card className="w-full shadow-lg overflow-hidden">
-                <CardHeader className="bg-primary/5 p-4">
+                <CardHeader className="bg-muted/30 p-4">
                     <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code to pay with any UPI app</CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6 bg-background">
@@ -147,8 +147,8 @@ function QRCodePageContent() {
                     </a>
                   )}
                 </CardContent>
-                <div className="bg-primary/5 p-3 text-center text-sm font-semibold">
-                    Expires in: <span className="font-bold text-primary font-mono">{formatTime(timeLeft)}</span>
+                <div className="bg-muted/20 p-3 text-center text-sm text-muted-foreground">
+                    Expires in: <span className="font-bold text-foreground font-mono">{formatTime(timeLeft)}</span>
                 </div>
             </Card>
 
