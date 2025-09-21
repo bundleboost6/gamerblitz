@@ -96,7 +96,6 @@ function PaymentPageContent() {
   const name = product?.name || 'Product...';
   const price = product?.price || 0;
   const image = product?.image;
-  const upi_link = product?.upi_link;
 
   const total = (price * quantity);
   const platformFee = 5.00;
@@ -134,12 +133,13 @@ function PaymentPageContent() {
     
 
     if (paymentMethod === 'upi') {
-        if (!upi_link) {
-            toast({ title: "Error", description: "Payment URL for this product is not available.", variant: "destructive" });
-            setIsPaying(false);
-            return;
-        }
-        window.location.href = upi_link;
+        const payeeAddress = 'merchentstore59@axisbank';
+        const payeeName = 'GamerBlitz';
+        const transactionNote = `${product.name} - Qty ${quantity} - UID ${uid}`;
+        
+        const upiLink = `upi://pay?pa=${payeeAddress}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
+        
+        window.location.href = upiLink;
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
@@ -397,5 +397,7 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
 
     
