@@ -20,7 +20,7 @@ export const products: Product[] = [
         price: 75.0,
         originalPrice: 89.0,
         dataAiHint: 'diamond pack',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
     {
@@ -31,7 +31,7 @@ export const products: Product[] = [
         price: 380.0,
         originalPrice: 449.0,
         dataAiHint: 'diamond chest',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
     {
@@ -42,7 +42,7 @@ export const products: Product[] = [
         price: 750.0,
         originalPrice: 899.0,
         dataAiHint: 'diamond stack',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
     {
@@ -53,7 +53,7 @@ export const products: Product[] = [
         price: 1900.0,
         originalPrice: 2199.0,
         dataAiHint: 'diamond treasure',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
     {
@@ -64,7 +64,7 @@ export const products: Product[] = [
         price: 3800.0,
         originalPrice: 4450.0,
         dataAiHint: 'diamond hoard',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
     {
@@ -75,7 +75,7 @@ export const products: Product[] = [
         price: 7500.0,
         originalPrice: 8900.0,
         dataAiHint: 'diamond wealth',
-        objectFit: 'contain',
+        objectFit: 'cover',
         active: true,
     },
 ];
