@@ -61,6 +61,16 @@ export const products: Product[] = [
         objectFit: 'cover',
         active: true,
     },
+    {
+        id: 7,
+        name: '8100 + 8100 Bonus UC',
+        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
+        price: 8900.0,
+        originalPrice: 10000.0,
+        dataAiHint: 'diamond mountain',
+        objectFit: 'cover',
+        active: true,
+    },
 ];
 
 export const getProductById = (id: number): Product | undefined => {
