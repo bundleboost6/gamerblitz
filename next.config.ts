@@ -42,7 +42,8 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https jabs se upi link fix kiya hu toh ye error aane laga hai payment page me 'api.qrserver.com',
+        protocol: 'https',
+        hostname: 'api.qrserver.com',
         port: '',
         pathname: '/**',
       },
