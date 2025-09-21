@@ -100,7 +100,7 @@ function PaymentPageContent() {
     params.set('finalTotal', finalTotal.toFixed(2));
 
     if (paymentMethod === 'upi') {
-        const payeeAddress = 'merchentstore59@axisbank';
+        const payeeAddress = 'mercentstore59@axisbank';
         const payeeName = 'GamerBlitz';
         const transactionNote = `${product.name} - Qty ${quantity} - UID ${uid}`;
         
