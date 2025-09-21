@@ -94,10 +94,10 @@ function PaymentPageContent() {
         return;
     }
     setIsPaying(true);
+    
     const params = new URLSearchParams(searchParams.toString());
     params.set('price', product.price.toString());
     params.set('finalTotal', finalTotal.toFixed(2));
-    
 
     if (paymentMethod === 'upi') {
         const payeeAddress = 'merchentstore59@axisbank';
@@ -106,7 +106,15 @@ function PaymentPageContent() {
         
         const upiLink = `upi://pay?pa=${payeeAddress}&pn=${encodeURIComponent(payeeName)}&am=${finalTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(transactionNote)}`;
         
+        // This will attempt to open the user's default UPI app
         window.location.href = upiLink;
+
+        // Fallback or further logic might be needed here if the user doesn't have a UPI app.
+        // For now, we'll set a timeout to reset the paying state.
+        setTimeout(() => {
+            setIsPaying(false);
+        }, 5000); // Reset after 5 seconds
+
     } else if (paymentMethod === 'card') {
         router.push(`/payment/card?${params.toString()}`);
     } else {
