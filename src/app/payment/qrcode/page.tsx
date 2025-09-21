@@ -18,6 +18,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import Link from 'next/link';
 
 function QRCodePageContent() {
   const router = useRouter();
@@ -111,7 +112,7 @@ function QRCodePageContent() {
           <div className="w-full max-w-sm">
             <Card className="w-full shadow-lg overflow-hidden">
                 <CardHeader className="bg-primary/5 p-4">
-                    <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code to pay with URL</CardTitle>
+                    <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code to pay with any UPI app</CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6 bg-background">
                   <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
@@ -138,31 +139,27 @@ function QRCodePageContent() {
                 </div>
             </Card>
 
-            <div className="my-6">
-                <p className="text-sm font-semibold mb-3">How to pay</p>
-                <div className="flex justify-around items-start text-xs text-muted-foreground">
-                    <div className="flex flex-col items-center gap-2 text-center w-24">
-                        <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
-                            <Smartphone className="h-5 w-5"/>
-                        </div>
-                        <p><span className="font-bold text-foreground">1.</span> Open scanner or camera</p>
-                    </div>
-                    <div className="flex flex-col items-center gap-2 text-center w-24">
-                        <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
-                            <ScanLine className="h-5 w-5"/>
-                        </div>
-                        <p><span className="font-bold text-foreground">2.</span> Scan this QR code</p>
-                    </div>
-                    <div className="flex flex-col items-center gap-2 text-center w-24">
-                        <div className="flex items-center justify-center h-10 w-10 rounded-full bg-secondary text-secondary-foreground">
-                             <IndianRupee className="h-5 w-5"/>
-                        </div>
-                        <p><span className="font-bold text-foreground">3.</span> Complete payment on URL</p>
-                    </div>
+            <div className="relative my-6 text-center">
+                <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-dashed"></div>
+                </div>
+                <div className="relative flex justify-center">
+                    <span className="bg-gray-50 dark:bg-black px-4 text-sm text-muted-foreground">OR</span>
                 </div>
             </div>
+            
+            {upi_link && (
+                <a href={upi_link} className="block">
+                    <Button className="w-full h-12 text-base font-bold" size="lg">
+                        <Smartphone className="mr-2 h-5 w-5" />
+                        Pay with UPI App
+                    </Button>
+                </a>
+            )}
+            <p className="text-xs text-muted-foreground mt-3">If you are on mobile, tap above to pay directly.</p>
 
-             <p className="text-xs text-muted-foreground mt-6 text-center px-4">
+
+             <p className="text-xs text-muted-foreground mt-8 text-center px-4">
                 Payment will be confirmed automatically. Do not refresh or close this page.
             </p>
           </div>
