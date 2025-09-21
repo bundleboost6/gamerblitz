@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'placehold.co',
+        hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
       },
@@ -42,8 +42,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
-        hostname: 'api.qrserver.com',
+        protocol: 'https jabs se upi link fix kiya hu toh ye error aane laga hai payment page me 'api.qrserver.com',
         port: '',
         pathname: '/**',
       },
@@ -82,7 +81,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
-    
-
-    
