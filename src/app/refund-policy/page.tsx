@@ -35,7 +35,7 @@ export default function RefundPolicy() {
               <p>We are not responsible for any loss or damage resulting from incorrect information provided by you (e.g., wrong Player ID). Please double-check all information before confirming your purchase. No refunds will be issued for purchases made with incorrect details.</p>
 
               <h2 className="text-base font-bold text-foreground font-headline pt-2">4. Contact Us</h2>
-              <p>If you have any questions about our Refund Policy, please contact us at <a href="mailto:support@gamerblitz.store" className="text-primary hover:underline">support@gamerblitz.store</a>. We will be happy to assist you and clarify any concerns you may have.</p>
+              <p>If you have any questions about our Refund Policy, please contact us at <a href="mailto:support@gamerzblitz.vercel.app" className="text-primary hover:underline">support@gamerzblitz.vercel.app</a>. We will be happy to assist you and clarify any concerns you may have.</p>
           </div>
         </div>
       </main>
