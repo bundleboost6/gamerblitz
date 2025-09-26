@@ -254,7 +254,7 @@ function OrderPageContent() {
             <p>3. After successful payment, the top-up will be credited to your account. You can log in to the game to check.</p>
             <Dialog>
               <DialogTrigger asChild>
-                <button className="text-primary hover:underline">
+                <button className="text-destructive hover:underline">
                   How to find my Player ID?
                 </button>
               </DialogTrigger>
@@ -300,7 +300,3 @@ export default function OrderPage() {
         </Suspense>
     )
 }
-
-    
-
-    
