@@ -64,7 +64,7 @@ export const products: Product[] = [
     {
         id: 7,
         name: '12000 + 12000 Bonus UC',
-        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
+        image: 'https://c2c.fp.guinfra.com/file/646e02c1e0bff51486bd24f2eyk8U7FF03?fop=imageView/2/w/340/h/340',
         price: 14500.0,
         originalPrice: 17800.0,
         dataAiHint: 'diamond mountain',
