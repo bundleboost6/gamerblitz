@@ -76,6 +76,12 @@ const nextConfig: NextConfig = {
         hostname: 'play-lh.googleusercontent.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.unipin.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

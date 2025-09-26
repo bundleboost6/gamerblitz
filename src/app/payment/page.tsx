@@ -238,8 +238,8 @@ function PaymentPageContent() {
                 <RadioGroup defaultValue="upi" value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
                     <Label htmlFor="upi" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'upi' ? 'border-primary ring-1 ring-primary' : ''}`}>
                          <div className="flex items-center gap-3">
-                            <div className="p-1.5 bg-white rounded-md border flex items-center justify-center w-8 h-8">
-                                <span className="text-xs font-bold text-black">UPI</span>
+                            <div className="p-1 bg-white rounded-md border flex items-center justify-center w-8 h-8">
+                                <Image src="https://cdn.unipin.com/images/payment_channels/1704188981-1694152193-upi%20logo%202.png" alt="UPI Logo" width={24} height={24} />
                             </div>
                             <div>
                                 <p className="font-bold text-sm">UPI Payment</p>
