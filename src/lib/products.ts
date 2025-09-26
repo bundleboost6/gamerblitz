@@ -24,7 +24,7 @@ export const products: Product[] = [
     {
         id: 3,
         name: '600 + 600 Bonus UC',
-        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
+        image: 'https://c2c.fp.guinfra.com/file/646e0270d448e373136c65bdT1AZamLd03?fop=imageView/2/w/340/h/340',
         price: 750.0,
         originalPrice: 899.0,
         dataAiHint: 'diamond stack',
