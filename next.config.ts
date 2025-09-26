@@ -82,6 +82,12 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.unipin.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn6.aptoide.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },

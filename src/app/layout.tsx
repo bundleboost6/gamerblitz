@@ -30,6 +30,7 @@ export default function RootLayout({
         <meta name="description" content="Get the cheapest BGMI UC top-up and recharge in India. Instant delivery, secure payments, and 24/7 support for Battlegrounds Mobile India. Top up your BGMI UC now!" />
         <meta name="keywords" content="BGMI UC, BGMI UC top up, BGMI recharge, cheap BGMI UC, BGMI UC India, Battlegrounds Mobile India UC" />
         <meta name="robots" content="index, follow" />
+        <link rel="icon" href="https://cdn6.aptoide.com/imgs/7/2/6/72611e980e7ecda20351623bbb018f49_icon.jpg" />
         <link rel="canonical" href="https://gamerblitz.store/" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
