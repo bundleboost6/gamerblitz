@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, XCircle, Download, Loader2 } from 'lucide-react';
+import { ChevronLeft, XCircle, Download, Loader2, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import {
   AlertDialog,
@@ -152,6 +152,10 @@ function QRCodePageContent() {
                       </Button>
                     </a>
                   )}
+                   <div className="flex items-center justify-center gap-2 mt-4 text-teal-600 dark:text-teal-400">
+                        <ShieldCheck className="h-5 w-5" />
+                        <span className="text-sm font-semibold">GamerBlitz Security Guarantee</span>
+                    </div>
                 </CardContent>
                 <div className="bg-muted/20 p-3 text-center text-sm text-muted-foreground">
                     Expires in: <span className="font-bold text-foreground font-mono">{formatTime(timeLeft)}</span>
@@ -206,3 +210,5 @@ export default function QRCodePage() {
         </Suspense>
     )
 }
+
+    
