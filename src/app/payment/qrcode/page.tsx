@@ -128,7 +128,7 @@ function QRCodePageContent() {
                             alt="Payment URL QR Code"
                             width={256}
                             height={256}
-                            className="rounded-lg border-4 border-primary p-1 bg-white relative z-10"
+                            className="rounded-lg border-4 border-primary p-1 bg-white relative z-10 animate-slow-blink"
                             data-ai-hint="qr code"
                         />
                      )}
