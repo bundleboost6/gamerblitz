@@ -356,6 +356,8 @@ export default function Home() {
   const [loadingProductId, setLoadingProductId] = useState<number | null>(null);
   const [isProductsLoading, setIsProductsLoading] = useState(true);
 
+  const bestSellerIds = [3, 4];
+
   useEffect(() => {
     // Set products and handle initial selection
     const activeProducts = allProducts.filter(p => p.active);
@@ -539,8 +541,11 @@ export default function Home() {
                     {loadingProductId === product.id && <ProductCardLoader />}
                     <CardContent className="p-0 relative">
                         <div className="relative h-24 sm:h-28">
-                        {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
-                        <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">2X BONUS</Badge>
+                            {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
+                            <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">2X BONUS</Badge>
+                            {bestSellerIds.includes(product.id) && (
+                                <Badge variant="destructive" className="absolute top-1 left-1 text-[10px] px-1 py-0 font-bold border-0">BEST SELLER</Badge>
+                            )}
                         </div>
                         <div className="p-3">
                         <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
