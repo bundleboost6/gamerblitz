@@ -5,7 +5,7 @@ import { Suspense, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ChevronLeft, Loader2, CreditCard, User, Calendar, Lock, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, Loader2, CreditCard, User, Calendar, Lock, ShieldCheck, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
@@ -48,18 +48,15 @@ function CardPaymentPageContent() {
       expiryDate: '',
       cvv: '',
     },
+    disabled: true,
   });
 
   const onSubmit = (data: CardFormValues) => {
-    setIsPaying(true);
-    setTimeout(() => {
-      toast({
-        title: "Server Error",
-        description: "Unable to process payment at this time. Please try again later.",
+    toast({
+        title: "Unavailable",
+        description: "This payment method is currently not available in India.",
         variant: "destructive",
-      });
-      setIsPaying(false);
-    }, 2000);
+    });
   };
   
   const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,76 +102,83 @@ function CardPaymentPageContent() {
             <CardTitle className="text-base font-headline">Enter Card Details</CardTitle>
           </CardHeader>
           <CardContent>
+            <div className="mb-4 p-3 rounded-md bg-destructive/10 text-destructive text-sm font-medium flex items-center gap-2">
+                <Info className="h-5 w-5" />
+                Currently not available in India.
+            </div>
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="cardNumber"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Card Number</FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                           <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                           <Input {...field} placeholder="0000 0000 0000 0000" className="pl-10" onChange={handleCardNumberChange} />
+                <fieldset disabled>
+                    <div className="space-y-4">
+                        <FormField
+                        control={form.control}
+                        name="cardNumber"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Card Number</FormLabel>
+                            <FormControl>
+                                <div className="relative">
+                                <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Input {...field} placeholder="0000 0000 0000 0000" className="pl-10" onChange={handleCardNumberChange} />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={form.control}
+                        name="cardHolder"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Card Holder Name</FormLabel>
+                            <FormControl>
+                                <div className="relative">
+                                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                    <Input {...field} placeholder="John Doe" className="pl-10" />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <div className="flex gap-4">
+                        <FormField
+                            control={form.control}
+                            name="expiryDate"
+                            render={({ field }) => (
+                            <FormItem className="flex-1">
+                                <FormLabel>Expiry Date</FormLabel>
+                                <FormControl>
+                                <div className="relative">
+                                        <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                        <Input {...field} placeholder="MM/YY" className="pl-10" onChange={handleExpiryDateChange} />
+                                    </div>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="cvv"
+                            render={({ field }) => (
+                            <FormItem className="flex-1">
+                                <FormLabel>CVV</FormLabel>
+                                <FormControl>
+                                <div className="relative">
+                                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                        <Input {...field} placeholder="123" className="pl-10" type="password" onChange={handleCvvChange} />
+                                    </div>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )}
+                        />
                         </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="cardHolder"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Card Holder Name</FormLabel>
-                      <FormControl>
-                         <div className="relative">
-                            <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <Input {...field} placeholder="John Doe" className="pl-10" />
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <div className="flex gap-4">
-                  <FormField
-                    control={form.control}
-                    name="expiryDate"
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <FormLabel>Expiry Date</FormLabel>
-                        <FormControl>
-                           <div className="relative">
-                                <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input {...field} placeholder="MM/YY" className="pl-10" onChange={handleExpiryDateChange} />
-                            </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="cvv"
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <FormLabel>CVV</FormLabel>
-                        <FormControl>
-                           <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input {...field} placeholder="123" className="pl-10" type="password" onChange={handleCvvChange} />
-                            </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                 <Button type="submit" className="w-full mt-6 font-bold" disabled={isPaying}>
-                    {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    </div>
+                </fieldset>
+                 <Button type="submit" className="w-full mt-6 font-bold" disabled>
                     Pay ₹{finalTotal}
                 </Button>
               </form>
@@ -198,8 +202,7 @@ function CardPaymentPageContent() {
        <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur-sm border-t p-2 z-50">
             <div className="max-w-md mx-auto flex justify-between items-center">
                  <p className="text-base sm:text-lg font-bold text-destructive font-headline">Total: ₹{finalTotal}</p>
-                 <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled={isPaying}>
-                    {isPaying && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                 <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base h-10 px-6 sm:h-11 sm:px-8" disabled>
                     Pay Now
                 </Button>
             </div>
