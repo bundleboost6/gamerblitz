@@ -120,10 +120,6 @@ function QRCodePageContent() {
                     <CardTitle className="text-sm font-semibold text-center text-muted-foreground">Scan QR code to pay with any UPI app</CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6 bg-background">
-                  <div className="flex items-center justify-center gap-2 mb-4 text-teal-600 dark:text-teal-400">
-                      <ShieldCheck className="h-5 w-5" />
-                      <span className="text-sm font-semibold">GamerBlitz Security Guarantee</span>
-                  </div>
                   <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto flex items-center justify-center">
                      <div className="absolute inset-0 bg-grid-pattern opacity-50"></div>
                      {qrCodeUrl && (
@@ -160,6 +156,10 @@ function QRCodePageContent() {
                 <div className="bg-muted/20 p-3 text-center text-sm text-muted-foreground">
                     Expires in: <span className="font-bold text-foreground font-mono">{formatTime(timeLeft)}</span>
                 </div>
+                 <div className="flex items-center justify-center gap-2 p-3 text-teal-600 dark:text-teal-400 bg-background">
+                      <ShieldCheck className="h-5 w-5" />
+                      <span className="text-sm font-semibold">GamerBlitz Security Guarantee</span>
+                  </div>
             </Card>
 
             <Accordion type="single" collapsible className="w-full mt-6">
