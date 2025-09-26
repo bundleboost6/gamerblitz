@@ -552,7 +552,7 @@ export default function Home() {
                                             <p className="text-base font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
                                             {savings > 0 && (
                                                 <Badge className="bg-orange-500 text-white text-[10px] px-1.5 py-0.5 font-bold border-0">
-                                                    -₹{savings.toFixed(2)}
+                                                    Save ₹{savings.toFixed(2)}
                                                 </Badge>
                                             )}
                                         </div>
@@ -682,3 +682,6 @@ export default function Home() {
 
     
 
+
+
+    
