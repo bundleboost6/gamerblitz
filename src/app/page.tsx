@@ -542,22 +542,22 @@ export default function Home() {
                         >
                             {loadingProductId === product.id && <ProductCardLoader />}
                             <CardContent className="p-0 relative">
-                                <div className="relative h-24 sm:h-28 bg-gradient-to-br from-purple-200/50 to-teal-100/30 dark:from-purple-800/10 dark:to-teal-800/0 flex items-center justify-center">
-                                    {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-cover`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
+                                <div className="relative aspect-video bg-gradient-to-br from-purple-200/50 to-teal-100/30 dark:from-purple-800/10 dark:to-teal-800/0 flex items-center justify-center">
+                                    {product.image && <Image src={product.image} alt={product.name} layout="fill" className={'object-cover'} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
                                 </div>
-                                <div className="p-2.5 text-center">
+                                <div className="p-2.5">
                                     <h3 className="font-headline font-bold text-sm text-foreground truncate">{product.name}</h3>
-                                    <div className="mt-2 flex flex-col items-center">
-                                        <div className="flex items-center gap-2">
-                                            <p className="text-base font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
-                                            {savings > 0 && (
-                                                <Badge className="bg-orange-500 text-white text-[10px] px-1.5 py-0.5 font-bold border-0">
-                                                    Save ₹{savings.toFixed(2)}
-                                                </Badge>
+                                    <div className="mt-2 flex items-end justify-between">
+                                        <div>
+                                            <p className="text-lg font-bold text-destructive font-headline leading-none">₹{product.price.toFixed(2)}</p>
+                                             {product.originalPrice && (
+                                                <p className="text-xs text-muted-foreground line-through mt-0.5">₹{product.originalPrice.toFixed(2)}</p>
                                             )}
                                         </div>
-                                         {product.originalPrice && (
-                                            <p className="text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                                        {savings > 0 && (
+                                            <Badge className="bg-orange-500 text-white text-[10px] px-1.5 py-0.5 font-bold border-0">
+                                                -₹{savings.toFixed(2)}
+                                            </Badge>
                                         )}
                                     </div>
                                 </div>
@@ -677,11 +677,5 @@ export default function Home() {
 }
 
     
-
-    
-
-    
-
-
 
     
