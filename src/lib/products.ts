@@ -13,7 +13,7 @@ export type Product = {
 export const products: Product[] = [
     {
         id: 1,
-        name: '60 + 6 Bonus UC',
+        name: '60 + 60 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 75.0,
         originalPrice: 89.0,
@@ -23,7 +23,7 @@ export const products: Product[] = [
     },
     {
         id: 2,
-        name: '300 + 25 Bonus UC',
+        name: '300 + 300 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 380.0,
         originalPrice: 449.0,
@@ -33,7 +33,7 @@ export const products: Product[] = [
     },
     {
         id: 3,
-        name: '600 + 60 Bonus UC',
+        name: '600 + 600 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 750.0,
         originalPrice: 899.0,
@@ -43,7 +43,7 @@ export const products: Product[] = [
     },
     {
         id: 4,
-        name: '1500 + 300 Bonus UC',
+        name: '1500 + 1500 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 1900.0,
         originalPrice: 2199.0,
@@ -53,7 +53,7 @@ export const products: Product[] = [
     },
     {
         id: 5,
-        name: '3000 + 850 Bonus UC',
+        name: '3000 + 3000 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 3800.0,
         originalPrice: 4450.0,
@@ -63,7 +63,7 @@ export const products: Product[] = [
     },
     {
         id: 6,
-        name: '6000 + 2100 Bonus UC',
+        name: '6000 + 6000 Bonus UC',
         image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
         price: 7500.0,
         originalPrice: 8900.0,
