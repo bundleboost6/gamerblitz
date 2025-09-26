@@ -251,7 +251,7 @@ function PaymentPageContent() {
                      <Label htmlFor="card" className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors hover:border-primary/50 ${paymentMethod === 'card' ? 'border-primary ring-1 ring-primary' : ''}`}>
                         <div className="flex items-center gap-3">
                             <div className="p-1 bg-white rounded-md border flex items-center justify-center w-8 h-8">
-                                <Image src="https://cdn.unipin.com/images/payment_channels/1631113782-visa.png" alt="Visa Card Logo" width={24} height={24} objectFit="contain" />
+                                <CreditCard className="w-6 h-6 text-blue-600" />
                             </div>
                             <div>
                                 <p className="font-bold text-sm">Credit & Debit Card</p>
@@ -267,7 +267,7 @@ function PaymentPageContent() {
                             </div>
                             <div>
                                 <p className="font-bold text-sm text-muted-foreground">Bitcoin</p>
-                                <p className="text-xs text-muted-foreground">Currently unavailable</p>
+                                <p className="text-xs text-destructive">Currently unavailable</p>
                             </div>
                         </div>
                         <RadioGroupItem value="bitcoin" id="bitcoin" disabled />
@@ -366,3 +366,5 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
