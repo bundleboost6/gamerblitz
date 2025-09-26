@@ -44,7 +44,7 @@ export const products: Product[] = [
     {
         id: 5,
         name: '3000 + 3000 Bonus UC',
-        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
+        image: 'https://c2c.fp.guinfra.com/file/646e02a9e0bff513201a0f789FF0gvpF03?fop=imageView/2/w/340/h/340',
         price: 3800.0,
         originalPrice: 4450.0,
         dataAiHint: 'diamond hoard',
