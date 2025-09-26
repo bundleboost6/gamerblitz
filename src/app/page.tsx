@@ -542,8 +542,8 @@ export default function Home() {
                         >
                             {loadingProductId === product.id && <ProductCardLoader />}
                             <CardContent className="p-0 relative">
-                                <div className="relative h-24 sm:h-28 bg-gradient-to-b from-yellow-100/50 to-amber-100/20 dark:from-yellow-800/10 dark:to-amber-800/0 flex items-center justify-center">
-                                    {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'contain'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
+                                <div className="relative h-24 sm:h-28 bg-gradient-to-br from-purple-200/50 to-teal-100/30 dark:from-purple-800/10 dark:to-teal-800/0">
+                                    {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-cover`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
                                 </div>
                                 <div className="p-2.5 text-center">
                                     <h3 className="font-headline font-bold text-sm text-foreground truncate">{product.name}</h3>
@@ -675,6 +675,8 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
 
