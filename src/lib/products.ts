@@ -61,6 +61,16 @@ export const products: Product[] = [
         objectFit: 'contain',
         active: true,
     },
+    {
+        id: 7,
+        name: '12000 + 12000 Bonus UC',
+        image: 'https://i.pinimg.com/736x/7d/9d/1c/7d9d1c7cbef219c16874e0cf7ed9ad4a.jpg',
+        price: 14500.0,
+        originalPrice: 17800.0,
+        dataAiHint: 'diamond mountain',
+        objectFit: 'contain',
+        active: true,
+    },
 ];
 
 export const getProductById = (id: number): Product | undefined => {
