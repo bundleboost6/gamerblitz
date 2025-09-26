@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function HowToRecharge() {
   const router = useRouter();
@@ -31,6 +32,10 @@ export default function HowToRecharge() {
                   <li>Your top-up will be credited to your game account within minutes.</li>
               </ol>
                <p>If you encounter any issues, please contact our support team for assistance.</p>
+               <div className="pt-4">
+                    <h3 className="font-bold text-sm text-foreground mb-2">How to find your BGMI Player ID:</h3>
+                    <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find your BGMI Player ID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+                </div>
           </div>
         </div>
       </main>
