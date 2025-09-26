@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https,
         hostname: 'i.pinimg.com',
         port: '',
         pathname: '/**',
@@ -86,6 +86,12 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'cdn6.aptoide.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'c2c.fp.guinfra.com',
         port: '',
         pathname: '/**',
       }
