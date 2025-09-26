@@ -531,37 +531,40 @@ export default function Home() {
              {isProductsLoading ? (
                  <ProductGridSkeleton />
              ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                {products.map((product) => (
-                    <Card 
-                    key={product.id} 
-                    className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer relative ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
-                    onClick={() => handleProductSelect(product)}
-                    >
-                    {loadingProductId === product.id && <ProductCardLoader />}
-                    <CardContent className="p-0 relative">
-                        <div className="relative h-24 sm:h-28">
-                            {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
-                            {bestSellerIds.includes(product.id) ? (
-                                <Badge variant="destructive" className="absolute top-1 right-1 text-[10px] px-1 py-0 font-bold border-0">BEST SELLER</Badge>
-                            ) : (
-                                <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">2X BONUS</Badge>
-                            )}
-                        </div>
-                        <div className="p-3">
-                        <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
-                        <div className="mt-2 flex flex-col items-start">
-                            <div className="flex items-baseline gap-1.5">
-                            <p className="text-base sm:text-lg font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
-                            {product.originalPrice && (
-                                <p className="text-xs sm:text-sm text-muted-foreground line-through font-headline">₹{product.originalPrice.toFixed(2)}</p>
-                            )}
-                            </div>
-                        </div>
-                        </div>
-                    </CardContent>
-                    </Card>
-                ))}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {products.map((product) => {
+                    const savings = product.originalPrice ? product.originalPrice - product.price : 0;
+                    return (
+                        <Card 
+                            key={product.id} 
+                            className={`bg-card border rounded-lg overflow-hidden group transition-all duration-200 ease-in-out shadow-sm cursor-pointer relative ${selectedProduct?.id === product.id ? 'border-primary ring-2 ring-primary' : 'hover:border-primary/50'}`}
+                            onClick={() => handleProductSelect(product)}
+                        >
+                            {loadingProductId === product.id && <ProductCardLoader />}
+                            <CardContent className="p-0 relative">
+                                <div className="relative h-24 sm:h-28 bg-gradient-to-b from-yellow-100/50 to-amber-100/20 dark:from-yellow-800/10 dark:to-amber-800/0 flex items-center justify-center p-4">
+                                    {product.image && <Image src={product.image} alt={product.name} width={100} height={100} className={`object-${product.objectFit || 'contain'} drop-shadow-lg`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
+                                </div>
+                                <div className="p-2.5 text-center">
+                                    <h3 className="font-headline font-bold text-sm text-foreground truncate">{product.name}</h3>
+                                    <div className="mt-2 flex flex-col items-center">
+                                        <div className="flex items-center gap-2">
+                                            <p className="text-base font-bold text-destructive font-headline">₹{product.price.toFixed(2)}</p>
+                                            {savings > 0 && (
+                                                <Badge className="bg-orange-500 text-white text-[10px] px-1.5 py-0.5 font-bold border-0">
+                                                    -₹{savings.toFixed(2)}
+                                                </Badge>
+                                            )}
+                                        </div>
+                                         {product.originalPrice && (
+                                            <p className="text-xs text-muted-foreground line-through">₹{product.originalPrice.toFixed(2)}</p>
+                                        )}
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    )
+                })}
                 </div>
             )}
           </section>
@@ -672,5 +675,7 @@ export default function Home() {
     </>
   );
 }
+
+    
 
     
