@@ -540,7 +540,7 @@ export default function Home() {
                     <CardContent className="p-0 relative">
                         <div className="relative h-24 sm:h-28">
                         {product.image && <Image src={product.image} alt={product.name} layout="fill" className={`object-${product.objectFit || 'cover'}`} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
-                        <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">BGMI UC TOP UP</Badge>
+                        <Badge className="absolute top-1 right-1 bg-gradient-to-r from-primary to-destructive text-primary-foreground text-[10px] px-1 py-0 font-bold border-0">2X BONUS</Badge>
                         </div>
                         <div className="p-3">
                         <h3 className="font-headline font-bold text-sm sm:text-base text-foreground break-words min-h-[40px]">{product.name}</h3>
