@@ -11,6 +11,13 @@ import { useToast } from '@/hooks/use-toast';
 import Image from 'next/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getProductById, type Product } from '@/lib/products';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 
 function OrderPageContent() {
@@ -245,9 +252,27 @@ function OrderPageContent() {
             <p>1. Please make sure you enter the correct Player ID. We are not responsible for any issues arising from incorrect ID.</p>
             <p>2. This service is only available for the India server.</p>
             <p>3. After successful payment, the top-up will be credited to your account. You can log in to the game to check.</p>
-            <Link href="/how-to-recharge" className="text-primary hover:underline">
-                How to find my Player ID?
-            </Link>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button className="text-primary hover:underline">
+                  How to find my Player ID?
+                </button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>How to find your BGMI Player ID</DialogTitle>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">Follow these steps to find your Player ID in the game:</p>
+                  <Image src="https://staticg.sportskeeda.com/editor/2022/09/674fb-16640965562699-1920.jpg" alt="How to find your BGMI Player ID" width={600} height={300} className="rounded-lg border shadow-sm" data-ai-hint="game tutorial screenshot" />
+                  <ol className="list-decimal list-inside space-y-2 pl-4 text-sm text-muted-foreground">
+                    <li>Open BGMI on your device.</li>
+                    <li>Go to your profile section.</li>
+                    <li>Your Player ID is displayed near your profile name.</li>
+                  </ol>
+                </div>
+              </DialogContent>
+            </Dialog>
         </div>
       </main>
 
@@ -275,3 +300,5 @@ export default function OrderPage() {
         </Suspense>
     )
 }
+
+    
