@@ -546,7 +546,7 @@ export default function Home() {
                                     {product.image && <Image src={product.image} alt={product.name} layout="fill" className={'object-cover'} data-ai-hint={product.dataAiHint || 'gaming currency'} />}
                                 </div>
                                 <div className="p-2.5">
-                                    <h3 className="font-headline font-bold text-xs sm:text-sm text-foreground whitespace-nowrap">{product.name}</h3>
+                                    <h3 className="font-headline font-bold text-sm text-foreground whitespace-nowrap">{product.name}</h3>
                                     <div className="mt-2 flex items-end justify-between">
                                         <div>
                                             <p className="text-base sm:text-lg font-bold text-destructive font-headline leading-none">₹{product.price.toFixed(2)}</p>
@@ -675,7 +675,3 @@ export default function Home() {
     </>
   );
 }
-
-    
-
-    
