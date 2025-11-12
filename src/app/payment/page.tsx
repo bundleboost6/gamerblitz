@@ -100,7 +100,7 @@ function PaymentPageContent() {
     params.set('finalTotal', finalTotal.toFixed(2));
 
     if (paymentMethod === 'upi') {
-        const payeeAddress = 'paytmqrxneel9dpk@paytm';
+        const payeeAddress = 'paytmqrx9neel9dpk@paytm';
         const payeeName = 'GamerBlitz';
         const transactionNote = `${product.name} - Qty ${quantity} - UID ${uid}`;
         
@@ -366,6 +366,8 @@ export default function PaymentPage() {
         </Suspense>
     )
 }
+
+    
 
     
 
