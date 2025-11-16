@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import { Analytics } from "@vercel/analytics/next"
 
 export default function RootLayout({
   children,
@@ -52,6 +54,8 @@ export default function RootLayout({
       <body className="font-body antialiased disable-select" suppressHydrationWarning={true}>
         {children}
         <Toaster />
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
